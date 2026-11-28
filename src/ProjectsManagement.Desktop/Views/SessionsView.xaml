@@ -5,7 +5,6 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:loc="clr-namespace:ProjectsManagement.Desktop.Localization"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:sessions="clr-namespace:ProjectsManagement.Core.Sessions;assembly=ProjectsManagement.Core"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:viewModels="clr-namespace:ProjectsManagement.Desktop.ViewModels"
     x:Name="Root"
@@ -115,30 +114,50 @@
                     ItemsSource="{Binding VisibleProcesses}"
                     Style="{StaticResource LinieGrid}">
                     <DataGrid.Columns>
+                        <!--  The line of the project the process belongs to; empty for everything else  -->
+                        <DataGridTemplateColumn
+                            Width="90"
+                            Header="{x:Static loc:Strings.Common_Project}"
+                            SortMemberPath="Project.Name">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate DataType="{x:Type viewModels:SessionProcessRow}">
+                                    <ContentControl
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        Content="{Binding Project}"
+                                        ContentTemplate="{StaticResource LineBullet}"
+                                        Focusable="False"
+                                        ToolTip="{Binding Project.Name}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
                         <DataGridTextColumn
                             ElementStyle="{StaticResource CellText}"
                             Width="2*"
-                            Binding="{Binding Name}"
+                            Binding="{Binding Process.Name}"
+                            SortMemberPath="Process.Name"
                             Header="{x:Static loc:Strings.Common_Process}" />
                         <DataGridTextColumn
                             ElementStyle="{StaticResource CellText}"
                             Width="70"
-                            Binding="{Binding ProcessId}"
+                            Binding="{Binding Process.ProcessId}"
+                            SortMemberPath="Process.ProcessId"
                             Header="{x:Static loc:Strings.Common_Pid}" />
                         <DataGridTextColumn
                             ElementStyle="{StaticResource CellText}"
                             Width="2*"
-                            Binding="{Binding UserName}"
+                            Binding="{Binding Process.UserName}"
+                            SortMemberPath="Process.UserName"
                             Header="{x:Static loc:Strings.Sessions_ColumnUser}" />
                         <DataGridTextColumn
                             ElementStyle="{StaticResource CellText}"
                             Width="110"
-                            Binding="{Binding WorkingSetBytes, Converter={StaticResource FileSize}}"
+                            Binding="{Binding Process.WorkingSetBytes, Converter={StaticResource FileSize}}"
                             Header="{x:Static loc:Strings.Sessions_ColumnMemory}"
-                            SortMemberPath="WorkingSetBytes" />
+                            SortMemberPath="Process.WorkingSetBytes" />
                         <DataGridTemplateColumn Width="Auto">
                             <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate DataType="{x:Type sessions:SessionProcess}">
+                                <DataTemplate DataType="{x:Type viewModels:SessionProcessRow}">
                                     <ui:Button
                                         Command="{Binding DataContext.KillProcessCommand, ElementName=Root}"
                                         CommandParameter="{Binding}"

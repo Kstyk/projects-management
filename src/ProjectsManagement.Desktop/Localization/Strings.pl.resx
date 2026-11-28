@@ -120,8 +120,8 @@ Foldery na dysku pozostaną nietknięte.</value></data>
   <data name="Ports_SearchPlaceholder" xml:space="preserve"><value>Port, PID, proces lub projekt</value></data>
   <data name="Ports_ColumnProtocol" xml:space="preserve"><value>Protokół</value></data>
   <data name="Ports_ColumnPort" xml:space="preserve"><value>Port</value></data>
-  <data name="Ports_ColumnProject" xml:space="preserve"><value>Projekt</value></data>
-  <data name="Sessions_SearchPlaceholder" xml:space="preserve"><value>Nazwa procesu lub PID</value></data>
+  <data name="Common_Project" xml:space="preserve"><value>Projekt</value></data>
+  <data name="Sessions_SearchPlaceholder" xml:space="preserve"><value>Proces, PID lub projekt</value></data>
   <data name="Projects_RunningTooltip" xml:space="preserve"><value>Działa: jego procesy nasłuchują na tych portach</value></data>
   <data name="Projects_RunningOnPorts" xml:space="preserve"><value>Działa na porcie</value></data>
   <data name="Ports_ColumnLocal" xml:space="preserve"><value>Adres lokalny</value></data>
@@ -138,7 +138,7 @@ Procesy potomne również zostaną zabite. Niezapisana praca w tym programie prz
   <!-- Windows page -->
   <data name="Windows_Title" xml:space="preserve"><value>Otwarte okna</value></data>
   <data name="Windows_Summary" xml:space="preserve"><value>Okna: {0} z {1}</value></data>
-  <data name="Windows_SearchPlaceholder" xml:space="preserve"><value>Tytuł okna lub nazwa procesu</value></data>
+  <data name="Windows_SearchPlaceholder" xml:space="preserve"><value>Tytuł okna, proces lub projekt</value></data>
   <data name="Windows_ColumnTitle" xml:space="preserve"><value>Tytuł</value></data>
   <data name="Windows_PathUnavailable" xml:space="preserve"><value>Ścieżka niedostępna</value></data>
   <data name="Windows_Focus" xml:space="preserve"><value>Pokaż na wierzchu</value></data>

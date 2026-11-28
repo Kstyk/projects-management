@@ -13,6 +13,7 @@ public partial class OpenWindowsViewModel(MachineContext machines, DialogService
 {
     private IReadOnlyList<WindowEntry> _allWindows = [];
     private IReadOnlyList<VirtualDesktopInfo> _desktops = [];
+    private ProjectLookup _projects = ProjectLookup.Empty;
 
     public override string Title => Strings.Page_Windows;
 
@@ -59,6 +60,7 @@ public partial class OpenWindowsViewModel(MachineContext machines, DialogService
             AreDesktopsSupported = Machine.Supports(MachineCapabilities.VirtualDesktops);
             _allWindows = await Machine.GetWindowsAsync();
             _desktops = AreDesktopsSupported ? await Machine.GetDesktopsAsync() : [];
+            _projects = await ProjectLookup.LoadAsync(Machine);
 
             RefreshDesktopOptions();
             ApplyFilter();
@@ -188,12 +190,15 @@ public partial class OpenWindowsViewModel(MachineContext machines, DialogService
             .Where(window => filterId is null || window.IsPinnedToAllDesktops || window.DesktopId == filterId)
             .Where(window => search.Length == 0
                 || window.Title.Contains(search, StringComparison.CurrentCultureIgnoreCase)
-                || window.ProcessName.Contains(search, StringComparison.OrdinalIgnoreCase))
+                || window.ProcessName.Contains(search, StringComparison.OrdinalIgnoreCase)
+                || ProjectLookup.Matches(_projects.Find(window.ProjectId), search))
             .Select(window => new OpenWindowRow(
                 window,
+                _projects.Find(window.ProjectId),
                 Desktops.FirstOrDefault(desktop => desktop.Id == window.DesktopId),
                 isOnOtherDesktop: window.DesktopId is not null && window.DesktopId != currentDesktopId,
                 MoveToDesktop))
+            .OrderBy(row => row.Project is null) // your own projects first; stable, so the rest keeps its order
             .ToList();
 
         Summary = Strings.FormatWindows_Summary(VisibleWindows.Count, _allWindows.Count);

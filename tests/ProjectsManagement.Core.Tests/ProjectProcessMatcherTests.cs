@@ -102,6 +102,17 @@ public class ProjectProcessMatcherTests
         Assert.Equal(5, entry.ProjectId);
     }
 
+    [Fact]
+    public async Task Session_processes_of_a_project_carry_the_project()
+    {
+        var project = new Project { Id = 6, Name = "Tests", Path = Path.GetDirectoryName(Environment.ProcessPath)! };
+        var machine = new LocalMachine(new VirtualDesktopService(), new FixedProjects(project), new ShellLauncher(new ShellLocator()));
+
+        var self = Assert.Single(await machine.GetSessionProcessesAsync(), p => p.ProcessId == Environment.ProcessId);
+
+        Assert.Equal(6, self.ProjectId);
+    }
+
     private static ProcessInfo Process(int id, int parent, string name, string commandLine) =>
         new(id, parent, name, ExecutablePath: null, commandLine);
 

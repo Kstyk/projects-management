@@ -19,4 +19,7 @@ public sealed record WindowEntry(
 
     /// <summary>The window is shown on every virtual desktop.</summary>
     public bool IsPinnedToAllDesktops { get; init; }
+
+    /// <summary>Project the window's process belongs to, when it can be told (see <c>ProjectProcessMatcher</c>).</summary>
+    public int? ProjectId { get; init; }
 }

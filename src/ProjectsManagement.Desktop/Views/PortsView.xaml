@@ -70,7 +70,7 @@
                 <!--  The line of the project whose process holds the port; empty for everything else  -->
                 <DataGridTemplateColumn
                     Width="90"
-                    Header="{x:Static loc:Strings.Ports_ColumnProject}"
+                    Header="{x:Static loc:Strings.Common_Project}"
                     SortMemberPath="Project.Name">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate DataType="{x:Type viewModels:PortRow}">

@@ -51,6 +51,23 @@
             ItemsSource="{Binding VisibleWindows}"
             Style="{StaticResource LinieGrid}">
             <DataGrid.Columns>
+                <!--  The line of the project the process belongs to; empty for everything else  -->
+                <DataGridTemplateColumn
+                    Width="90"
+                    Header="{x:Static loc:Strings.Common_Project}"
+                    SortMemberPath="Project.Name">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
+                            <ContentControl
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Content="{Binding Project}"
+                                ContentTemplate="{StaticResource LineBullet}"
+                                Focusable="False"
+                                ToolTip="{Binding Project.Name}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
                 <DataGridTemplateColumn
                     Width="4*"
                     Header="{x:Static loc:Strings.Windows_ColumnTitle}"

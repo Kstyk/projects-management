@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using ProjectsManagement.Core.OpenWindows;
+using ProjectsManagement.Core.Projects;
 using ProjectsManagement.Core.VirtualDesktops;
 using ProjectsManagement.Desktop.Localization;
 
@@ -23,15 +24,19 @@ public sealed partial class OpenWindowRow : ObservableObject
     private readonly Action<OpenWindowRow, DesktopOption> _moveToDesktop;
     private DesktopOption? _desktop;
 
-    public OpenWindowRow(WindowEntry window, DesktopOption? desktop, bool isOnOtherDesktop, Action<OpenWindowRow, DesktopOption> moveToDesktop)
+    public OpenWindowRow(WindowEntry window, Project? project, DesktopOption? desktop, bool isOnOtherDesktop, Action<OpenWindowRow, DesktopOption> moveToDesktop)
     {
         Window = window;
+        Project = project;
         _desktop = desktop;
         IsOnOtherDesktop = isOnOtherDesktop;
         _moveToDesktop = moveToDesktop;
     }
 
     public WindowEntry Window { get; }
+
+    /// <summary>Project the window's process belongs to, if any.</summary>
+    public Project? Project { get; }
 
     public bool IsOnOtherDesktop { get; }
 

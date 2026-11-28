@@ -28,31 +28,26 @@ public sealed class LocalMachine(VirtualDesktopService virtualDesktops, IProject
     /// <summary>Ports, each tagged with the project its process belongs to (if any).</summary>
     public async Task<IReadOnlyList<PortEntry>> GetPortsAsync()
     {
-        var savedProjects = await projects.GetAllAsync();
+        var ports = Task.Run(PortScanner.GetPorts);
+        var projectByProcess = await MatchProjectsAsync();
 
-        return await Task.Run(() =>
-        {
-            var ports = PortScanner.GetPorts();
-            if (savedProjects.Count == 0)
-            {
-                return ports;
-            }
-
-            var projectByProcess = ProjectProcessMatcher.Match(ProcessTree.Snapshot(), savedProjects);
-            return (IReadOnlyList<PortEntry>)ports
-                .Select(port => projectByProcess.TryGetValue(port.ProcessId, out var projectId) ? port with { ProjectId = projectId } : port)
-                .ToList();
-        });
+        return (await ports)
+            .Select(port => projectByProcess.TryGetValue(port.ProcessId, out var projectId) ? port with { ProjectId = projectId } : port)
+            .ToList();
     }
 
     public Task<KillResult> KillProcessAsync(int processId) => Task.Run(() => ProcessKiller.Kill(processId));
 
     public async Task<IReadOnlyList<WindowEntry>> GetWindowsAsync()
     {
-        var windows = await Task.Run(WindowManager.GetWindows);
+        var windows = Task.Run(WindowManager.GetWindows);
+        var projectByProcess = await MatchProjectsAsync();
+        var tagged = (await windows)
+            .Select(window => projectByProcess.TryGetValue(window.ProcessId, out var projectId) ? window with { ProjectId = projectId } : window)
+            .ToList();
 
         // Back on the caller's (UI) thread here: the virtual desktop API needs an STA thread.
-        return virtualDesktops.AttachDesktops(windows);
+        return virtualDesktops.AttachDesktops(tagged);
     }
 
     public Task<bool> FocusWindowAsync(long windowHandle) => Task.FromResult(WindowManager.Focus((nint)windowHandle));
@@ -105,7 +100,15 @@ public sealed class LocalMachine(VirtualDesktopService virtualDesktops, IProject
 
     public Task<IReadOnlyList<SessionEntry>> GetSessionsAsync() => Task.Run(TerminalServer.Local.GetSessions);
 
-    public Task<IReadOnlyList<SessionProcess>> GetSessionProcessesAsync() => Task.Run(TerminalServer.Local.GetProcesses);
+    public async Task<IReadOnlyList<SessionProcess>> GetSessionProcessesAsync()
+    {
+        var processes = Task.Run(TerminalServer.Local.GetProcesses);
+        var projectByProcess = await MatchProjectsAsync();
+
+        return (await processes)
+            .Select(process => projectByProcess.TryGetValue(process.ProcessId, out var projectId) ? process with { ProjectId = projectId } : process)
+            .ToList();
+    }
 
     public Task DisconnectSessionAsync(int sessionId) => Task.Run(() => TerminalServer.Local.Disconnect(sessionId));
 
@@ -113,4 +116,16 @@ public sealed class LocalMachine(VirtualDesktopService virtualDesktops, IProject
 
     public Task SendSessionMessageAsync(int sessionId, string title, string message) =>
         Task.Run(() => TerminalServer.Local.SendMessage(sessionId, title, message));
+
+    /// <summary>Process id → project id for every process that belongs to a saved project.</summary>
+    private async Task<Dictionary<int, int>> MatchProjectsAsync()
+    {
+        var savedProjects = await projects.GetAllAsync();
+        if (savedProjects.Count == 0)
+        {
+            return [];
+        }
+
+        return await Task.Run(() => ProjectProcessMatcher.Match(ProcessTree.Snapshot(), savedProjects));
+    }
 }

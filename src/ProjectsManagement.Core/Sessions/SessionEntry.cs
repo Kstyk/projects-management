@@ -36,4 +36,8 @@ public sealed record SessionEntry(
 
 /// <summary>A process as listed per session.</summary>
 /// <param name="UserName">Account that runs it, or <c>null</c> when it cannot be resolved.</param>
-public sealed record SessionProcess(int ProcessId, int SessionId, string Name, string? UserName, long WorkingSetBytes);
+public sealed record SessionProcess(int ProcessId, int SessionId, string Name, string? UserName, long WorkingSetBytes)
+{
+    /// <summary>Project the process belongs to, when it can be told (see <c>ProjectProcessMatcher</c>).</summary>
+    public int? ProjectId { get; init; }
+}

@@ -18,7 +18,7 @@ public partial class PortsViewModel : PageViewModel
     private readonly MachineContext _machines;
     private readonly DispatcherTimer _autoRefreshTimer = new() { Interval = TimeSpan.FromSeconds(3) };
     private IReadOnlyList<PortEntry> _allPorts = [];
-    private Dictionary<int, Project> _projectsById = [];
+    private ProjectLookup _projects = ProjectLookup.Empty;
     private bool _isRefreshing;
 
     public PortsViewModel(MachineContext machines, DialogService dialogs, Notifier notifier)
@@ -79,9 +79,7 @@ public partial class PortsViewModel : PageViewModel
         {
             var machine = _machines.Current;
             _allPorts = await machine.GetPortsAsync();
-            _projectsById = machine.Supports(MachineCapabilities.Projects)
-                ? (await machine.GetProjectsAsync()).ToDictionary(project => project.Id)
-                : [];
+            _projects = await ProjectLookup.LoadAsync(machine);
             ApplyFilter();
         }
         catch (Exception ex)
@@ -132,14 +130,12 @@ public partial class PortsViewModel : PageViewModel
 
         VisiblePorts = _allPorts
             .Where(port => !ListeningOnly || port.IsListening)
-            .Select(port => new PortRow(port, port.ProjectId is { } id ? _projectsById.GetValueOrDefault(id) : null))
+            .Select(port => new PortRow(port, _projects.Find(port.ProjectId)))
             .Where(row => search.Length == 0
                 || row.Port.LocalPort.ToString().StartsWith(search, StringComparison.Ordinal)
                 || row.Port.ProcessId.ToString() == search
                 || row.Port.ProcessName.Contains(search, StringComparison.OrdinalIgnoreCase)
-                || (row.Project is { } project
-                    && (project.LineCode.Equals(search, StringComparison.OrdinalIgnoreCase)
-                        || project.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase))))
+                || ProjectLookup.Matches(row.Project, search))
             .OrderBy(row => row.Project is null) // your own projects first; stable, so ports stay in order
             .ToList();
 
