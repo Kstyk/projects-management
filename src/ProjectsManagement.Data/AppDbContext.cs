@@ -18,6 +18,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     /// <summary>Other computers this app controls (client side).</summary>
     public DbSet<RemoteMachine> RemoteMachines => Set<RemoteMachine>();
 
+    /// <summary>Servers managed without an agent (client side).</summary>
+    public DbSet<ServerConnection> Servers => Set<ServerConnection>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<PairedDevice>(device =>
@@ -32,6 +35,15 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             machine.Property(m => m.Name).HasMaxLength(200);
             machine.Property(m => m.BaseUrl).HasMaxLength(500);
             machine.Property(m => m.CertificateThumbprint).HasMaxLength(64);
+        });
+
+        modelBuilder.Entity<ServerConnection>(server =>
+        {
+            server.ToTable("Servers");
+            server.Property(s => s.Name).HasMaxLength(200);
+            server.Property(s => s.HostName).HasMaxLength(255);
+            server.Property(s => s.UserName).HasMaxLength(200);
+            server.Property(s => s.Protocol).HasConversion<string>().HasMaxLength(20);
         });
 
         modelBuilder.Entity<Project>(project =>

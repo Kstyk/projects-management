@@ -195,6 +195,26 @@ Wszystkie okna tego programu zamkną się natychmiast, a niezapisana praca przep
   <data name="Projects_RemoteHint" xml:space="preserve"><value>Projekty komputera {0}. Stąd je otworzysz i uruchomisz ich komendy; dodawać i edytować możesz je na tamtym komputerze.</value></data>
   <data name="Error_ProjectNotFound" xml:space="preserve"><value>Ten projekt lub komenda już nie istnieje. Lista została odświeżona.</value></data>
 
+  <!-- Servers without the agent -->
+  <data name="Machines_AddServer" xml:space="preserve"><value>Dodaj serwer</value></data>
+  <data name="Machines_AddServerHint" xml:space="preserve"><value>Serwer Windows bez zainstalowanego Projects Management: porty, procesy i sesje.</value></data>
+  <data name="Machines_ServerAdded" xml:space="preserve"><value>Połączono z: {0}.</value></data>
+  <data name="Machines_KindAgent" xml:space="preserve"><value>z agentem</value></data>
+  <data name="Machines_KindServer" xml:space="preserve"><value>serwer bez agenta</value></data>
+  <data name="AddServer_HostPlaceholder" xml:space="preserve"><value>np. srv-app01 lub 10.0.0.15</value></data>
+  <data name="AddServer_Protocol" xml:space="preserve"><value>Połączenie</value></data>
+  <data name="AddServer_WinRM" xml:space="preserve"><value>WinRM (zalecane)</value></data>
+  <data name="AddServer_Dcom" xml:space="preserve"><value>DCOM / WMI</value></data>
+  <data name="AddServer_Login" xml:space="preserve"><value>Zaloguj jako</value></data>
+  <data name="AddServer_MyAccount" xml:space="preserve"><value>Moje konto Windows (serwery w tej samej domenie)</value></data>
+  <data name="AddServer_OtherAccount" xml:space="preserve"><value>Inne konto (np. lokalny administrator serwera)</value></data>
+  <data name="AddServer_UserPlaceholder" xml:space="preserve"><value>DOMENA\użytkownik lub użytkownik</value></data>
+  <data name="AddServer_Password" xml:space="preserve"><value>Hasło</value></data>
+  <data name="AddServer_SetupHint" xml:space="preserve"><value>WinRM wymaga jednorazowego uruchomienia „winrm quickconfig” na serwerze jako administrator. Sesje wymagają też, by serwer zezwalał na zdalne wywołania usług terminalowych. Hasło jest zapisywane w postaci zaszyfrowanej dla Twojego konta Windows.</value></data>
+  <data name="AddServer_Connect" xml:space="preserve"><value>Połącz</value></data>
+  <data name="Validation_LoginRequired" xml:space="preserve"><value>Podaj nazwę użytkownika i hasło.</value></data>
+  <data name="Error_ServerUnreachable" xml:space="preserve"><value>{0} nie odpowiada przez {1}. Sprawdź nazwę, czy {1} jest skonfigurowane na serwerze i czy zapora je przepuszcza. Szczegóły: {2}</value></data>
+
   <!-- Sessions page -->
   <data name="Page_Sessions" xml:space="preserve"><value>Sesje</value></data>
   <data name="Sessions_AdministratorHint" xml:space="preserve"><value>Bez uprawnień administratora widzisz tylko własne procesy i nie możesz rozłączać ani wylogowywać innych użytkowników. Użyj Ustawienia → Uruchom ponownie jako administrator.</value></data>

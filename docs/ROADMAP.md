@@ -36,7 +36,7 @@ Ports, Windows and virtual desktops work on remote computers.
 Also done: running in the notification area and starting with Windows (the agent keeps working with the
 window closed), one running copy per computer, remote Projects (list, open, run saved commands).
 
-## Phase 5: Servers without an agent, RDP sessions (sessions done)
+## Phase 5: Servers without an agent, RDP sessions (done)
 
 - Ports and processes over WinRM/CIM, for domain-joined servers (your Windows account)
   and workgroup servers (stored credentials, encrypted with Windows DPAPI)
@@ -44,7 +44,8 @@ window closed), one running copy per computer, remote Projects (list, open, run 
   disconnect, log off, kill a process. Also works for this computer.
 
 Done: Sessions page for this computer and for computers with the agent.
-Still to do: servers without the agent (WinRM/CIM and remote Terminal Services).
+Also done: servers without the agent over WinRM or DCOM (CIM) and remote Terminal Services, with the
+current Windows account or a stored, DPAPI-encrypted login.
 
 ## Phase 6: Phone
 

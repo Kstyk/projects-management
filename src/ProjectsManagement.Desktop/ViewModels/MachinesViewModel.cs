@@ -3,11 +3,13 @@ using System.Globalization;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Data;
 using ProjectsManagement.Data.Remote;
 using ProjectsManagement.Desktop.Localization;
 using ProjectsManagement.Desktop.Services;
 using ProjectsManagement.Remote;
+using ProjectsManagement.Remote.Servers;
 using Wpf.Ui.Controls;
 
 namespace ProjectsManagement.Desktop.ViewModels;
@@ -51,7 +53,7 @@ public partial class MachinesViewModel : PageViewModel
 
     // ------------------------------------------------------------------ other computers
 
-    public ObservableCollection<AgentMachine> RemoteMachines { get; } = [];
+    public ObservableCollection<RemoteMachineRow> RemoteMachines { get; } = [];
 
     [ObservableProperty]
     public partial bool HasNoRemoteMachines { get; set; }
@@ -106,15 +108,34 @@ public partial class MachinesViewModel : PageViewModel
         await _notifier.TryAsync(async () =>
         {
             var pairing = await AgentPairing.PairAsync(form.AgentUrl!, form.Code.Trim(), Environment.MachineName);
-            var machine = await _machines.AddRemoteAsync(form.AgentUrl!, pairing);
+            var machine = await _machines.AddAgentAsync(form.AgentUrl!, pairing);
 
             RefreshRemoteMachines();
             _notifier.Success(Strings.FormatMachines_Added(machine.DisplayName));
         });
     }
 
+    /// <summary>A server without the agent: checks the connection before saving it.</summary>
     [RelayCommand]
-    private async Task SwitchToAsync(AgentMachine machine)
+    private async Task AddServerAsync()
+    {
+        var form = new AddServerViewModel();
+        if (!_dialogs.AddServer(form))
+        {
+            return;
+        }
+
+        await _notifier.TryAsync(async () =>
+        {
+            var server = await _machines.AddServerAsync(form.HostName.Trim(), form.Protocol, form.Credential);
+
+            RefreshRemoteMachines();
+            _notifier.Success(Strings.FormatMachines_ServerAdded(server.DisplayName));
+        });
+    }
+
+    [RelayCommand]
+    private async Task SwitchToAsync(IMachine machine)
     {
         await _notifier.TryAsync(async () =>
         {
@@ -124,7 +145,7 @@ public partial class MachinesViewModel : PageViewModel
     }
 
     [RelayCommand]
-    private async Task RemoveMachineAsync(AgentMachine machine)
+    private async Task RemoveMachineAsync(IMachine machine)
     {
         var confirmed = await _dialogs.ConfirmAsync(
             Strings.Machines_RemoveTitle,
@@ -139,7 +160,7 @@ public partial class MachinesViewModel : PageViewModel
 
         await _notifier.TryAsync(async () =>
         {
-            await _machines.RemoveRemoteAsync(machine);
+            await _machines.RemoveAsync(machine);
             RefreshRemoteMachines();
         });
     }
@@ -218,9 +239,9 @@ public partial class MachinesViewModel : PageViewModel
     private void RefreshRemoteMachines()
     {
         RemoteMachines.Clear();
-        foreach (var machine in _machines.Machines.OfType<AgentMachine>())
+        foreach (var machine in _machines.Machines.Where(machine => machine is not LocalMachine))
         {
-            RemoteMachines.Add(machine);
+            RemoteMachines.Add(new RemoteMachineRow(machine));
         }
 
         HasNoRemoteMachines = RemoteMachines.Count == 0;
@@ -282,4 +303,17 @@ public sealed record PairedDeviceRow(int Id, string Name, string Details)
                 device.LastSeenAtUtc?.ToLocalTime().ToString("g", CultureInfo.CurrentCulture) ?? Strings.Machines_NeverSeen))
     {
     }
+}
+
+/// <summary>Another computer in the list: one with the agent, or a server without it.</summary>
+public sealed record RemoteMachineRow(IMachine Machine)
+{
+    public string Address => Machine switch
+    {
+        AgentMachine agent => agent.BaseUrl.ToString(),
+        ServerMachine server => $"{server.HostAddress}  ·  {server.Protocol}",
+        _ => Machine.HostAddress,
+    };
+
+    public string Kind => Machine is ServerMachine ? Strings.Machines_KindServer : Strings.Machines_KindAgent;
 }

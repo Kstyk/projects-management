@@ -1,12 +1,23 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    The agent: a small HTTPS API (ASP.NET Core / Kestrel) hosted inside the desktop app,
-    plus the client the app uses to control another computer's agent.
+    Other computers:
+    - the agent: a small HTTPS API (ASP.NET Core / Kestrel) hosted inside the desktop app,
+      plus the client the app uses to control another computer's agent;
+    - servers without an agent, reached over WinRM/DCOM (CIM) and Terminal Services.
   -->
+
+  <PropertyGroup>
+    <!-- Required by [LibraryImport] source-generated P/Invoke (LogonUser). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Management.Infrastructure" />
   </ItemGroup>
 
   <ItemGroup>

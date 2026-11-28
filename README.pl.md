@@ -53,6 +53,8 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 - Parowanie jednorazowym 6-cyfrowym kodem; dostęp sparowanych urządzeń można w każdej chwili odebrać
 - Otwieranie projektów drugiego komputera i uruchamianie ich zapisanych komend; okna otwierają się na tamtym ekranie
 - Może działać w zasobniku systemowym i startować z Windows, żeby drugi komputer był zawsze osiągalny
+- Serwery bez instalowania czegokolwiek: porty, procesy i sesje Pulpitu zdalnego przez WinRM lub DCOM (WMI),
+  z kontem domenowym albo zapisanym loginem
 - Ruch idzie po HTTPS; każda strona pamięta certyfikat / token drugiej (zobacz [Bezpieczeństwo](#bezpieczeństwo))
 
 **Poza tym**
@@ -138,6 +140,8 @@ Zdalne sterowanie pozwala innemu urządzeniu zabijać procesy na Twoim komputerz
 - **HTTPS z przypiętym certyfikatem.** Agent używa samopodpisanego certyfikatu. Klient zapamiętuje jego odcisk
   przy parowaniu („zaufanie przy pierwszym użyciu”) i później odrzuca każdy inny certyfikat,
   więc **paruj w sieci, której ufasz**.
+- **Loginy serwerów.** Dla serwerów spoza domeny nazwa użytkownika i hasło są przechowywane zaszyfrowane dla Twojego
+  konta Windows (DPAPI). Najlepiej użyj osobnego konta tylko z potrzebnymi uprawnieniami.
 - **Sieć.** Używaj w sieci domowej lub firmowej albo przez VPN, np. Tailscale. Przycisk zapory otwiera port
   tylko dla sieci *prywatnych*. Nigdy nie przekierowuj portu do internetu.
 

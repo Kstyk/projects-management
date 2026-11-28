@@ -7,6 +7,7 @@ using ProjectsManagement.Core.Sessions;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Data;
 using ProjectsManagement.Remote;
+using ProjectsManagement.Remote.Servers;
 
 namespace ProjectsManagement.Desktop.Localization;
 
@@ -46,6 +47,7 @@ public static class Describe
         System.Text.Json.JsonException or System.IO.InvalidDataException => Strings.Settings_ImportInvalidFile,
         MachineUnreachableException unreachable => Strings.FormatError_MachineUnreachable(unreachable.MachineName),
         MachineAccessRevokedException revoked => Strings.FormatError_MachineRevoked(revoked.MachineName),
+        ServerUnreachableException server => Strings.FormatError_ServerUnreachable(server.ServerName, server.Protocol, server.InnerException?.Message),
         PairingRejectedException => Strings.Error_PairingRejected,
         ProjectNotFoundException => Strings.Error_ProjectNotFound,
         IOException { InnerException: SocketException { SocketErrorCode: SocketError.AddressAlreadyInUse } } => Strings.Error_PortInUse,

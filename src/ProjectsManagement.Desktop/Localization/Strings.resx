@@ -199,6 +199,26 @@ All windows of this program close immediately and unsaved work is lost. Use "Clo
   <data name="Projects_RemoteHint" xml:space="preserve"><value>Projects of {0}. Open them and run their commands from here; add or edit them on that computer.</value></data>
   <data name="Error_ProjectNotFound" xml:space="preserve"><value>This project or command no longer exists. The list has been refreshed.</value></data>
 
+  <!-- Servers without the agent -->
+  <data name="Machines_AddServer" xml:space="preserve"><value>Add server</value></data>
+  <data name="Machines_AddServerHint" xml:space="preserve"><value>A Windows server without Projects Management installed: ports, processes and sessions.</value></data>
+  <data name="Machines_ServerAdded" xml:space="preserve"><value>Connected to {0}.</value></data>
+  <data name="Machines_KindAgent" xml:space="preserve"><value>with agent</value></data>
+  <data name="Machines_KindServer" xml:space="preserve"><value>server without agent</value></data>
+  <data name="AddServer_HostPlaceholder" xml:space="preserve"><value>e.g. srv-app01 or 10.0.0.15</value></data>
+  <data name="AddServer_Protocol" xml:space="preserve"><value>Connection</value></data>
+  <data name="AddServer_WinRM" xml:space="preserve"><value>WinRM (recommended)</value></data>
+  <data name="AddServer_Dcom" xml:space="preserve"><value>DCOM / WMI</value></data>
+  <data name="AddServer_Login" xml:space="preserve"><value>Sign in as</value></data>
+  <data name="AddServer_MyAccount" xml:space="preserve"><value>My Windows account (servers in the same domain)</value></data>
+  <data name="AddServer_OtherAccount" xml:space="preserve"><value>Another account (e.g. a local administrator of the server)</value></data>
+  <data name="AddServer_UserPlaceholder" xml:space="preserve"><value>DOMAIN\user or user</value></data>
+  <data name="AddServer_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="AddServer_SetupHint" xml:space="preserve"><value>WinRM needs "winrm quickconfig" run once on the server as administrator. Sessions also need the server to allow remote Terminal Services calls. The password is stored encrypted for your Windows account.</value></data>
+  <data name="AddServer_Connect" xml:space="preserve"><value>Connect</value></data>
+  <data name="Validation_LoginRequired" xml:space="preserve"><value>Enter the user name and password.</value></data>
+  <data name="Error_ServerUnreachable" xml:space="preserve"><value>{0} does not respond over {1}. Check the name, that {1} is set up on the server and that the firewall allows it. Details: {2}</value></data>
+
   <!-- Sessions page -->
   <data name="Page_Sessions" xml:space="preserve"><value>Sessions</value></data>
   <data name="Sessions_AdministratorHint" xml:space="preserve"><value>Without administrator rights you only see your own processes and cannot disconnect or log off other users. Use Settings → Restart as administrator.</value></data>

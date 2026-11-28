@@ -124,6 +124,7 @@ public partial class App : Application
         // Remote control: this computer as an agent, and other computers it controls
         services.AddSingleton<PairedDeviceStore>();
         services.AddSingleton<RemoteMachineStore>();
+        services.AddSingleton<ServerStore>();
         services.AddSingleton<PairingCodes>();
         services.AddSingleton<IMainThread, WpfMainThread>();
         services.AddSingleton(provider => new AgentServer(

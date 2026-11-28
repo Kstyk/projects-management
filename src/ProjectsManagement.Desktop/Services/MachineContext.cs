@@ -1,8 +1,10 @@
 using System.Collections.ObjectModel;
+using System.Net;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Data.Remote;
 using ProjectsManagement.Remote;
+using ProjectsManagement.Remote.Servers;
 
 namespace ProjectsManagement.Desktop.Services;
 
@@ -13,11 +15,13 @@ namespace ProjectsManagement.Desktop.Services;
 /// </summary>
 public sealed partial class MachineContext : ObservableObject
 {
-    private readonly RemoteMachineStore _store;
+    private readonly RemoteMachineStore _agents;
+    private readonly ServerStore _servers;
 
-    public MachineContext(LocalMachine localMachine, RemoteMachineStore store)
+    public MachineContext(LocalMachine localMachine, RemoteMachineStore agents, ServerStore servers)
     {
-        _store = store;
+        _agents = agents;
+        _servers = servers;
         Local = localMachine;
         Machines = [localMachine];
         Current = localMachine;
@@ -25,19 +29,24 @@ public sealed partial class MachineContext : ObservableObject
 
     public LocalMachine Local { get; }
 
-    /// <summary>This computer first, then the paired remote computers.</summary>
+    /// <summary>This computer first, then computers with the agent, then servers without it.</summary>
     public ObservableCollection<IMachine> Machines { get; }
 
     /// <summary>Changed only through <see cref="SelectAsync"/>, after the machine answered.</summary>
     [ObservableProperty]
     public partial IMachine Current { get; private set; }
 
-    /// <summary>Adds the remote computers saved in the database.</summary>
+    /// <summary>Adds the remote computers and servers saved in the database.</summary>
     public async Task LoadRemoteMachinesAsync()
     {
-        foreach (var saved in await _store.GetAllAsync())
+        foreach (var saved in await _agents.GetAllAsync())
         {
             Machines.Add(ToAgentMachine(saved));
+        }
+
+        foreach (var saved in await _servers.GetAllAsync())
+        {
+            Machines.Add(ToServerMachine(saved));
         }
     }
 
@@ -48,24 +57,45 @@ public sealed partial class MachineContext : ObservableObject
         Current = machine;
     }
 
-    public async Task<AgentMachine> AddRemoteAsync(Uri baseUrl, PairingResult pairing)
+    public async Task<AgentMachine> AddAgentAsync(Uri baseUrl, PairingResult pairing)
     {
-        var saved = await _store.AddAsync(pairing.MachineName, baseUrl.ToString(), pairing.CertificateThumbprint, pairing.Token);
+        var saved = await _agents.AddAsync(pairing.MachineName, baseUrl.ToString(), pairing.CertificateThumbprint, pairing.Token);
         var machine = ToAgentMachine(saved);
         Machines.Add(machine);
         return machine;
     }
 
-    public async Task RemoveRemoteAsync(AgentMachine machine)
+    /// <summary>Checks the server answers with these settings, then saves it.</summary>
+    public async Task<ServerMachine> AddServerAsync(string hostName, ServerProtocol protocol, NetworkCredential? credential)
+    {
+        await new ServerMachine(0, hostName, hostName, protocol, credential).ConnectAsync();
+
+        var saved = await _servers.AddAsync(hostName, hostName, protocol, credential);
+        var machine = ToServerMachine(saved);
+        Machines.Add(machine);
+        return machine;
+    }
+
+    public async Task RemoveAsync(IMachine machine)
     {
         if (Current == machine)
         {
             await SelectAsync(Local);
         }
 
-        await _store.RemoveAsync(machine.Id);
+        switch (machine)
+        {
+            case AgentMachine agent:
+                await _agents.RemoveAsync(agent.Id);
+                agent.Dispose();
+                break;
+
+            case ServerMachine server:
+                await _servers.RemoveAsync(server.Id);
+                break;
+        }
+
         Machines.Remove(machine);
-        machine.Dispose();
     }
 
     private static AgentMachine ToAgentMachine(RemoteMachine saved) => new(
@@ -74,4 +104,11 @@ public sealed partial class MachineContext : ObservableObject
         new Uri(saved.BaseUrl),
         saved.CertificateThumbprint,
         RemoteMachineStore.ReadToken(saved));
+
+    private static ServerMachine ToServerMachine(ServerConnection saved) => new(
+        saved.Id,
+        saved.Name,
+        saved.HostName,
+        saved.Protocol,
+        ServerStore.ReadCredential(saved));
 }

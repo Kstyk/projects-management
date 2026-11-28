@@ -45,12 +45,19 @@
             <ui:Card Margin="0,0,0,12" Padding="16">
                 <StackPanel>
                     <DockPanel>
-                        <ui:Button
-                            Appearance="Primary"
-                            Command="{Binding AddMachineCommand}"
-                            Content="{x:Static loc:Strings.Machines_Add}"
-                            DockPanel.Dock="Right"
-                            Icon="{ui:SymbolIcon Add24}" />
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <ui:Button
+                                Margin="0,0,6,0"
+                                Command="{Binding AddServerCommand}"
+                                Content="{x:Static loc:Strings.Machines_AddServer}"
+                                Icon="{ui:SymbolIcon Server24}"
+                                ToolTip="{x:Static loc:Strings.Machines_AddServerHint}" />
+                            <ui:Button
+                                Appearance="Primary"
+                                Command="{Binding AddMachineCommand}"
+                                Content="{x:Static loc:Strings.Machines_Add}"
+                                Icon="{ui:SymbolIcon Add24}" />
+                        </StackPanel>
                         <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Machines_OtherSection}" />
                     </DockPanel>
                     <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Machines_OtherHint}" />
@@ -62,28 +69,31 @@
 
                     <ItemsControl ItemsSource="{Binding RemoteMachines}">
                         <ItemsControl.ItemTemplate>
-                            <DataTemplate DataType="{x:Type remote:AgentMachine}">
+                            <DataTemplate DataType="{x:Type viewModels:RemoteMachineRow}">
                                 <Border Style="{StaticResource ListRow}">
                                     <DockPanel>
                                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                             <ui:Button
                                                 Margin="0,0,6,0"
                                                 Command="{Binding DataContext.SwitchToCommand, ElementName=Root}"
-                                                CommandParameter="{Binding}"
+                                                CommandParameter="{Binding Machine}"
                                                 Content="{x:Static loc:Strings.Machines_Connect}"
                                                 Icon="{ui:SymbolIcon PlugConnected24}" />
                                             <ui:Button
                                                 Command="{Binding DataContext.RemoveMachineCommand, ElementName=Root}"
-                                                CommandParameter="{Binding}"
+                                                CommandParameter="{Binding Machine}"
                                                 Icon="{ui:SymbolIcon Delete24}"
                                                 ToolTip="{x:Static loc:Strings.Common_Delete}" />
                                         </StackPanel>
                                         <StackPanel VerticalAlignment="Center">
-                                            <TextBlock FontWeight="SemiBold" Text="{Binding DisplayName}" />
+                                            <TextBlock FontWeight="SemiBold">
+                                                <Run Text="{Binding Machine.DisplayName, Mode=OneWay}" />
+                                                <Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Kind, Mode=OneWay, StringFormat='  ·  {0}'}" />
+                                            </TextBlock>
                                             <TextBlock
                                                 FontFamily="{StaticResource MonospaceFont}"
                                                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                                Text="{Binding BaseUrl}" />
+                                                Text="{Binding Address}" />
                                         </StackPanel>
                                     </DockPanel>
                                 </Border>

@@ -53,6 +53,8 @@ Projects Management keeps all of that one click away.
 - Pairing with a one-time 6-digit code; paired devices can be revoked at any time
 - Open the other computer's projects and run their saved commands; windows open on that computer's screen
 - Can keep running in the notification area and start with Windows, so the other computer stays reachable
+- Servers without anything installed: ports, processes and Remote Desktop sessions over WinRM or DCOM (WMI),
+  with your domain account or a stored login
 - Traffic is HTTPS; each side remembers the other's certificate / token (see [Security](#security))
 
 **And also**
@@ -137,6 +139,8 @@ Remote control lets another device kill processes on your computer, so it is bui
 - **HTTPS with a pinned certificate.** The agent uses a self-signed certificate. The client remembers its
   fingerprint when pairing ("trust on first use") and refuses any other certificate afterwards,
   so **pair on a network you trust**.
+- **Server logins.** For servers outside your domain the user name and password are stored encrypted for your
+  Windows account (DPAPI). Prefer a dedicated account with only the rights you need.
 - **Network.** Use it on your home or office network, or over a VPN such as Tailscale.
   The firewall button allows the port on *private* networks only. Never forward the port to the internet.
 
