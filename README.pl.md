@@ -89,8 +89,8 @@ Nowe wersje pobierają się w tle; pojawia się pasek z przyciskiem *Aktualizuj 
 Wymagania: Windows 10/11 i [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```powershell
-git clone <adres-repozytorium>
-cd projects-management
+git clone https://github.com/Kstyk/ProjectsManagement.git
+cd ProjectsManagement
 dotnet build
 dotnet test
 dotnet run --project src/ProjectsManagement.Desktop
