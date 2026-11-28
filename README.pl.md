@@ -31,10 +31,15 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 - Wyszukiwanie po nazwie, folderze lub tagu, ulubione, notatki
 - Otwieranie projektu w Eksploratorze, VS Code, Wierszu polecenia, Windows PowerShell, PowerShell 7, Git Bash lub Windows Terminal
 - Zapisane komendy, których często używasz (`npm run dev`, `dotnet watch`, ...), każda z własną powłoką i folderem roboczym
+- Każdy projekt ma kod i kolor linii jak w metrze (`SHP`, `API`), widoczne wszędzie, gdzie się pojawia
+- Od razu widać, które projekty działają i na jakich portach
+- Zaznaczenie kilku projektów (Ctrl/Shift+klik) i usunięcie ich z listy za jednym razem
 
 **Porty**
 - Każde gniazdo TCP/UDP z procesem, który je trzyma, czyli `netstat -ano`, tylko czytelnie
-- Filtrowanie po porcie, PID lub nazwie procesu, opcjonalne auto-odświeżanie
+- Przy każdym porcie widać projekt, do którego należy (proces lub jego rodzic działa z folderu projektu);
+  porty Twoich projektów są na górze listy
+- Filtrowanie po porcie, PID, procesie lub projekcie, opcjonalne auto-odświeżanie
 - Zabicie procesu, żeby zwolnić port, albo otwarcie `http://localhost:<port>` w przeglądarce
 
 **Okna**
@@ -58,7 +63,7 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 - Ruch idzie po HTTPS; każda strona pamięta certyfikat / token drugiej (zobacz [Bezpieczeństwo](#bezpieczeństwo))
 
 **Poza tym**
-- Interfejs po polsku i po angielsku
+- Interfejs po polsku i po angielsku; motyw ciemny, jasny albo jak w Windows
 - Instalator i automatyczne aktualizacje
 - Lokalna baza SQLite na każdym komputerze, eksport/import JSON do przenoszenia listy między komputerami
 - Działa bez uprawnień administratora; jednym kliknięciem uruchomisz go ponownie jako administrator,
@@ -67,11 +72,17 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 <table>
   <tr>
     <td><img src="docs/screenshots/ports-pl.png" alt="Porty" /></td>
-    <td><img src="docs/screenshots/windows.png" alt="Otwarte okna" /></td>
+    <td><img src="docs/screenshots/windows-pl.png" alt="Otwarte okna" /></td>
   </tr>
   <tr>
-    <td align="center">Porty</td>
+    <td align="center">Porty, każdy ze swoim projektem</td>
     <td align="center">Otwarte okna</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/projects-light.png" alt="Motyw jasny" /></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">Motyw jasny</td>
   </tr>
 </table>
 
@@ -88,7 +99,8 @@ Nowe wersje pobierają się w tle; pojawia się pasek z przyciskiem *Aktualizuj 
 | Obszar | Technologia |
 |---|---|
 | Środowisko | [.NET 10](https://dotnet.microsoft.com/), C# 14 |
-| Interfejs | WPF z motywem Fluent [WPF-UI](https://github.com/lepoco/wpfui) (Mica, jasny/ciemny jak w Windows) |
+| Interfejs | WPF z kontrolkami [WPF-UI](https://github.com/lepoco/wpfui) we własnym wyglądzie "Linie": kolor akcentu Windows, motyw ciemny/jasny |
+| Czcionki | [Overpass](https://overpassfont.org/) i [Martian Mono](https://github.com/evilmartians/mono), obie na licencji SIL Open Font License, dołączone do aplikacji |
 | MVVM | [CommunityToolkit.Mvvm](https://learn.microsoft.com/dotnet/communitytoolkit/mvvm/) (właściwości i komendy generowane w czasie kompilacji) |
 | Wstrzykiwanie zależności | Microsoft.Extensions.DependencyInjection |
 | Baza danych | SQLite przez [Entity Framework Core](https://learn.microsoft.com/ef/core/), z migracjami |
@@ -200,8 +212,8 @@ Zasady, które warto znać przed zmianami:
 
 ## Plany
 
-Dalej w kolejce: zarządzanie innymi komputerami z tej aplikacji (agent na własnych PC, serwery bez agenta przez WinRM,
-sesje RDP), potem aplikacja na telefon, ikona w zasobniku i status Git.
+Gotowe: projekty, porty, okna, pulpity wirtualne, sesje, inne komputery (agent lub serwery bez agenta)
+i nowy wygląd "Linie". Dalej w kolejce: aplikacja na telefon, szybki przełącznik projektów pod skrótem klawiszowym i status Git.
 Szczegóły w [docs/ROADMAP.md](docs/ROADMAP.md) (po angielsku).
 
 ## Współtworzenie

@@ -106,7 +106,7 @@
                         Text="{Binding ProcessSummary}" />
                     <ui:TextBox
                         Icon="{ui:SymbolIcon Search24}"
-                        PlaceholderText="{x:Static loc:Strings.Ports_SearchPlaceholder}"
+                        PlaceholderText="{x:Static loc:Strings.Sessions_SearchPlaceholder}"
                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
                 </DockPanel>
 

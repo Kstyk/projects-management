@@ -31,10 +31,15 @@ Projects Management keeps all of that one click away.
 - Search by name, folder or tag; mark favorites; add notes
 - Open a project in Explorer, VS Code, Command Prompt, Windows PowerShell, PowerShell 7, Git Bash or Windows Terminal
 - Save commands you run often (`npm run dev`, `dotnet watch`, ...), each with its own shell and working folder
+- Every project gets a line code and colour, like a metro line (`SHP`, `API`), used everywhere it appears
+- See at a glance which projects are running and on which ports
+- Select several projects (Ctrl/Shift+click) to remove them from the list in one go
 
 **Ports**
 - Every TCP/UDP socket with the process that owns it, like `netstat -ano` but readable
-- Filter by port, PID or process name; optional auto-refresh
+- Each port shows the project it belongs to (the process, or its parent, runs from the project folder);
+  your projects' ports are listed first
+- Filter by port, PID, process or project; optional auto-refresh
 - Kill the process to free a port, or open `http://localhost:<port>` in the browser
 
 **Windows**
@@ -58,7 +63,7 @@ Projects Management keeps all of that one click away.
 - Traffic is HTTPS; each side remembers the other's certificate / token (see [Security](#security))
 
 **And also**
-- English and Polish UI
+- English and Polish UI; dark or light theme, or follow Windows
 - Installer and automatic updates
 - Local SQLite database per computer, with JSON export/import to move your list between machines
 - Runs without administrator rights; one click restarts it elevated when you need to kill a system-owned process
@@ -69,8 +74,14 @@ Projects Management keeps all of that one click away.
     <td><img src="docs/screenshots/windows.png" alt="Open windows" /></td>
   </tr>
   <tr>
-    <td align="center">Ports</td>
+    <td align="center">Ports, each with its project</td>
     <td align="center">Open windows</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/projects-light.png" alt="Light theme" /></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">Light theme</td>
   </tr>
 </table>
 
@@ -87,11 +98,12 @@ New versions are downloaded in the background; you get a banner with an *Update 
 | Area | Technology |
 |---|---|
 | Runtime | [.NET 10](https://dotnet.microsoft.com/), C# 14 |
-| UI | WPF with the [WPF-UI](https://github.com/lepoco/wpfui) Fluent theme (Mica, dark/light following Windows) |
+| UI | WPF with [WPF-UI](https://github.com/lepoco/wpfui) controls in an own "Linie" look: Windows accent colour, dark/light theme |
+| Fonts | [Overpass](https://overpassfont.org/) and [Martian Mono](https://github.com/evilmartians/mono), both under the SIL Open Font License, shipped with the app |
 | MVVM | [CommunityToolkit.Mvvm](https://learn.microsoft.com/dotnet/communitytoolkit/mvvm/) (source-generated properties and commands) |
 | Dependency injection | Microsoft.Extensions.DependencyInjection |
 | Database | SQLite via [Entity Framework Core](https://learn.microsoft.com/ef/core/), with migrations |
-| Windows integration | Win32 P/Invoke (`LibraryImport`): IP Helper API for ports, `EnumWindows` and friends for windows |
+| Windows integration | Win32 P/Invoke (`LibraryImport`): IP Helper API for ports, `EnumWindows` and friends for windows, Toolhelp + `NtQueryInformationProcess` to tie processes to projects |
 | Virtual desktops | [Slions.VirtualDesktop](https://github.com/Slion/VirtualDesktop) (adapts to the undocumented Windows API of each build) |
 | Remote control | ASP.NET Core minimal API on Kestrel, hosted inside the app; self-signed HTTPS certificate, DPAPI for stored secrets |
 | Localization | `.resx` files + [ResxSourceGenerator](https://github.com/dotnet/roslyn-analyzers) for strongly typed `Strings` |
@@ -199,8 +211,8 @@ Conventions worth knowing before you change something:
 
 ## Roadmap
 
-Next up: managing other computers from this app (an agent on your own PCs, agentless servers over WinRM,
-RDP sessions), then a phone app, tray icon and Git status. Details in [docs/ROADMAP.md](docs/ROADMAP.md).
+Done: projects, ports, windows, virtual desktops, sessions, other computers (agent or agentless servers)
+and the "Linie" redesign. Next up: a phone app, a quick project switcher on a global hotkey and Git status. Details in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Contributing
 

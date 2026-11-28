@@ -121,6 +121,7 @@ Foldery na dysku pozostaną nietknięte.</value></data>
   <data name="Ports_ColumnProtocol" xml:space="preserve"><value>Protokół</value></data>
   <data name="Ports_ColumnPort" xml:space="preserve"><value>Port</value></data>
   <data name="Ports_ColumnProject" xml:space="preserve"><value>Projekt</value></data>
+  <data name="Sessions_SearchPlaceholder" xml:space="preserve"><value>Nazwa procesu lub PID</value></data>
   <data name="Projects_RunningTooltip" xml:space="preserve"><value>Działa: jego procesy nasłuchują na tych portach</value></data>
   <data name="Projects_RunningOnPorts" xml:space="preserve"><value>Działa na porcie</value></data>
   <data name="Ports_ColumnLocal" xml:space="preserve"><value>Adres lokalny</value></data>

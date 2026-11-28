@@ -47,16 +47,25 @@ Done: Sessions page for this computer and for computers with the agent.
 Also done: servers without the agent over WinRM or DCOM (CIM) and remote Terminal Services, with the
 current Windows account or a stored, DPAPI-encrypted login.
 
-## Phase 6: Phone
+## Phase 6: "Linie" redesign (done)
+
+- Own look inspired by transit signage: Overpass and Martian Mono fonts, Windows accent colour,
+  dark/light theme setting, route-map side menu and a faint route-map backdrop
+- Project line codes and colours; saved commands shown like a departures board
+- Ports tied to projects: the Ports page shows each port's project, the Projects page shows which
+  projects are running and on which ports
+- Sort arrows in tables, removing several projects at once
+
+## Phase 7: Phone
 
 - Web app (PWA) served by the agent, paired with a QR code: projects and commands, ports, windows, desktops
 
 ## Ideas for later
 
-- Tray icon and a global hotkey (e.g. `Ctrl+Alt+P`) that opens a quick project switcher
+- A global hotkey (e.g. `Ctrl+Alt+P`) that opens a quick project switcher
 - Git status per project: branch, uncommitted changes, ahead/behind
 - Track processes started from the app (Windows Job Objects): "stop everything started for project X"
-- Link ports to projects, highlight conflicts
+- Highlight port conflicts between projects
 - Open a project on a chosen virtual desktop
 - Window and process icons in the lists
 - Project templates, command output log
