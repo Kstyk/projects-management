@@ -60,6 +60,16 @@
     -->
     <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">
         <Setter Property="Padding" Value="11,8,11,3" />
+        <Style.Resources>
+            <!--  Icons have no such extra space, so they move back up by the same 3 px  -->
+            <Style TargetType="ui:SymbolIcon">
+                <Setter Property="RenderTransform">
+                    <Setter.Value>
+                        <TranslateTransform Y="-3" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </Style.Resources>
     </Style>
 
     <!--  Secondary actions: text only, no box, so the primary action stands out  -->
