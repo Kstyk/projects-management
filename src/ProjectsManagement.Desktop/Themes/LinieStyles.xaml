@@ -52,6 +52,15 @@
 
     <!--  ============================================================ buttons  -->
 
+    <!--
+        Overpass reserves more space above the letters than below, so with WPF-UI's default
+        padding (11,5,11,6) button text sits about 3 px high. Moving 3 px of padding from the
+        bottom to the top centres it without changing the button's height.
+    -->
+    <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">
+        <Setter Property="Padding" Value="11,8,11,3" />
+    </Style>
+
     <!--  Secondary actions: text only, no box, so the primary action stands out  -->
     <Style
         x:Key="QuietButton"
