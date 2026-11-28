@@ -12,6 +12,7 @@
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
     <!-- WMI/CIM for servers without the agent. 3.x is the version for modern .NET (4.x is .NET Framework only). -->
     <PackageVersion Include="Microsoft.Management.Infrastructure" Version="3.0.0" />
+    <PackageVersion Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
     <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="10.0.15" />
     <PackageVersion Include="Velopack" Version="1.2.161" />
     <!-- Virtual desktops: wraps the undocumented Windows API and adapts to each Windows build. -->

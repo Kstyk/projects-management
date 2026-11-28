@@ -8,6 +8,7 @@
     xmlns:projects="clr-namespace:ProjectsManagement.Core.Projects;assembly=ProjectsManagement.Core"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:viewModels="clr-namespace:ProjectsManagement.Desktop.ViewModels"
+    xmlns:views="clr-namespace:ProjectsManagement.Desktop.Views"
     x:Name="Root"
     d:DataContext="{d:DesignInstance Type=viewModels:ProjectsViewModel}"
     d:DesignHeight="700"
@@ -20,458 +21,482 @@
         </Style>
     </UserControl.Resources>
 
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="400" />
-            <ColumnDefinition Width="28" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
+    <DockPanel>
+        <!--  Built-in terminal across the whole page, shown once a terminal is open  -->
+        <views:TerminalPanel
+            Height="320"
+            Margin="0,12,0,0"
+            DataContext="{Binding Terminals}"
+            DockPanel.Dock="Bottom"
+            Visibility="{Binding HasSessions, Converter={StaticResource BoolToVisibility}}" />
 
-        <!--  ============================================================ project list  -->
-        <Grid Grid.Column="0">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="400" />
+                <ColumnDefinition Width="28" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
 
-            <StackPanel Grid.Row="0">
-                <TextBlock Style="{StaticResource PageTitle}" Text="{x:Static loc:Strings.Page_Projects}" />
-                <TextBlock
-                    Style="{StaticResource Lede}"
-                    Text="{Binding ProjectSummary}"
-                    ToolTip="{x:Static loc:Strings.Projects_MultiSelectHint}" />
-            </StackPanel>
+            <!--  ============================================================ project list  -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
-            <DockPanel Grid.Row="1" Margin="0,0,0,14">
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <ui:Button
-                        Margin="10,0,0,0"
-                        Appearance="Primary"
-                        Command="{Binding AddProjectCommand}"
-                        Content="{x:Static loc:Strings.Projects_Add}"
-                        ToolTip="{x:Static loc:Strings.Projects_AddTooltip}"
-                        Visibility="{Binding IsEditable, Converter={StaticResource BoolToVisibility}}" />
-                    <ui:Button
-                        Margin="8,0,0,0"
-                        Command="{Binding ScanFolderCommand}"
-                        Content="{x:Static loc:Strings.Projects_Scan}"
-                        ToolTip="{x:Static loc:Strings.Projects_ScanTooltip}"
-                        Visibility="{Binding IsEditable, Converter={StaticResource BoolToVisibility}}" />
+                <StackPanel Grid.Row="0">
+                    <TextBlock Style="{StaticResource PageTitle}" Text="{x:Static loc:Strings.Page_Projects}" />
+                    <TextBlock
+                        Style="{StaticResource Lede}"
+                        Text="{Binding ProjectSummary}"
+                        ToolTip="{x:Static loc:Strings.Projects_MultiSelectHint}" />
                 </StackPanel>
-                <ui:TextBox
-                    Icon="{ui:SymbolIcon Search24}"
-                    PlaceholderText="{x:Static loc:Strings.Projects_SearchShort}"
-                    Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
-            </DockPanel>
 
-            <!--  For a remote computer: its projects are listed but edited over there  -->
-            <TextBlock
-                Grid.Row="2"
-                Margin="0,0,0,10"
-                Style="{StaticResource Muted}"
-                Text="{Binding RemoteHint}"
-                Visibility="{Binding IsEditable, Converter={StaticResource InverseBoolToVisibility}}" />
+                <DockPanel Grid.Row="1" Margin="0,0,0,14">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <ui:Button
+                            Margin="10,0,0,0"
+                            Appearance="Primary"
+                            Command="{Binding AddProjectCommand}"
+                            Content="{x:Static loc:Strings.Projects_Add}"
+                            ToolTip="{x:Static loc:Strings.Projects_AddTooltip}"
+                            Visibility="{Binding IsEditable, Converter={StaticResource BoolToVisibility}}" />
+                        <ui:Button
+                            Margin="8,0,0,0"
+                            Command="{Binding ScanFolderCommand}"
+                            Content="{x:Static loc:Strings.Projects_Scan}"
+                            ToolTip="{x:Static loc:Strings.Projects_ScanTooltip}"
+                            Visibility="{Binding IsEditable, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                    <ui:TextBox
+                        Icon="{ui:SymbolIcon Search24}"
+                        PlaceholderText="{x:Static loc:Strings.Projects_SearchShort}"
+                        Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                </DockPanel>
 
-            <!--  Shown once several projects are selected with Ctrl/Shift+click  -->
-            <DockPanel
-                Grid.Row="3"
-                Margin="0,0,0,10"
-                Visibility="{Binding HasMultipleSelection, Converter={StaticResource BoolToVisibility}}">
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <ui:Button
-                        Click="OnClearSelectionClick"
-                        Content="{x:Static loc:Strings.Projects_ClearSelection}"
-                        Style="{StaticResource QuietButton}" />
-                    <ui:Button
-                        Command="{Binding DeleteSelectedProjectsCommand}"
-                        Content="{x:Static loc:Strings.Projects_RemoveSelected}"
-                        Style="{StaticResource DangerTextButton}"
-                        Visibility="{Binding IsEditable, Converter={StaticResource BoolToVisibility}}" />
-                </StackPanel>
+                <!--  For a remote computer: its projects are listed but edited over there  -->
                 <TextBlock
-                    VerticalAlignment="Center"
-                    FontWeight="Bold"
-                    Text="{Binding MultipleSelectionSummary}" />
-            </DockPanel>
+                    Grid.Row="2"
+                    Margin="0,0,0,10"
+                    Style="{StaticResource Muted}"
+                    Text="{Binding RemoteHint}"
+                    Visibility="{Binding IsEditable, Converter={StaticResource InverseBoolToVisibility}}" />
 
-            <ListBox
-                x:Name="ProjectList"
-                Grid.Row="4"
-                Background="Transparent"
-                BorderThickness="0"
-                ItemContainerStyle="{StaticResource LinieRow}"
-                ItemsSource="{Binding ProjectsView}"
-                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                SelectedItem="{Binding SelectedProject}"
-                SelectionChanged="OnProjectSelectionChanged"
-                SelectionMode="Extended">
-                <ListBox.ItemTemplate>
-                    <DataTemplate DataType="{x:Type projects:Project}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <ContentControl
-                                Grid.Column="0"
-                                Margin="0,0,12,0"
-                                VerticalAlignment="Center"
-                                Content="{Binding}"
-                                ContentTemplate="{StaticResource LineBullet}"
-                                Focusable="False" />
-                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                <DockPanel>
-                                    <!--  Logos of the main technologies, after the name  -->
-                                    <ItemsControl
-                                        Margin="8,0,0,0"
-                                        VerticalAlignment="Center"
-                                        DockPanel.Dock="Right"
-                                        Focusable="False"
-                                        ItemTemplate="{StaticResource TechnologyIcon}"
-                                        ItemsSource="{Binding Stack}">
-                                        <ItemsControl.ItemsPanel>
-                                            <ItemsPanelTemplate>
-                                                <StackPanel Orientation="Horizontal" />
-                                            </ItemsPanelTemplate>
-                                        </ItemsControl.ItemsPanel>
-                                    </ItemsControl>
-                                    <TextBlock
-                                        FontSize="15"
-                                        FontWeight="Bold"
-                                        Foreground="{DynamicResource Linie.Text}"
-                                        Text="{Binding Name}"
-                                        TextTrimming="CharacterEllipsis" />
-                                </DockPanel>
-                                <TextBlock
-                                    FontSize="11"
-                                    Foreground="{DynamicResource Linie.Muted}"
-                                    Style="{StaticResource Code}"
-                                    Text="{Binding Path}"
-                                    ToolTip="{Binding Path}" />
-                                <TextBlock
-                                    FontSize="12"
-                                    Foreground="{DynamicResource Linie.Danger}"
-                                    Text="{x:Static loc:Strings.Projects_FolderMissing}"
-                                    Visibility="{Binding FolderExists, Converter={StaticResource InverseBoolToVisibility}}" />
-                            </StackPanel>
-                            <!--  "● 5173": the project is running, its dev server listens on that port  -->
-                            <StackPanel
-                                Grid.Column="2"
-                                Margin="8,0,0,0"
-                                VerticalAlignment="Center"
-                                Orientation="Horizontal"
-                                ToolTip="{x:Static loc:Strings.Projects_RunningTooltip}">
-                                <StackPanel.Visibility>
-                                    <MultiBinding Converter="{StaticResource ProjectPorts}" ConverterParameter="Visibility">
-                                        <Binding Path="Id" />
-                                        <Binding Path="DataContext.ListeningPorts" ElementName="Root" />
-                                    </MultiBinding>
-                                </StackPanel.Visibility>
-                                <Ellipse
-                                    Width="7"
-                                    Height="7"
-                                    Margin="0,0,6,0"
+                <!--  Shown once several projects are selected with Ctrl/Shift+click  -->
+                <DockPanel
+                    Grid.Row="3"
+                    Margin="0,0,0,10"
+                    Visibility="{Binding HasMultipleSelection, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <ui:Button
+                            Click="OnClearSelectionClick"
+                            Content="{x:Static loc:Strings.Projects_ClearSelection}"
+                            Style="{StaticResource QuietButton}" />
+                        <ui:Button
+                            Command="{Binding DeleteSelectedProjectsCommand}"
+                            Content="{x:Static loc:Strings.Projects_RemoveSelected}"
+                            Style="{StaticResource DangerTextButton}"
+                            Visibility="{Binding IsEditable, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontWeight="Bold"
+                        Text="{Binding MultipleSelectionSummary}" />
+                </DockPanel>
+
+                <ListBox
+                    x:Name="ProjectList"
+                    Grid.Row="4"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ItemContainerStyle="{StaticResource LinieRow}"
+                    ItemsSource="{Binding ProjectsView}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                    SelectedItem="{Binding SelectedProject}"
+                    SelectionChanged="OnProjectSelectionChanged"
+                    SelectionMode="Extended">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type projects:Project}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ContentControl
+                                    Grid.Column="0"
+                                    Margin="0,0,12,0"
                                     VerticalAlignment="Center"
-                                    Fill="{DynamicResource Linie.Ok}" />
-                                <TextBlock
-                                    FontSize="11"
-                                    Foreground="{DynamicResource Linie.Ok}"
-                                    Style="{StaticResource Code}">
-                                    <TextBlock.Text>
-                                        <MultiBinding Converter="{StaticResource ProjectPorts}">
+                                    Content="{Binding}"
+                                    ContentTemplate="{StaticResource LineBullet}"
+                                    Focusable="False" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <DockPanel>
+                                        <!--  Logos of the main technologies, after the name  -->
+                                        <ItemsControl
+                                            Margin="8,0,0,0"
+                                            VerticalAlignment="Center"
+                                            DockPanel.Dock="Right"
+                                            Focusable="False"
+                                            ItemTemplate="{StaticResource TechnologyIcon}"
+                                            ItemsSource="{Binding Stack}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                        </ItemsControl>
+                                        <TextBlock
+                                            FontSize="15"
+                                            FontWeight="Bold"
+                                            Foreground="{DynamicResource Linie.Text}"
+                                            Text="{Binding Name}"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                    <TextBlock
+                                        FontSize="11"
+                                        Foreground="{DynamicResource Linie.Muted}"
+                                        Style="{StaticResource Code}"
+                                        Text="{Binding Path}"
+                                        ToolTip="{Binding Path}" />
+                                    <TextBlock
+                                        FontSize="12"
+                                        Foreground="{DynamicResource Linie.Danger}"
+                                        Text="{x:Static loc:Strings.Projects_FolderMissing}"
+                                        Visibility="{Binding FolderExists, Converter={StaticResource InverseBoolToVisibility}}" />
+                                </StackPanel>
+                                <!--  "● 5173": the project is running, its dev server listens on that port  -->
+                                <StackPanel
+                                    Grid.Column="2"
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    ToolTip="{x:Static loc:Strings.Projects_RunningTooltip}">
+                                    <StackPanel.Visibility>
+                                        <MultiBinding Converter="{StaticResource ProjectPorts}" ConverterParameter="Visibility">
                                             <Binding Path="Id" />
                                             <Binding Path="DataContext.ListeningPorts" ElementName="Root" />
                                         </MultiBinding>
-                                    </TextBlock.Text>
-                                </TextBlock>
-                            </StackPanel>
-                            <ui:SymbolIcon
-                                Grid.Column="3"
-                                Margin="8,0,0,0"
-                                VerticalAlignment="Center"
-                                Filled="True"
-                                Foreground="{DynamicResource Linie.Muted}"
-                                Symbol="Star24"
-                                Visibility="{Binding IsFavorite, Converter={StaticResource BoolToVisibility}}" />
-                        </Grid>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
+                                    </StackPanel.Visibility>
+                                    <Ellipse
+                                        Width="7"
+                                        Height="7"
+                                        Margin="0,0,6,0"
+                                        VerticalAlignment="Center"
+                                        Fill="{DynamicResource Linie.Ok}" />
+                                    <TextBlock
+                                        FontSize="11"
+                                        Foreground="{DynamicResource Linie.Ok}"
+                                        Style="{StaticResource Code}">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource ProjectPorts}">
+                                                <Binding Path="Id" />
+                                                <Binding Path="DataContext.ListeningPorts" ElementName="Root" />
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+                                <ui:SymbolIcon
+                                    Grid.Column="3"
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Filled="True"
+                                    Foreground="{DynamicResource Linie.Muted}"
+                                    Symbol="Star24"
+                                    Visibility="{Binding IsFavorite, Converter={StaticResource BoolToVisibility}}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
 
-            <!--  First run  -->
-            <StackPanel
-                Grid.Row="4"
-                Margin="16"
-                VerticalAlignment="Center"
-                Visibility="{Binding HasNoProjects, Converter={StaticResource BoolToVisibility}}">
-                <TextBlock
-                    HorizontalAlignment="Center"
-                    FontSize="16"
-                    FontWeight="Bold"
-                    Text="{x:Static loc:Strings.Projects_EmptyTitle}" />
-                <TextBlock
-                    Margin="0,8,0,0"
-                    HorizontalAlignment="Center"
-                    Style="{StaticResource Muted}"
-                    Text="{x:Static loc:Strings.Projects_EmptyHint}"
-                    TextAlignment="Center" />
-            </StackPanel>
-        </Grid>
-
-        <!--  ============================================================ selected project  -->
-        <ScrollViewer
-            Grid.Column="2"
-            VerticalScrollBarVisibility="Auto"
-            Visibility="{Binding HasSelection, Converter={StaticResource BoolToVisibility}}">
-            <StackPanel DataContext="{Binding SelectedProject}">
-
-                <Grid Margin="0,0,0,4">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <ContentControl
-                        Grid.Column="0"
-                        Margin="0,0,16,0"
-                        VerticalAlignment="Center"
-                        Content="{Binding}"
-                        ContentTemplate="{StaticResource LineBulletLarge}"
-                        Focusable="False" />
+                <!--  First run  -->
+                <StackPanel
+                    Grid.Row="4"
+                    Margin="16"
+                    VerticalAlignment="Center"
+                    Visibility="{Binding HasNoProjects, Converter={StaticResource BoolToVisibility}}">
                     <TextBlock
-                        Grid.Column="1"
-                        VerticalAlignment="Center"
-                        FontSize="28"
-                        FontWeight="ExtraBold"
-                        Text="{Binding Name}"
-                        TextTrimming="CharacterEllipsis" />
-                    <StackPanel
-                        Grid.Column="2"
-                        Orientation="Horizontal"
-                        Style="{StaticResource EditOnly}">
-                        <ui:Button
-                            Command="{Binding DataContext.ToggleFavoriteCommand, ElementName=Root}"
-                            Content="{x:Static loc:Strings.Projects_Favorite}"
-                            Style="{StaticResource QuietButton}" />
-                        <ui:Button
-                            Command="{Binding DataContext.EditProjectCommand, ElementName=Root}"
-                            Content="{x:Static loc:Strings.Common_Edit}"
-                            Style="{StaticResource QuietButton}" />
-                        <ui:Button
-                            Command="{Binding DataContext.DeleteProjectCommand, ElementName=Root}"
-                            Content="{x:Static loc:Strings.Projects_Remove}"
-                            Style="{StaticResource QuietButton}" />
-                    </StackPanel>
-                </Grid>
+                        HorizontalAlignment="Center"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Text="{x:Static loc:Strings.Projects_EmptyTitle}" />
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource Muted}"
+                        Text="{x:Static loc:Strings.Projects_EmptyHint}"
+                        TextAlignment="Center" />
+                </StackPanel>
+            </Grid>
 
-                <!--  Path and tags line up with the name, past the bullet  -->
-                <StackPanel Margin="80,0,0,24">
-                    <TextBox
-                        Padding="0"
-                        Background="Transparent"
-                        BorderThickness="0"
-                        FontFamily="{StaticResource CodeFont}"
-                        Foreground="{DynamicResource Linie.Muted}"
-                        IsReadOnly="True"
-                        Text="{Binding Path, Mode=OneWay}" />
-                    <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
-                        <StackPanel.Visibility>
-                            <MultiBinding Converter="{StaticResource ProjectPorts}" ConverterParameter="Visibility">
-                                <Binding Path="Id" />
-                                <Binding Path="DataContext.ListeningPorts" ElementName="Root" />
-                            </MultiBinding>
-                        </StackPanel.Visibility>
-                        <Ellipse
-                            Width="8"
-                            Height="8"
-                            Margin="0,0,8,0"
+            <!--  ============================================================ selected project  -->
+            <ScrollViewer
+                Grid.Column="2"
+                VerticalScrollBarVisibility="Auto"
+                Visibility="{Binding HasSelection, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel DataContext="{Binding SelectedProject}">
+
+                    <Grid Margin="0,0,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ContentControl
+                            Grid.Column="0"
+                            Margin="0,0,16,0"
                             VerticalAlignment="Center"
-                            Fill="{DynamicResource Linie.Ok}" />
+                            Content="{Binding}"
+                            ContentTemplate="{StaticResource LineBulletLarge}"
+                            Focusable="False" />
                         <TextBlock
-                            Margin="0,0,8,0"
+                            Grid.Column="1"
                             VerticalAlignment="Center"
-                            FontWeight="Bold"
-                            Foreground="{DynamicResource Linie.Ok}"
-                            Text="{x:Static loc:Strings.Projects_RunningOnPorts}" />
-                        <TextBlock
-                            VerticalAlignment="Center"
-                            Foreground="{DynamicResource Linie.Text}"
-                            Style="{StaticResource Code}">
-                            <TextBlock.Text>
-                                <MultiBinding Converter="{StaticResource ProjectPorts}">
+                            FontSize="28"
+                            FontWeight="ExtraBold"
+                            Text="{Binding Name}"
+                            TextTrimming="CharacterEllipsis" />
+                        <StackPanel
+                            Grid.Column="2"
+                            Orientation="Horizontal"
+                            Style="{StaticResource EditOnly}">
+                            <ui:Button
+                                Command="{Binding DataContext.ToggleFavoriteCommand, ElementName=Root}"
+                                Content="{x:Static loc:Strings.Projects_Favorite}"
+                                Style="{StaticResource QuietButton}" />
+                            <ui:Button
+                                Command="{Binding DataContext.EditProjectCommand, ElementName=Root}"
+                                Content="{x:Static loc:Strings.Common_Edit}"
+                                Style="{StaticResource QuietButton}" />
+                            <ui:Button
+                                Command="{Binding DataContext.DeleteProjectCommand, ElementName=Root}"
+                                Content="{x:Static loc:Strings.Projects_Remove}"
+                                Style="{StaticResource QuietButton}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!--  Path and tags line up with the name, past the bullet  -->
+                    <StackPanel Margin="80,0,0,24">
+                        <TextBox
+                            Padding="0"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            FontFamily="{StaticResource CodeFont}"
+                            Foreground="{DynamicResource Linie.Muted}"
+                            IsReadOnly="True"
+                            Text="{Binding Path, Mode=OneWay}" />
+                        <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                            <StackPanel.Visibility>
+                                <MultiBinding Converter="{StaticResource ProjectPorts}" ConverterParameter="Visibility">
                                     <Binding Path="Id" />
                                     <Binding Path="DataContext.ListeningPorts" ElementName="Root" />
                                 </MultiBinding>
-                            </TextBlock.Text>
-                        </TextBlock>
-                    </StackPanel>
-                    <ItemsControl
-                        Margin="0,8,0,0"
-                        Focusable="False"
-                        ItemTemplate="{StaticResource TechnologyLabel}"
-                        ItemsSource="{Binding Stack}">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                    </ItemsControl>
-                    <ItemsControl Margin="0,6,0,0" ItemsSource="{Binding Tags}">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock
-                                    Margin="0,0,10,0"
-                                    FontSize="12"
-                                    Foreground="{DynamicResource Linie.Muted}"
-                                    Text="{Binding StringFormat='#{0}'}" />
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                    <TextBlock
-                        Margin="0,10,0,0"
-                        Text="{Binding Notes}"
-                        TextWrapping="Wrap"
-                        Visibility="{Binding Notes, Converter={StaticResource NotNullToVisibility}}" />
-                </StackPanel>
-
-                <!--  Open  -->
-                <TextBlock Style="{StaticResource SectionLabel}" Text="{Binding Source={x:Static loc:Strings.Projects_OpenSection}, Converter={StaticResource UpperCase}}" />
-                <WrapPanel Margin="0,0,0,28">
-                    <ui:Button
-                        Margin="0,0,8,8"
-                        Appearance="Primary"
-                        Command="{Binding DataContext.OpenDefaultTerminalCommand, ElementName=Root}"
-                        Content="{x:Static loc:Strings.Projects_Terminal}"
-                        ToolTip="{x:Static loc:Strings.Projects_TerminalTooltip}" />
-                    <ui:Button
-                        Margin="0,0,8,8"
-                        Command="{Binding DataContext.OpenInExplorerCommand, ElementName=Root}"
-                        Content="{x:Static loc:Strings.Projects_Explorer}" />
-                    <ui:Button
-                        Margin="0,0,8,8"
-                        Command="{Binding DataContext.OpenInVisualStudioCodeCommand, ElementName=Root}"
-                        Content="{x:Static loc:Strings.Projects_VsCode}" />
-                    <!--  Less used shells live in a menu, so the row does not wrap  -->
-                    <ui:Button
-                        x:Name="OtherShellButton"
-                        Margin="0,0,8,8"
-                        Click="OnOtherShellClick"
-                        Tag="{Binding DataContext, ElementName=Root}"
-                        Content="{x:Static loc:Strings.Projects_OtherShell}"
-                        Icon="{ui:SymbolIcon ChevronDown16}"
-                        Style="{StaticResource QuietButton}">
-                        <ui:Button.ContextMenu>
-                            <ContextMenu ItemsSource="{Binding PlacementTarget.Tag.Shells, RelativeSource={RelativeSource Self}}">
-                                <ContextMenu.ItemContainerStyle>
-                                    <Style BasedOn="{StaticResource {x:Type MenuItem}}" TargetType="MenuItem">
-                                        <Setter Property="Header" Value="{Binding Converter={StaticResource ShellName}}" />
-                                        <Setter Property="Command" Value="{Binding PlacementTarget.Tag.OpenTerminalCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
-                                        <Setter Property="CommandParameter" Value="{Binding}" />
-                                    </Style>
-                                </ContextMenu.ItemContainerStyle>
-                            </ContextMenu>
-                        </ui:Button.ContextMenu>
-                    </ui:Button>
-                </WrapPanel>
-
-                <!--  Saved commands, as a departures board  -->
-                <DockPanel>
-                    <ui:Button
-                        Margin="0,-8,0,0"
-                        Command="{Binding DataContext.AddCommandCommand, ElementName=Root}"
-                        Content="{x:Static loc:Strings.Projects_AddCommand}"
-                        DockPanel.Dock="Right"
-                        Style="{StaticResource QuietButton}"
-                        Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
-                    <TextBlock Style="{StaticResource SectionLabel}" Text="{Binding Source={x:Static loc:Strings.Projects_CommandsSection}, Converter={StaticResource UpperCase}}" />
-                </DockPanel>
-                <Border BorderBrush="{DynamicResource Linie.Text}" BorderThickness="0,2,0,0">
-                    <StackPanel>
-                        <TextBlock
-                            Margin="0,12,0,0"
-                                                        Text="{x:Static loc:Strings.Projects_CommandsHint}">
-                            <TextBlock.Style>
-                                <Style BasedOn="{StaticResource Muted}" TargetType="TextBlock">
-                                    <Setter Property="Visibility" Value="Collapsed" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Commands.Count}" Value="0">
-                                            <Setter Property="Visibility" Value="Visible" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
-
-                        <ItemsControl ItemsSource="{Binding Commands}">
+                            </StackPanel.Visibility>
+                            <Ellipse
+                                Width="8"
+                                Height="8"
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                Fill="{DynamicResource Linie.Ok}" />
+                            <TextBlock
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                FontWeight="Bold"
+                                Foreground="{DynamicResource Linie.Ok}"
+                                Text="{x:Static loc:Strings.Projects_RunningOnPorts}" />
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Foreground="{DynamicResource Linie.Text}"
+                                Style="{StaticResource Code}">
+                                <TextBlock.Text>
+                                    <MultiBinding Converter="{StaticResource ProjectPorts}">
+                                        <Binding Path="Id" />
+                                        <Binding Path="DataContext.ListeningPorts" ElementName="Root" />
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </StackPanel>
+                        <ItemsControl
+                            Margin="0,8,0,0"
+                            Focusable="False"
+                            ItemTemplate="{StaticResource TechnologyLabel}"
+                            ItemsSource="{Binding Stack}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                        <ItemsControl Margin="0,6,0,0" ItemsSource="{Binding Tags}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
-                                <DataTemplate DataType="{x:Type projects:ProjectCommand}">
-                                    <Border
-                                        Padding="0,10"
-                                        BorderBrush="{DynamicResource Linie.Rule}"
-                                        BorderThickness="0,0,0,1">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="140" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock
-                                                Grid.Column="0"
-                                                VerticalAlignment="Center"
-                                                FontWeight="Bold"
-                                                Text="{Binding Name}"
-                                                TextTrimming="CharacterEllipsis" />
-                                            <TextBlock
-                                                Grid.Column="1"
-                                                Margin="0,0,12,0"
-                                                VerticalAlignment="Center"
-                                                Style="{StaticResource Code}"
-                                                Text="{Binding CommandText}"
-                                                ToolTip="{Binding CommandText}" />
-                                            <TextBlock
-                                                Grid.Column="2"
-                                                MinWidth="130"
-                                                VerticalAlignment="Center"
-                                                FontSize="13"
-                                                Foreground="{DynamicResource Linie.Muted}"
-                                                Text="{Binding Shell, Converter={StaticResource ShellName}}" />
-                                            <StackPanel Grid.Column="3" Orientation="Horizontal">
-                                                <ui:Button
-                                                    Command="{Binding DataContext.RunCommandCommand, ElementName=Root}"
-                                                    CommandParameter="{Binding}"
-                                                    Content="{x:Static loc:Strings.Common_Run}" />
-                                                <ui:Button
-                                                    Command="{Binding DataContext.EditCommandCommand, ElementName=Root}"
-                                                    CommandParameter="{Binding}"
-                                                    Content="{x:Static loc:Strings.Common_Edit}"
-                                                    Style="{StaticResource QuietButton}"
-                                                    Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
-                                                <ui:Button
-                                                    Command="{Binding DataContext.DeleteCommandCommand, ElementName=Root}"
-                                                    CommandParameter="{Binding}"
-                                                    Content="{x:Static loc:Strings.Common_Delete}"
-                                                    Style="{StaticResource QuietButton}"
-                                                    Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
-                                            </StackPanel>
-                                        </Grid>
-                                    </Border>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Margin="0,0,10,0"
+                                        FontSize="12"
+                                        Foreground="{DynamicResource Linie.Muted}"
+                                        Text="{Binding StringFormat='#{0}'}" />
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
+                        <TextBlock
+                            Margin="0,10,0,0"
+                            Text="{Binding Notes}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding Notes, Converter={StaticResource NotNullToVisibility}}" />
                     </StackPanel>
-                </Border>
-            </StackPanel>
-        </ScrollViewer>
-    </Grid>
+
+                    <!--  Open  -->
+                    <TextBlock Style="{StaticResource SectionLabel}" Text="{Binding Source={x:Static loc:Strings.Projects_OpenSection}, Converter={StaticResource UpperCase}}" />
+                    <WrapPanel Margin="0,0,0,28">
+                        <ui:Button
+                            Margin="0,0,8,8"
+                            Appearance="Primary"
+                            Command="{Binding DataContext.OpenDefaultTerminalCommand, ElementName=Root}"
+                            Content="{x:Static loc:Strings.Projects_Terminal}"
+                            ToolTip="{x:Static loc:Strings.Projects_TerminalTooltip}" />
+                        <ui:Button
+                            Margin="-4,0,8,8"
+                            Command="{Binding DataContext.OpenTerminalWindowCommand, ElementName=Root}"
+                            Content="↗"
+                            Style="{StaticResource QuietButton}"
+                            ToolTip="{x:Static loc:Strings.Projects_TerminalWindow}"
+                            Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
+                        <ui:Button
+                            Margin="0,0,8,8"
+                            Command="{Binding DataContext.OpenInExplorerCommand, ElementName=Root}"
+                            Content="{x:Static loc:Strings.Projects_Explorer}" />
+                        <ui:Button
+                            Margin="0,0,8,8"
+                            Command="{Binding DataContext.OpenInVisualStudioCodeCommand, ElementName=Root}"
+                            Content="{x:Static loc:Strings.Projects_VsCode}" />
+                        <!--  Less used shells live in a menu, so the row does not wrap  -->
+                        <ui:Button
+                            x:Name="OtherShellButton"
+                            Margin="0,0,8,8"
+                            Click="OnOtherShellClick"
+                            Tag="{Binding DataContext, ElementName=Root}"
+                            Content="{x:Static loc:Strings.Projects_OtherShell}"
+                            Icon="{ui:SymbolIcon ChevronDown16}"
+                            Style="{StaticResource QuietButton}">
+                            <ui:Button.ContextMenu>
+                                <ContextMenu ItemsSource="{Binding PlacementTarget.Tag.Shells, RelativeSource={RelativeSource Self}}">
+                                    <ContextMenu.ItemContainerStyle>
+                                        <Style BasedOn="{StaticResource {x:Type MenuItem}}" TargetType="MenuItem">
+                                            <Setter Property="Header" Value="{Binding Converter={StaticResource ShellName}}" />
+                                            <Setter Property="Command" Value="{Binding PlacementTarget.Tag.OpenTerminalCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                            <Setter Property="CommandParameter" Value="{Binding}" />
+                                        </Style>
+                                    </ContextMenu.ItemContainerStyle>
+                                </ContextMenu>
+                            </ui:Button.ContextMenu>
+                        </ui:Button>
+                    </WrapPanel>
+
+                    <!--  Saved commands, as a departures board  -->
+                    <DockPanel>
+                        <ui:Button
+                            Margin="0,-8,0,0"
+                            Command="{Binding DataContext.AddCommandCommand, ElementName=Root}"
+                            Content="{x:Static loc:Strings.Projects_AddCommand}"
+                            DockPanel.Dock="Right"
+                            Style="{StaticResource QuietButton}"
+                            Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
+                        <TextBlock Style="{StaticResource SectionLabel}" Text="{Binding Source={x:Static loc:Strings.Projects_CommandsSection}, Converter={StaticResource UpperCase}}" />
+                    </DockPanel>
+                    <Border BorderBrush="{DynamicResource Linie.Text}" BorderThickness="0,2,0,0">
+                        <StackPanel>
+                            <TextBlock
+                                Margin="0,12,0,0"
+                                                            Text="{x:Static loc:Strings.Projects_CommandsHint}">
+                                <TextBlock.Style>
+                                    <Style BasedOn="{StaticResource Muted}" TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Commands.Count}" Value="0">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
+                            <ItemsControl ItemsSource="{Binding Commands}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type projects:ProjectCommand}">
+                                        <Border
+                                            Padding="0,10"
+                                            BorderBrush="{DynamicResource Linie.Rule}"
+                                            BorderThickness="0,0,0,1">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="140" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock
+                                                    Grid.Column="0"
+                                                    VerticalAlignment="Center"
+                                                    FontWeight="Bold"
+                                                    Text="{Binding Name}"
+                                                    TextTrimming="CharacterEllipsis" />
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    Margin="0,0,12,0"
+                                                    VerticalAlignment="Center"
+                                                    Style="{StaticResource Code}"
+                                                    Text="{Binding CommandText}"
+                                                    ToolTip="{Binding CommandText}" />
+                                                <TextBlock
+                                                    Grid.Column="2"
+                                                    MinWidth="130"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="13"
+                                                    Foreground="{DynamicResource Linie.Muted}"
+                                                    Text="{Binding Shell, Converter={StaticResource ShellName}}" />
+                                                <StackPanel Grid.Column="3" Orientation="Horizontal">
+                                                    <ui:Button
+                                                        Command="{Binding DataContext.RunCommandCommand, ElementName=Root}"
+                                                        CommandParameter="{Binding}"
+                                                        Content="{x:Static loc:Strings.Common_Run}" />
+                                                    <ui:Button
+                                                        Command="{Binding DataContext.RunCommandInWindowCommand, ElementName=Root}"
+                                                        CommandParameter="{Binding}"
+                                                        Content="↗"
+                                                        Style="{StaticResource QuietButton}"
+                                                        ToolTip="{x:Static loc:Strings.Commands_RunInWindow}"
+                                                        Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
+                                                    <ui:Button
+                                                        Command="{Binding DataContext.EditCommandCommand, ElementName=Root}"
+                                                        CommandParameter="{Binding}"
+                                                        Content="{x:Static loc:Strings.Common_Edit}"
+                                                        Style="{StaticResource QuietButton}"
+                                                        Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
+                                                    <ui:Button
+                                                        Command="{Binding DataContext.DeleteCommandCommand, ElementName=Root}"
+                                                        CommandParameter="{Binding}"
+                                                        Content="{x:Static loc:Strings.Common_Delete}"
+                                                        Style="{StaticResource QuietButton}"
+                                                        Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
 </UserControl>

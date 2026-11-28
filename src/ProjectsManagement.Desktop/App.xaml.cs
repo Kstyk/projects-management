@@ -84,6 +84,8 @@ public partial class App : Application
         // shutdown on the UI thread could deadlock, because the UI thread is the one blocked.
         if (_services is not null)
         {
+            // Terminals first and on this thread (their timers belong to it): ends everything they started.
+            _services.GetService<TerminalsViewModel>()?.Dispose();
             Task.Run(() => _services.DisposeAsync().AsTask()).Wait(TimeSpan.FromSeconds(5));
         }
 
@@ -142,6 +144,7 @@ public partial class App : Application
         services.AddSingleton<AppThemeService>();
 
         // Pages and window
+        services.AddSingleton<TerminalsViewModel>();
         services.AddSingleton<ProjectsViewModel>();
         services.AddSingleton<PortsViewModel>();
         services.AddSingleton<OpenWindowsViewModel>();

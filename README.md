@@ -31,6 +31,8 @@ Projects Management keeps all of that one click away.
 - Search by name, folder or tag; mark favorites; add notes
 - Open a project in Explorer, VS Code, Command Prompt, Windows PowerShell, PowerShell 7, Git Bash or Windows Terminal
 - Save commands you run often (`npm run dev`, `dotnet watch`, ...), each with its own shell and working folder
+- Built-in terminal: shells and saved commands run in tabs at the bottom of the window (PowerShell, cmd, Git Bash),
+  with colours, links and copy/paste; Stop ends the command and everything it started. Or open them in a window of their own
 - Every project gets a line code and colour, like a metro line (`SHP`, `API`), used everywhere it appears
 - See at a glance which projects are running and on which ports
 - Logos of the main technologies of each project (React, Django, .NET, ...), read from its files
@@ -101,6 +103,7 @@ New versions are downloaded in the background; you get a banner with an *Update 
 |---|---|
 | Runtime | [.NET 10](https://dotnet.microsoft.com/), C# 14 |
 | UI | WPF with [WPF-UI](https://github.com/lepoco/wpfui) controls in an own "Linie" look: Windows accent colour, dark/light theme |
+| Built-in terminal | Windows pseudo console (ConPTY) and job objects; [xterm.js](https://xtermjs.org) (MIT) in [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) |
 | Technology logos | [Simple Icons](https://simpleicons.org) (CC0); logos are trademarks of their owners |
 | Fonts | [Overpass](https://overpassfont.org/) and [Martian Mono](https://github.com/evilmartians/mono), both under the SIL Open Font License, shipped with the app |
 | MVVM | [CommunityToolkit.Mvvm](https://learn.microsoft.com/dotnet/communitytoolkit/mvvm/) (source-generated properties and commands) |

@@ -25,6 +25,12 @@ public sealed class AppThemeService
 
     public ThemePreference Preference { get; private set; } = ThemePreference.System;
 
+    /// <summary>The light/dark palette was swapped; things not drawn by WPF (the terminal) repaint themselves.</summary>
+    public static event Action? PaletteChanged;
+
+    /// <summary>Whether the light palette is in use right now.</summary>
+    public static bool IsLight { get; private set; }
+
     /// <summary>Applies a preference. Call once before the main window exists, then again on every change.</summary>
     public void Apply(ThemePreference preference)
     {
@@ -74,6 +80,8 @@ public sealed class AppThemeService
             return;
         }
 
+        IsLight = source == LightPalette;
+
         if (_palette is not null)
         {
             resources.Remove(_palette);
@@ -82,5 +90,6 @@ public sealed class AppThemeService
         // Added last so it wins over the dictionaries before it.
         _palette = new ResourceDictionary { Source = source };
         resources.Add(_palette);
+        PaletteChanged?.Invoke();
     }
 }

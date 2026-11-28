@@ -1,0 +1,89 @@
+<!doctype html>
+<!--
+    The built-in terminal: xterm.js draws the screen, the app (TerminalView) runs the shell in a
+    Windows pseudo console. Messages go both ways through chrome.webview:
+      app → page: output, paste, theme, clear, focus
+      page → app: ready, input, resize, copy, paste-request, open-url
+-->
+<html>
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="xterm.css" />
+    <style>
+        @font-face { font-family: "Martian Mono"; src: url("fonts/MartianMono-CnRg.ttf"); font-weight: normal; }
+        @font-face { font-family: "Martian Mono"; src: url("fonts/MartianMono-CnBd.ttf"); font-weight: bold; }
+        html, body { margin: 0; height: 100%; overflow: hidden; }
+        #terminal { position: absolute; inset: 6px 4px 4px 10px; }
+        .xterm-viewport::-webkit-scrollbar { width: 8px; }
+        .xterm-viewport::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.4); border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div id="terminal"></div>
+    <script src="xterm.js"></script>
+    <script src="addon-fit.js"></script>
+    <script src="addon-web-links.js"></script>
+    <script>
+        const send = message => window.chrome.webview.postMessage(message);
+
+        const term = new Terminal({
+            fontFamily: '"Martian Mono", "Cascadia Mono", Consolas, monospace',
+            fontSize: 13,
+            lineHeight: 1.15,
+            cursorBlink: true,
+            scrollback: 10000,
+            allowProposedApi: true,
+        });
+        const fit = new FitAddon.FitAddon();
+        term.loadAddon(fit);
+        // Links open in the default browser, not inside the terminal.
+        term.loadAddon(new WebLinksAddon.WebLinksAddon((event, url) => send({ type: "open-url", url })));
+
+        // Like Windows Terminal: Ctrl+C copies when text is selected, otherwise it stops the running program.
+        term.attachCustomKeyEventHandler(event => {
+            if (event.type !== "keydown" || !event.ctrlKey) {
+                return true;
+            }
+
+            const key = event.key.toLowerCase();
+            if (key === "c" && (event.shiftKey || term.hasSelection())) {
+                send({ type: "copy", text: term.getSelection() });
+                term.clearSelection();
+                return false;
+            }
+
+            if (key === "v") {
+                send({ type: "paste-request" });
+                return false;
+            }
+
+            return true;
+        });
+
+        term.onData(data => send({ type: "input", data }));
+        term.onResize(size => send({ type: "resize", cols: size.cols, rows: size.rows }));
+
+        window.chrome.webview.addEventListener("message", event => {
+            const message = event.data;
+            switch (message.type) {
+                case "output": term.write(message.data); break;
+                case "paste": term.paste(message.data); break;
+                case "clear": term.reset(); break;
+                case "focus": term.focus(); break;
+                case "theme":
+                    term.options.theme = message.theme;
+                    document.body.style.background = message.theme.background;
+                    break;
+            }
+        });
+
+        // Measure the characters only once the font has loaded, otherwise the columns come out wrong.
+        document.fonts.load('13px "Martian Mono"').finally(() => {
+            term.open(document.getElementById("terminal"));
+            fit.fit();
+            new ResizeObserver(() => fit.fit()).observe(document.getElementById("terminal"));
+            send({ type: "ready", cols: term.cols, rows: term.rows });
+        });
+    </script>
+</body>
+</html>

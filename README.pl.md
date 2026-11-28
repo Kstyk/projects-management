@@ -31,6 +31,8 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 - Wyszukiwanie po nazwie, folderze lub tagu, ulubione, notatki
 - Otwieranie projektu w Eksploratorze, VS Code, Wierszu polecenia, Windows PowerShell, PowerShell 7, Git Bash lub Windows Terminal
 - Zapisane komendy, których często używasz (`npm run dev`, `dotnet watch`, ...), każda z własną powłoką i folderem roboczym
+- Wbudowany terminal: powłoki i zapisane komendy działają w kartach na dole okna (PowerShell, cmd, Git Bash),
+  z kolorami, linkami i kopiowaniem; Zatrzymaj kończy komendę i wszystko, co uruchomiła. Albo otwórz je w osobnym oknie
 - Każdy projekt ma kod i kolor linii jak w metrze (`SHP`, `API`), widoczne wszędzie, gdzie się pojawia
 - Od razu widać, które projekty działają i na jakich portach
 - Logo głównych technologii każdego projektu (React, Django, .NET, ...), rozpoznanych z jego plików
@@ -102,6 +104,7 @@ Nowe wersje pobierają się w tle; pojawia się pasek z przyciskiem *Aktualizuj 
 |---|---|
 | Środowisko | [.NET 10](https://dotnet.microsoft.com/), C# 14 |
 | Interfejs | WPF z kontrolkami [WPF-UI](https://github.com/lepoco/wpfui) we własnym wyglądzie "Linie": kolor akcentu Windows, motyw ciemny/jasny |
+| Wbudowany terminal | Pseudokonsola Windows (ConPTY) i obiekty zadań (job objects); [xterm.js](https://xtermjs.org) (MIT) w [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) |
 | Logo technologii | [Simple Icons](https://simpleicons.org) (CC0); logotypy są znakami towarowymi ich właścicieli |
 | Czcionki | [Overpass](https://overpassfont.org/) i [Martian Mono](https://github.com/evilmartians/mono), obie na licencji SIL Open Font License, dołączone do aplikacji |
 | MVVM | [CommunityToolkit.Mvvm](https://learn.microsoft.com/dotnet/communitytoolkit/mvvm/) (właściwości i komendy generowane w czasie kompilacji) |

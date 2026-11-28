@@ -22,6 +22,15 @@
 
   <ItemGroup>
     <!--
+      The built-in terminal: xterm.js (MIT, license next to it) shown in WebView2.
+      These are files on disk because WebView2 loads them as a small local website.
+    -->
+    <Content Include="Assets\Terminal\**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Fonts\MartianMono-*.ttf" Link="Assets\Terminal\fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
       UI texts. A source generator turns Strings.resx into the Strings class (Strings.Projects_Add, ...).
       It runs inside the compiler, so the class is also visible while WPF compiles XAML.
     -->
@@ -34,6 +43,7 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" Condition="'$(Configuration)' == 'Debug'" />
     <PackageReference Include="Microsoft.CodeAnalysis.ResxSourceGenerator" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Web.WebView2" />
     <PackageReference Include="Velopack" />
     <PackageReference Include="WPF-UI" />
     <PackageReference Include="WPF-UI.Tray" />

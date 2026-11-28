@@ -25,9 +25,11 @@ public partial class ProjectsViewModel : PageViewModel
     private readonly DispatcherTimer _portsTimer = new() { Interval = TimeSpan.FromSeconds(5) };
     private bool _isReadingPorts;
 
-    public ProjectsViewModel(ProjectRepository repository, MachineContext machines, DialogService dialogs, Notifier notifier)
+    public ProjectsViewModel(
+        ProjectRepository repository, MachineContext machines, DialogService dialogs, Notifier notifier, TerminalsViewModel terminals)
     {
         _repository = repository;
+        Terminals = terminals;
         _machines = machines;
         _dialogs = dialogs;
         _notifier = notifier;
@@ -54,6 +56,9 @@ public partial class ProjectsViewModel : PageViewModel
     public string RemoteHint => Strings.FormatProjects_RemoteHint(Machine.DisplayName);
 
     public ObservableCollection<Project> Projects { get; } = [];
+
+    /// <summary>The built-in terminal's tabs, shown at the bottom of the page.</summary>
+    public TerminalsViewModel Terminals { get; }
 
     /// <summary>The project list as shown on screen, filtered by <see cref="SearchText"/>.</summary>
     public ICollectionView ProjectsView { get; }
@@ -294,16 +299,29 @@ public partial class ProjectsViewModel : PageViewModel
     [RelayCommand]
     private Task OpenInVisualStudioCodeAsync() => LaunchAsync(ProjectLaunchKind.VisualStudioCode);
 
+    /// <summary>In the built-in terminal for this computer's projects; on the other computer's screen for remote ones.</summary>
     [RelayCommand]
-    private Task OpenTerminalAsync(ShellKind shell) => LaunchAsync(ProjectLaunchKind.Terminal, shell);
+    private Task OpenTerminalAsync(ShellKind shell) =>
+        IsEditable ? OpenInAppAsync(project => Terminals.Open(project, shell)) : LaunchAsync(ProjectLaunchKind.Terminal, shell);
 
     [RelayCommand]
-    private Task OpenDefaultTerminalAsync() => LaunchAsync(ProjectLaunchKind.Terminal);
+    private Task OpenDefaultTerminalAsync() =>
+        IsEditable ? OpenInAppAsync(project => Terminals.Open(project, project.DefaultShell)) : LaunchAsync(ProjectLaunchKind.Terminal);
+
+    /// <summary>The project's default shell in a window of its own, like before the built-in terminal.</summary>
+    [RelayCommand]
+    private Task OpenTerminalWindowAsync() => LaunchAsync(ProjectLaunchKind.Terminal);
 
     // ------------------------------------------------------------------ saved commands
 
     [RelayCommand]
-    private Task RunCommandAsync(ProjectCommand command) => LaunchAsync(ProjectLaunchKind.Command, commandId: command.Id);
+    private Task RunCommandAsync(ProjectCommand command) =>
+        IsEditable
+            ? OpenInAppAsync(project => Terminals.Open(project, command.Shell, command))
+            : LaunchAsync(ProjectLaunchKind.Command, commandId: command.Id);
+
+    [RelayCommand]
+    private Task RunCommandInWindowAsync(ProjectCommand command) => LaunchAsync(ProjectLaunchKind.Command, commandId: command.Id);
 
     [RelayCommand]
     private async Task AddCommandAsync()
@@ -365,6 +383,18 @@ public partial class ProjectsViewModel : PageViewModel
     }
 
     // ------------------------------------------------------------------ helpers
+
+    /// <summary>Opens the selected project in the built-in terminal and remembers it as recently used.</summary>
+    private async Task OpenInAppAsync(Action<Project> open)
+    {
+        if (SelectedProject is not { } project)
+        {
+            return;
+        }
+
+        open(project);
+        await _notifier.TryAsync(() => _repository.MarkOpenedAsync(project.Id));
+    }
 
     /// <summary>Opens the selected project or runs one of its commands, on the machine it belongs to.</summary>
     private async Task LaunchAsync(ProjectLaunchKind kind, ShellKind? shell = null, int? commandId = null)

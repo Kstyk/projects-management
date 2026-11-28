@@ -59,7 +59,16 @@ current Windows account or a stored, DPAPI-encrypted login.
 - Other computers found on the local network (UDP broadcast) in Add computer
 - Technology logos per project (Simple Icons), detected from package.json, requirements.txt, *.csproj, ...
 
-## Phase 7: Phone
+## Phase 7: Built-in terminal (done)
+
+- Shells and saved commands run in tabs inside the app (ConPTY + xterm.js in WebView2), PowerShell, cmd and Git Bash
+- Each tab is a job object: Stop or closing the app ends the command and every process it started
+- Processes started in a tab belong to its project, so their ports show the project's line
+- Separate windows stay available (the ↗ buttons); remote computers still open terminals on their own screen
+
+Next: terminals of another computer shown here (through the agent), editing remote projects.
+
+## Phase 8: Phone
 
 - Web app (PWA) served by the agent, paired with a QR code: projects and commands, ports, windows, desktops
 
@@ -67,7 +76,7 @@ current Windows account or a stored, DPAPI-encrypted login.
 
 - A global hotkey (e.g. `Ctrl+Alt+P`) that opens a quick project switcher
 - Git status per project: branch, uncommitted changes, ahead/behind
-- Track processes started from the app (Windows Job Objects): "stop everything started for project X"
+- "Stop everything started for project X" across all its terminal tabs
 - Highlight port conflicts between projects
 - Open a project on a chosen virtual desktop
 - Window and process icons in the lists

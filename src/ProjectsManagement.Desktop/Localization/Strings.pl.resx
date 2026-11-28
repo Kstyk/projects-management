@@ -78,7 +78,7 @@
   <data name="Projects_Remove" xml:space="preserve"><value>Usuń z listy</value></data>
   <data name="Projects_OpenSection" xml:space="preserve"><value>Otwórz</value></data>
   <data name="Projects_Terminal" xml:space="preserve"><value>Terminal</value></data>
-  <data name="Projects_TerminalTooltip" xml:space="preserve"><value>Otwiera domyślną powłokę projektu</value></data>
+  <data name="Projects_TerminalTooltip" xml:space="preserve"><value>Otwiera domyślną powłokę projektu we wbudowanym terminalu</value></data>
   <data name="Projects_Explorer" xml:space="preserve"><value>Eksplorator</value></data>
   <data name="Projects_VsCode" xml:space="preserve"><value>VS Code</value></data>
   <data name="Projects_CommandsSection" xml:space="preserve"><value>Komendy</value></data>
@@ -124,6 +124,13 @@ Foldery na dysku pozostaną nietknięte.</value></data>
   <data name="AddMachine_Searching" xml:space="preserve"><value>Szukam w sieci…</value></data>
   <data name="AddMachine_NoneFound" xml:space="preserve"><value>Nic nie znaleziono. Na drugim komputerze włącz zdalne sterowanie (strona Komputery) i zezwól na nie w zaporze albo wpisz jego adres poniżej.</value></data>
   <data name="AddMachine_SearchAgain" xml:space="preserve"><value>Szukaj ponownie</value></data>
+  <data name="Terminal_Exited" xml:space="preserve"><value>Proces zakończył się z kodem {0}</value></data>
+  <data name="Terminal_Restart" xml:space="preserve"><value>Uruchom ponownie</value></data>
+  <data name="Terminal_Stop" xml:space="preserve"><value>Zatrzymaj</value></data>
+  <data name="Terminal_StopTooltip" xml:space="preserve"><value>Zatrzymuje powłokę i wszystko, co z niej uruchomiono (także serwery deweloperskie)</value></data>
+  <data name="Terminal_Close" xml:space="preserve"><value>Zamknij terminal (zatrzymuje to, co w nim działa)</value></data>
+  <data name="Projects_TerminalWindow" xml:space="preserve"><value>Otwórz terminal w osobnym oknie</value></data>
+  <data name="Commands_RunInWindow" xml:space="preserve"><value>Uruchom w osobnym oknie</value></data>
   <data name="Common_Project" xml:space="preserve"><value>Projekt</value></data>
   <data name="Sessions_SearchPlaceholder" xml:space="preserve"><value>Proces, PID lub projekt</value></data>
   <data name="Projects_RunningTooltip" xml:space="preserve"><value>Działa: jego procesy nasłuchują na tych portach</value></data>
