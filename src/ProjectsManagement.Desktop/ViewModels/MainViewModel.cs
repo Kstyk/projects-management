@@ -1,5 +1,7 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Data;
 using ProjectsManagement.Desktop.Localization;
 using ProjectsManagement.Desktop.Services;
@@ -12,6 +14,8 @@ public partial class MainViewModel : ObservableObject
     private readonly UpdateService _updates;
     private readonly SettingsStore _settings;
     private readonly Notifier _notifier;
+    private readonly MachineContext _machines;
+    private readonly IReadOnlyList<PageViewModel> _allPages;
     private UpdateInfo? _availableUpdate;
 
     public MainViewModel(
@@ -19,6 +23,7 @@ public partial class MainViewModel : ObservableObject
         PortsViewModel ports,
         OpenWindowsViewModel openWindows,
         SettingsViewModel settings,
+        MachineContext machines,
         UpdateService updates,
         SettingsStore settingsStore,
         Notifier notifier)
@@ -26,12 +31,23 @@ public partial class MainViewModel : ObservableObject
         _updates = updates;
         _settings = settingsStore;
         _notifier = notifier;
+        _machines = machines;
 
-        Pages = [projects, ports, openWindows, settings];
+        _allPages = [projects, ports, openWindows, settings];
+        Pages = [.. _allPages];
         CurrentPage = projects;
+
+        _machines.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(MachineContext.Current))
+            {
+                OnMachineChanged();
+            }
+        };
     }
 
-    public IReadOnlyList<PageViewModel> Pages { get; }
+    /// <summary>Pages in the side menu: only those the selected machine supports.</summary>
+    public ObservableCollection<PageViewModel> Pages { get; }
 
     [ObservableProperty]
     public partial PageViewModel CurrentPage { get; set; }
@@ -71,6 +87,39 @@ public partial class MainViewModel : ObservableObject
     }
 
     partial void OnUpdateMessageChanged(string? value) => OnPropertyChanged(nameof(IsUpdateAvailable));
+
+    /// <summary>
+    /// Shows only the pages the new machine supports and refreshes the visible page,
+    /// which now reads from the new machine.
+    /// </summary>
+    private void OnMachineChanged()
+    {
+        var machine = _machines.Current;
+        var supported = _allPages.Where(page => machine.Supports(page.RequiredCapability)).ToList();
+
+        // Move away from a page that is about to disappear before removing it from the menu.
+        if (!supported.Contains(CurrentPage))
+        {
+            CurrentPage = supported[0];
+        }
+        else
+        {
+            _ = CurrentPage.OnActivatedAsync();
+        }
+
+        // Update the menu item by item: clearing it would make the menu deselect the current page.
+        foreach (var page in _allPages)
+        {
+            if (!supported.Contains(page))
+            {
+                Pages.Remove(page);
+            }
+            else if (!Pages.Contains(page))
+            {
+                Pages.Insert(supported.IndexOf(page), page);
+            }
+        }
+    }
 
     [RelayCommand(CanExecute = nameof(CanInstallUpdate))]
     private async Task InstallUpdateAsync()

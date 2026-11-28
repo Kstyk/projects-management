@@ -2,6 +2,7 @@
 using System.Windows.Threading;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Core.VirtualDesktops;
 using ProjectsManagement.Data;
@@ -73,6 +74,8 @@ public partial class App : Application
         });
         services.AddSingleton<ShellLauncher>();
         services.AddSingleton<VirtualDesktopService>();
+        services.AddSingleton<LocalMachine>();
+        services.AddSingleton<MachineContext>();
         services.AddSingleton<UpdateService>();
 
         // UI services

@@ -25,7 +25,7 @@ public static class WindowManager
                 if (processId != Environment.ProcessId)
                 {
                     windows.Add(new WindowEntry(
-                        handle,
+                        handle.ToInt64(),
                         GetTitle(handle),
                         processId,
                         processes.GetName(processId),

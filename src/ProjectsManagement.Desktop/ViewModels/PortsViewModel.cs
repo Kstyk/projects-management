@@ -1,8 +1,8 @@
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.Ports;
-using ProjectsManagement.Core.Processes;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Desktop.Localization;
 using ProjectsManagement.Desktop.Services;
@@ -14,20 +14,24 @@ public partial class PortsViewModel : PageViewModel
 {
     private readonly DialogService _dialogs;
     private readonly Notifier _notifier;
+    private readonly MachineContext _machines;
     private readonly DispatcherTimer _autoRefreshTimer = new() { Interval = TimeSpan.FromSeconds(3) };
     private IReadOnlyList<PortEntry> _allPorts = [];
     private bool _isRefreshing;
 
-    public PortsViewModel(DialogService dialogs, Notifier notifier)
+    public PortsViewModel(MachineContext machines, DialogService dialogs, Notifier notifier)
     {
         _dialogs = dialogs;
         _notifier = notifier;
+        _machines = machines;
         _autoRefreshTimer.Tick += async (_, _) => await RefreshAsync();
     }
 
     public override string Title => Strings.Page_Ports;
 
     public override SymbolRegular Icon => SymbolRegular.PlugConnected24;
+
+    public override MachineCapabilities RequiredCapability => MachineCapabilities.Ports;
 
     [ObservableProperty]
     public partial IReadOnlyList<PortEntry> VisiblePorts { get; set; } = [];
@@ -71,7 +75,7 @@ public partial class PortsViewModel : PageViewModel
         _isRefreshing = true;
         try
         {
-            _allPorts = await Task.Run(PortScanner.GetPorts);
+            _allPorts = await _machines.Current.GetPortsAsync();
             ApplyFilter();
         }
         catch (Exception ex)
@@ -98,7 +102,7 @@ public partial class PortsViewModel : PageViewModel
             return;
         }
 
-        var result = await Task.Run(() => ProcessKiller.Kill(port.ProcessId));
+        var result = await _machines.Current.KillProcessAsync(port.ProcessId);
         if (result.Succeeded)
         {
             _notifier.Success(Describe.KillResult(result));
@@ -113,7 +117,7 @@ public partial class PortsViewModel : PageViewModel
 
     [RelayCommand]
     private void OpenInBrowser(PortEntry port) =>
-        _notifier.Try(() => ShellLauncher.OpenUrl($"http://localhost:{port.LocalPort}"));
+        _notifier.Try(() => ShellLauncher.OpenUrl($"http://{_machines.Current.HostAddress}:{port.LocalPort}"));
 
     private void ApplyFilter()
     {

@@ -1,11 +1,12 @@
 namespace ProjectsManagement.Core.OpenWindows;
 
 /// <summary>A top-level window, as it would appear in the Alt+Tab switcher.</summary>
+/// <param name="Handle">The native window handle (HWND), kept as a number so it can travel over the network.</param>
 /// <param name="IsCloaked">
 /// The shell hides the window right now, e.g. because it is on another virtual desktop.
 /// </param>
 public sealed record WindowEntry(
-    nint Handle,
+    long Handle,
     string Title,
     int ProcessId,
     string ProcessName,

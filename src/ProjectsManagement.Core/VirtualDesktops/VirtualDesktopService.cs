@@ -61,8 +61,8 @@ public sealed class VirtualDesktopService
 
             foreach (var window in windows)
             {
-                var isPinned = VirtualDesktop.IsPinnedWindow(window.Handle);
-                var desktopId = isPinned ? (Guid?)null : VirtualDesktop.FromHwnd(window.Handle)?.Id;
+                var isPinned = VirtualDesktop.IsPinnedWindow((nint)window.Handle);
+                var desktopId = isPinned ? (Guid?)null : VirtualDesktop.FromHwnd((nint)window.Handle)?.Id;
 
                 if (WindowListing.ShouldList(window.IsCloaked, isPinned, desktopId, currentId))
                 {

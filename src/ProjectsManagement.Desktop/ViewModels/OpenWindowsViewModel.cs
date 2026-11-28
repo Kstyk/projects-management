@@ -1,7 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.OpenWindows;
-using ProjectsManagement.Core.Processes;
 using ProjectsManagement.Core.VirtualDesktops;
 using ProjectsManagement.Desktop.Localization;
 using ProjectsManagement.Desktop.Services;
@@ -9,15 +9,21 @@ using Wpf.Ui.Controls;
 
 namespace ProjectsManagement.Desktop.ViewModels;
 
-public partial class OpenWindowsViewModel(VirtualDesktopService virtualDesktops, DialogService dialogs, Notifier notifier) : PageViewModel
+public partial class OpenWindowsViewModel(MachineContext machines, DialogService dialogs, Notifier notifier) : PageViewModel
 {
     private IReadOnlyList<WindowEntry> _allWindows = [];
+    private IReadOnlyList<VirtualDesktopInfo> _desktops = [];
 
     public override string Title => Strings.Page_Windows;
 
     public override SymbolRegular Icon => SymbolRegular.WindowApps24;
 
-    public bool AreDesktopsSupported => virtualDesktops.IsSupported;
+    public override MachineCapabilities RequiredCapability => MachineCapabilities.Windows;
+
+    private IMachine Machine => machines.Current;
+
+    [ObservableProperty]
+    public partial bool AreDesktopsSupported { get; set; }
 
     [ObservableProperty]
     public partial IReadOnlyList<OpenWindowRow> VisibleWindows { get; set; } = [];
@@ -50,29 +56,29 @@ public partial class OpenWindowsViewModel(VirtualDesktopService virtualDesktops,
     {
         try
         {
-            var windows = await Task.Run(WindowManager.GetWindows);
+            AreDesktopsSupported = Machine.Supports(MachineCapabilities.VirtualDesktops);
+            _allWindows = await Machine.GetWindowsAsync();
+            _desktops = AreDesktopsSupported ? await Machine.GetDesktopsAsync() : [];
 
-            // Back on the UI thread: the virtual desktop API only works on an STA thread.
-            _allWindows = virtualDesktops.AttachDesktops(windows);
-            RefreshDesktops();
+            RefreshDesktopOptions();
             ApplyFilter();
         }
         catch (Exception ex)
         {
-            notifier.Error(Strings.FormatWindows_ListError(ex.Message));
+            notifier.Error(Strings.FormatWindows_ListError(Describe.Error(ex)));
         }
     }
 
     /// <summary>Brings the window to the front, switching to its desktop first when needed.</summary>
     [RelayCommand]
-    private void Focus(OpenWindowRow row)
+    private async Task FocusAsync(OpenWindowRow row)
     {
         if (row.IsOnOtherDesktop && row.Window.DesktopId is { } desktopId)
         {
-            virtualDesktops.SwitchTo(desktopId);
+            await Machine.SwitchToDesktopAsync(desktopId);
         }
 
-        if (!WindowManager.Focus(row.Window.Handle))
+        if (!await Machine.FocusWindowAsync(row.Window.Handle))
         {
             notifier.Error(Strings.Windows_Gone);
         }
@@ -83,7 +89,7 @@ public partial class OpenWindowsViewModel(VirtualDesktopService virtualDesktops,
     {
         if (row.Window.DesktopId is { } desktopId)
         {
-            virtualDesktops.SwitchTo(desktopId);
+            await Machine.SwitchToDesktopAsync(desktopId);
             await RefreshAsync();
         }
     }
@@ -91,7 +97,7 @@ public partial class OpenWindowsViewModel(VirtualDesktopService virtualDesktops,
     [RelayCommand]
     private async Task MinimizeAsync(OpenWindowRow row)
     {
-        WindowManager.Minimize(row.Window.Handle);
+        await Machine.MinimizeWindowAsync(row.Window.Handle);
         await RefreshAsync();
     }
 
@@ -99,7 +105,7 @@ public partial class OpenWindowsViewModel(VirtualDesktopService virtualDesktops,
     [RelayCommand]
     private async Task CloseWindowAsync(OpenWindowRow row)
     {
-        if (!WindowManager.RequestClose(row.Window.Handle))
+        if (!await Machine.CloseWindowAsync(row.Window.Handle))
         {
             notifier.Error(Strings.Windows_Gone);
         }
@@ -124,7 +130,7 @@ public partial class OpenWindowsViewModel(VirtualDesktopService virtualDesktops,
             return;
         }
 
-        var result = await Task.Run(() => ProcessKiller.Kill(window.ProcessId));
+        var result = await Machine.KillProcessAsync(window.ProcessId);
         if (result.Succeeded)
         {
             notifier.Success(Describe.KillResult(result));
@@ -137,6 +143,8 @@ public partial class OpenWindowsViewModel(VirtualDesktopService virtualDesktops,
         await RefreshAsync();
     }
 
+    // Called by a row when the user picks another desktop in its dropdown.
+    // async void is fine here: it is an event-style callback and every await is guarded.
     private async void MoveToDesktop(OpenWindowRow row, DesktopOption desktop)
     {
         if (desktop.Id is not { } desktopId)
@@ -144,21 +152,24 @@ public partial class OpenWindowsViewModel(VirtualDesktopService virtualDesktops,
             return;
         }
 
-        if (virtualDesktops.MoveWindow(row.Window.Handle, desktopId))
+        await notifier.TryAsync(async () =>
         {
-            notifier.Success(Strings.FormatWindows_MovedTo(row.Window.Title, desktop.Label));
-        }
-        else
-        {
-            notifier.Error(Strings.Windows_MoveFailed);
-        }
+            if (await Machine.MoveWindowToDesktopAsync(row.Window.Handle, desktopId))
+            {
+                notifier.Success(Strings.FormatWindows_MovedTo(row.Window.Title, desktop.Label));
+            }
+            else
+            {
+                notifier.Error(Strings.Windows_MoveFailed);
+            }
 
-        await RefreshAsync();
+            await RefreshAsync();
+        });
     }
 
-    private void RefreshDesktops()
+    private void RefreshDesktopOptions()
     {
-        var desktops = virtualDesktops.GetDesktops().Select(DesktopOption.From).ToList();
+        var desktops = _desktops.Select(DesktopOption.From).ToList();
         Desktops = desktops;
 
         // Keep the chosen filter when its desktop still exists.
@@ -170,7 +181,7 @@ public partial class OpenWindowsViewModel(VirtualDesktopService virtualDesktops,
     private void ApplyFilter()
     {
         var search = SearchText.Trim();
-        var currentDesktopId = virtualDesktops.GetDesktops().FirstOrDefault(desktop => desktop.IsCurrent)?.Id;
+        var currentDesktopId = _desktops.FirstOrDefault(desktop => desktop.IsCurrent)?.Id;
         var filterId = SelectedDesktopFilter.Id;
 
         VisibleWindows = _allWindows
