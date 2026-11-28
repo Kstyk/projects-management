@@ -1,6 +1,9 @@
+using System.IO;
+using System.Net.Sockets;
 using ProjectsManagement.Core.Processes;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Data;
+using ProjectsManagement.Remote;
 
 namespace ProjectsManagement.Desktop.Localization;
 
@@ -38,6 +41,10 @@ public static class Describe
         FolderNotFoundException missing => Strings.FormatError_FolderNotFound(missing.Folder),
         UnsupportedExportFormatException => Strings.Settings_ImportNewerFormat,
         System.Text.Json.JsonException or System.IO.InvalidDataException => Strings.Settings_ImportInvalidFile,
+        MachineUnreachableException unreachable => Strings.FormatError_MachineUnreachable(unreachable.MachineName),
+        MachineAccessRevokedException revoked => Strings.FormatError_MachineRevoked(revoked.MachineName),
+        PairingRejectedException => Strings.Error_PairingRejected,
+        IOException { InnerException: SocketException { SocketErrorCode: SocketError.AddressAlreadyInUse } } => Strings.Error_PortInUse,
         _ => exception.Message,
     };
 }

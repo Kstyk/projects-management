@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using ProjectsManagement.Core.Projects;
+using ProjectsManagement.Data.Remote;
 
 namespace ProjectsManagement.Data;
 
@@ -11,8 +12,28 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     public DbSet<AppSetting> Settings => Set<AppSetting>();
 
+    /// <summary>Devices allowed to control this computer (agent side).</summary>
+    public DbSet<PairedDevice> PairedDevices => Set<PairedDevice>();
+
+    /// <summary>Other computers this app controls (client side).</summary>
+    public DbSet<RemoteMachine> RemoteMachines => Set<RemoteMachine>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<PairedDevice>(device =>
+        {
+            device.Property(d => d.Name).HasMaxLength(200);
+            device.Property(d => d.TokenHash).HasMaxLength(64);
+            device.HasIndex(d => d.TokenHash).IsUnique();
+        });
+
+        modelBuilder.Entity<RemoteMachine>(machine =>
+        {
+            machine.Property(m => m.Name).HasMaxLength(200);
+            machine.Property(m => m.BaseUrl).HasMaxLength(500);
+            machine.Property(m => m.CertificateThumbprint).HasMaxLength(64);
+        });
+
         modelBuilder.Entity<Project>(project =>
         {
             project.Property(p => p.Name).HasMaxLength(200);

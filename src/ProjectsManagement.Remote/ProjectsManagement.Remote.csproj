@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The agent: a small HTTPS API (ASP.NET Core / Kestrel) hosted inside the desktop app,
+    plus the client the app uses to control another computer's agent.
+  -->
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ProjectsManagement.Core\ProjectsManagement.Core.csproj" />
+    <ProjectReference Include="..\ProjectsManagement.Data\ProjectsManagement.Data.csproj" />
+  </ItemGroup>
+
+</Project>

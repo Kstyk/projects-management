@@ -28,7 +28,14 @@ public interface IMachine
     /// <summary>Host name used for links such as <c>http://host:port</c>.</summary>
     string HostAddress { get; }
 
+    /// <summary>What the machine supports. Up to date after <see cref="ConnectAsync"/>.</summary>
     MachineCapabilities Capabilities { get; }
+
+    /// <summary>
+    /// Checks the machine can be reached and reads what it supports.
+    /// Called before the user switches to the machine; throws when it is unreachable.
+    /// </summary>
+    Task ConnectAsync();
 
     Task<IReadOnlyList<PortEntry>> GetPortsAsync();
 

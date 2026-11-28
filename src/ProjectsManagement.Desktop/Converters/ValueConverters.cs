@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
+using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Desktop.Localization;
 
@@ -40,6 +41,20 @@ public sealed class ShellNameConverter : IValueConverter
 {
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         value is ShellKind shell ? Describe.Shell(shell) : "";
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+/// <summary>Shows a machine in the switcher: "This computer (NAME)" for the local one, the name otherwise.</summary>
+public sealed class MachineNameConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => value switch
+    {
+        LocalMachine local => Strings.FormatMachines_ThisComputer(local.DisplayName),
+        IMachine machine => machine.DisplayName,
+        _ => "",
+    };
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         throw new NotSupportedException();

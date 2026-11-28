@@ -7,6 +7,7 @@
   <ItemGroup>
     <PackageReference Include="coverlet.collector" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
     <PackageReference Include="xunit" />
     <PackageReference Include="xunit.runner.visualstudio" />
   </ItemGroup>
@@ -18,6 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\ProjectsManagement.Core\ProjectsManagement.Core.csproj" />
     <ProjectReference Include="..\..\src\ProjectsManagement.Data\ProjectsManagement.Data.csproj" />
+    <ProjectReference Include="..\..\src\ProjectsManagement.Remote\ProjectsManagement.Remote.csproj" />
   </ItemGroup>
 
 </Project>

@@ -18,6 +18,8 @@ public sealed class LocalMachine(VirtualDesktopService virtualDesktops) : IMachi
         | MachineCapabilities.Windows
         | (virtualDesktops.IsSupported ? MachineCapabilities.VirtualDesktops : MachineCapabilities.None);
 
+    public Task ConnectAsync() => Task.CompletedTask;
+
     public Task<IReadOnlyList<PortEntry>> GetPortsAsync() => Task.Run(PortScanner.GetPorts);
 
     public Task<KillResult> KillProcessAsync(int processId) => Task.Run(() => ProcessKiller.Kill(processId));

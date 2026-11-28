@@ -27,6 +27,8 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" />
+    <!-- Only for "dotnet ef migrations" (see README); not shipped in Release builds. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" Condition="'$(Configuration)' == 'Debug'" />
     <PackageReference Include="Microsoft.CodeAnalysis.ResxSourceGenerator" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="Velopack" />
@@ -36,6 +38,7 @@
   <ItemGroup>
     <ProjectReference Include="..\ProjectsManagement.Core\ProjectsManagement.Core.csproj" />
     <ProjectReference Include="..\ProjectsManagement.Data\ProjectsManagement.Data.csproj" />
+    <ProjectReference Include="..\ProjectsManagement.Remote\ProjectsManagement.Remote.csproj" />
   </ItemGroup>
 
 </Project>

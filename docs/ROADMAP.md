@@ -16,19 +16,25 @@
 - Desktop column: pick another desktop to move the window there
 - Filter by desktop, "go to this window's desktop", bringing a window to front switches desktop first
 
-## Phase 3: Machine abstraction
+## Phase 3: Machine abstraction (done)
 
 Refactor only: pages talk to an `IMachine` ("this computer" today) instead of static helpers,
 so the same pages can show another computer. Each machine declares what it supports
 (ports, processes, windows, desktops, projects, sessions).
 
-## Phase 4: Agent on your own computers
+## Phase 4: Agent on your own computers (part 1 done)
 
 - The app on the other computer runs in the background (tray, starts with Windows) and exposes an API
 - Off by default; HTTPS with a self-signed certificate pinned on first connection;
   pairing with a 6-digit code gives a token; paired devices can be revoked
 - Machine switcher in the side menu and a "Machines" page to add, test and remove computers
 - Works on the local network or over a VPN such as Tailscale; never expose the port to the internet
+
+Done: agent, pairing, revoking, HTTPS with a pinned certificate, machine switcher, Computers page;
+Ports, Windows and virtual desktops work on remote computers.
+
+Still to do: run in the background (tray icon, start with Windows) so the agent works while the window
+is closed; remote Projects (list, run saved commands, open terminals).
 
 ## Phase 5: Servers without an agent, RDP sessions
 

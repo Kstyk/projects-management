@@ -1,0 +1,163 @@
+using System.Net;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using ProjectsManagement.Core.Machines;
+using ProjectsManagement.Core.OpenWindows;
+using ProjectsManagement.Core.Ports;
+using ProjectsManagement.Core.Processes;
+using ProjectsManagement.Core.VirtualDesktops;
+using ProjectsManagement.Data;
+using ProjectsManagement.Data.Remote;
+using ProjectsManagement.Remote;
+
+namespace ProjectsManagement.Core.Tests;
+
+/// <summary>
+/// Runs a real agent (HTTPS on a free local port) against a fake machine
+/// and talks to it with the real client, exactly like two computers would.
+/// </summary>
+public sealed class AgentTests : IAsyncLifetime
+{
+    private readonly SqliteConnection _connection = new("Data Source=:memory:");
+    private readonly string _certificateFolder = Directory.CreateTempSubdirectory("pm-agent-").FullName;
+    private readonly PairingCodes _pairingCodes = new();
+    private PairedDeviceStore _devices = null!;
+    private AgentServer _server = null!;
+    private Uri _baseUrl = null!;
+
+    public async Task InitializeAsync()
+    {
+        _connection.Open();
+        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlite(_connection).Options;
+        var factory = new TestContextFactory(options);
+        await using (var db = factory.CreateDbContext())
+        {
+            await db.Database.MigrateAsync();
+        }
+
+        _devices = new PairedDeviceStore(factory);
+        _server = new AgentServer(new FakeMachine(), new ImmediateMainThread(), _devices, _pairingCodes);
+
+        var port = FreePort();
+        await _server.StartAsync(port, AgentCertificate.LoadOrCreate(_certificateFolder));
+        _baseUrl = new Uri($"https://localhost:{port}");
+    }
+
+    public async Task DisposeAsync()
+    {
+        await _server.DisposeAsync();
+        _connection.Dispose();
+        Directory.Delete(_certificateFolder, recursive: true);
+    }
+
+    [Fact]
+    public async Task Paired_client_can_read_the_machine()
+    {
+        var pairing = await AgentPairing.PairAsync(_baseUrl, _pairingCodes.CreateCode(), "Test laptop");
+        using var machine = Connect(pairing);
+
+        await machine.ConnectAsync();
+        var ports = await machine.GetPortsAsync();
+
+        Assert.Equal(FakeMachine.Name, pairing.MachineName);
+        Assert.True(machine.Supports(MachineCapabilities.Ports));
+        var port = Assert.Single(ports);
+        Assert.Equal(IPAddress.Loopback, port.LocalAddress);
+        Assert.Equal(TcpState.Listen, port.State);
+    }
+
+    [Fact]
+    public async Task Wrong_pairing_code_is_rejected()
+    {
+        var code = _pairingCodes.CreateCode();
+        var wrongCode = code == "000000" ? "111111" : "000000";
+
+        await Assert.ThrowsAsync<PairingRejectedException>(() => AgentPairing.PairAsync(_baseUrl, wrongCode, "Intruder"));
+    }
+
+    [Fact]
+    public async Task Pairing_code_works_only_once()
+    {
+        var code = _pairingCodes.CreateCode();
+        await AgentPairing.PairAsync(_baseUrl, code, "First");
+
+        await Assert.ThrowsAsync<PairingRejectedException>(() => AgentPairing.PairAsync(_baseUrl, code, "Second"));
+    }
+
+    [Fact]
+    public async Task Revoked_device_loses_access()
+    {
+        var pairing = await AgentPairing.PairAsync(_baseUrl, _pairingCodes.CreateCode(), "Old phone");
+        using var machine = Connect(pairing);
+
+        var device = Assert.Single(await _devices.GetAllAsync());
+        await _devices.RevokeAsync(device.Id);
+
+        await Assert.ThrowsAsync<MachineAccessRevokedException>(machine.ConnectAsync);
+    }
+
+    [Fact]
+    public async Task Client_refuses_an_agent_with_a_different_certificate()
+    {
+        var pairing = await AgentPairing.PairAsync(_baseUrl, _pairingCodes.CreateCode(), "Laptop");
+        using var machine = new AgentMachine(1, pairing.MachineName, _baseUrl, certificateThumbprint: new string('0', 64), pairing.Token);
+
+        await Assert.ThrowsAsync<MachineUnreachableException>(machine.ConnectAsync);
+    }
+
+    private AgentMachine Connect(PairingResult pairing) =>
+        new(1, pairing.MachineName, _baseUrl, pairing.CertificateThumbprint, pairing.Token);
+
+    private static int FreePort()
+    {
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        return ((IPEndPoint)listener.LocalEndpoint).Port;
+    }
+
+    private sealed class ImmediateMainThread : IMainThread
+    {
+        public Task<T> RunAsync<T>(Func<Task<T>> action) => action();
+    }
+
+    private sealed class TestContextFactory(DbContextOptions<AppDbContext> options) : IDbContextFactory<AppDbContext>
+    {
+        public AppDbContext CreateDbContext() => new(options);
+    }
+
+    private sealed class FakeMachine : IMachine
+    {
+        public const string Name = "FAKE-PC";
+
+        public string DisplayName => Name;
+
+        public string HostAddress => "localhost";
+
+        public MachineCapabilities Capabilities => MachineCapabilities.Ports | MachineCapabilities.Processes;
+
+        public Task ConnectAsync() => Task.CompletedTask;
+
+        public Task<IReadOnlyList<PortEntry>> GetPortsAsync() => Task.FromResult<IReadOnlyList<PortEntry>>(
+        [
+            new PortEntry(PortProtocol.Tcp, IPAddress.Loopback, 3000, null, null, TcpState.Listen, 42, "node", null),
+        ]);
+
+        public Task<KillResult> KillProcessAsync(int processId) => Task.FromResult(new KillResult(KillOutcome.Killed, processId, "node"));
+
+        public Task<IReadOnlyList<WindowEntry>> GetWindowsAsync() => Task.FromResult<IReadOnlyList<WindowEntry>>([]);
+
+        public Task<bool> FocusWindowAsync(long windowHandle) => Task.FromResult(true);
+
+        public Task<bool> MinimizeWindowAsync(long windowHandle) => Task.FromResult(true);
+
+        public Task<bool> CloseWindowAsync(long windowHandle) => Task.FromResult(true);
+
+        public Task<IReadOnlyList<VirtualDesktopInfo>> GetDesktopsAsync() => Task.FromResult<IReadOnlyList<VirtualDesktopInfo>>([]);
+
+        public Task<bool> MoveWindowToDesktopAsync(long windowHandle, Guid desktopId) => Task.FromResult(true);
+
+        public Task<bool> SwitchToDesktopAsync(Guid desktopId) => Task.FromResult(true);
+    }
+}

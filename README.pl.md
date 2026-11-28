@@ -42,6 +42,12 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 - Pokazanie na wierzchu, minimalizacja, grzeczne zamknięcie (program może zapytać o zapis) albo zabicie
 - Pulpity wirtualne (Win+Tab): na którym pulpicie jest okno, filtr po pulpicie, przeniesienie okna na inny pulpit albo przejście na jego pulpit
 
+**Inne komputery**
+- Sterowanie innym komputerem z Projects Management: jego porty, procesy, okna i pulpity wirtualne,
+  na tych samych stronach (komputer wybierasz w przełączniku nad menu)
+- Parowanie jednorazowym 6-cyfrowym kodem; dostęp sparowanych urządzeń można w każdej chwili odebrać
+- Ruch idzie po HTTPS; każda strona pamięta certyfikat / token drugiej (zobacz [Bezpieczeństwo](#bezpieczeństwo))
+
 **Poza tym**
 - Interfejs po polsku i po angielsku
 - Instalator i automatyczne aktualizacje
@@ -79,6 +85,7 @@ Nowe wersje pobierają się w tle; pojawia się pasek z przyciskiem *Aktualizuj 
 | Baza danych | SQLite przez [Entity Framework Core](https://learn.microsoft.com/ef/core/), z migracjami |
 | Integracja z Windows | Win32 P/Invoke (`LibraryImport`): IP Helper API dla portów, `EnumWindows` i spółka dla okien |
 | Pulpity wirtualne | [Slions.VirtualDesktop](https://github.com/Slion/VirtualDesktop) (dopasowuje się do nieudokumentowanego API każdej wersji Windows) |
+| Zdalne sterowanie | ASP.NET Core minimal API na Kestrelu, wbudowane w aplikację; samopodpisany certyfikat HTTPS, DPAPI dla zapisanych sekretów |
 | Tłumaczenia | Pliki `.resx` + [ResxSourceGenerator](https://github.com/dotnet/roslyn-analyzers) generujący klasę `Strings` |
 | Instalator i aktualizacje | [Velopack](https://velopack.io), wydania na GitHub Releases |
 | Testy | xUnit |
@@ -109,6 +116,24 @@ Instalator lokalnie (wynik w `artifacts/releases`):
 ./build/Publish-Release.ps1 -Version 0.2.0
 ```
 
+## Bezpieczeństwo
+
+Zdalne sterowanie pozwala innemu urządzeniu zabijać procesy na Twoim komputerze, więc domyślnie jest bezpieczne:
+
+- **Domyślnie wyłączone.** Włączasz je w *Komputery → Zdalne sterowanie tym komputerem*. Działa tylko, gdy aplikacja jest otwarta.
+- **Parowanie.** Urządzenie dostaje dostęp tylko z 6-cyfrowym kodem pokazanym na tym komputerze. Kod jest ważny
+  2 minuty, działa raz i przepada po 5 błędnych próbach.
+- **Tokeny.** Sparowane urządzenie dostaje losowy 256-bitowy token. Agent przechowuje tylko jego skrót SHA-256,
+  a klient trzyma go zaszyfrowanego dla bieżącego użytkownika Windows (DPAPI). Dostęp możesz odebrać w każdej chwili.
+- **HTTPS z przypiętym certyfikatem.** Agent używa samopodpisanego certyfikatu. Klient zapamiętuje jego odcisk
+  przy parowaniu („zaufanie przy pierwszym użyciu”) i później odrzuca każdy inny certyfikat,
+  więc **paruj w sieci, której ufasz**.
+- **Sieć.** Używaj w sieci domowej lub firmowej albo przez VPN, np. Tailscale. Przycisk zapory otwiera port
+  tylko dla sieci *prywatnych*. Nigdy nie przekierowuj portu do internetu.
+
+Znalazłeś problem z bezpieczeństwem? Zgłoś go jako prywatne
+[security advisory](https://github.com/Kstyk/ProjectsManagement/security/advisories/new), a nie publiczne zgłoszenie.
+
 ## Wydawanie nowej wersji
 
 1. Upewnij się, że `AppInfo.RepositoryUrl` w `src/ProjectsManagement.Desktop/AppInfo.cs` wskazuje na to repozytorium;
@@ -129,6 +154,7 @@ a zainstalowane kopie same się aktualizują.
 src/
   ProjectsManagement.Core      Integracja z Windows: porty, okna, procesy, powłoki. Bez UI i bez bazy.
   ProjectsManagement.Data      Baza SQLite (EF Core), ustawienia, eksport/import JSON.
+  ProjectsManagement.Remote    Agent (API HTTPS) i klient do innych komputerów.
   ProjectsManagement.Desktop   Aplikacja WPF: widoki, view modele, tłumaczenia, aktualizacje.
 tests/
   ProjectsManagement.Core.Tests
@@ -147,7 +173,7 @@ Zasady, które warto znać przed zmianami:
 - **Zmiany schematu bazy to migracje EF Core**, stosowane automatycznie przy starcie:
 
   ```powershell
-  dotnet ef migrations add <Nazwa> --project src/ProjectsManagement.Data -o Migrations
+  dotnet ef migrations add <Nazwa> --project src/ProjectsManagement.Data --startup-project src/ProjectsManagement.Desktop -o Migrations
   ```
 
 ## Dodanie języka

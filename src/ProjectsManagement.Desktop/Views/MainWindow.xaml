@@ -65,27 +65,41 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!--  Side menu: selecting an item switches the page shown on the right  -->
-            <ListBox
-                Grid.Column="0"
-                Margin="8,0,0,12"
-                Background="Transparent"
-                BorderThickness="0"
-                ItemsSource="{Binding Pages}"
-                SelectedItem="{Binding CurrentPage}">
-                <ListBox.ItemTemplate>
-                    <DataTemplate DataType="{x:Type viewModels:PageViewModel}">
-                        <StackPanel Margin="4,6" Orientation="Horizontal">
-                            <ui:SymbolIcon FontSize="20" Symbol="{Binding Icon}" />
-                            <TextBlock
-                                Margin="12,0,0,0"
-                                VerticalAlignment="Center"
-                                FontSize="14"
-                                Text="{Binding Title}" />
-                        </StackPanel>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
+            <DockPanel Grid.Column="0" Margin="8,0,0,12">
+                <!--  Machine switcher: every page shows the machine picked here  -->
+                <ComboBox
+                    Margin="0,0,0,8"
+                    DockPanel.Dock="Top"
+                    ItemsSource="{Binding Machines}"
+                    SelectedItem="{Binding SelectedMachine}"
+                    Visibility="{Binding HasRemoteMachines, Converter={StaticResource BoolToVisibility}}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Converter={StaticResource MachineName}}" TextTrimming="CharacterEllipsis" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <!--  Side menu: selecting an item switches the page shown on the right  -->
+                <ListBox
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ItemsSource="{Binding Pages}"
+                    SelectedItem="{Binding CurrentPage}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type viewModels:PageViewModel}">
+                            <StackPanel Margin="4,6" Orientation="Horizontal">
+                                <ui:SymbolIcon FontSize="20" Symbol="{Binding Icon}" />
+                                <TextBlock
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    Text="{Binding Title}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
 
             <!--  The page view is picked by the DataTemplates in App.xaml  -->
             <ContentControl

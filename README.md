@@ -42,6 +42,12 @@ Projects Management keeps all of that one click away.
 - Bring to front, minimize, close politely (the app can still ask to save) or kill
 - Virtual desktops (Win+Tab): see which desktop each window is on, filter by desktop, move a window to another desktop or jump to its desktop
 
+**Other computers**
+- Control another computer that runs Projects Management: its ports, processes, windows and virtual desktops,
+  from the same pages (pick the computer in the switcher above the menu)
+- Pairing with a one-time 6-digit code; paired devices can be revoked at any time
+- Traffic is HTTPS; each side remembers the other's certificate / token (see [Security](#security))
+
 **And also**
 - English and Polish UI
 - Installer and automatic updates
@@ -78,6 +84,7 @@ New versions are downloaded in the background; you get a banner with an *Update 
 | Database | SQLite via [Entity Framework Core](https://learn.microsoft.com/ef/core/), with migrations |
 | Windows integration | Win32 P/Invoke (`LibraryImport`): IP Helper API for ports, `EnumWindows` and friends for windows |
 | Virtual desktops | [Slions.VirtualDesktop](https://github.com/Slion/VirtualDesktop) (adapts to the undocumented Windows API of each build) |
+| Remote control | ASP.NET Core minimal API on Kestrel, hosted inside the app; self-signed HTTPS certificate, DPAPI for stored secrets |
 | Localization | `.resx` files + [ResxSourceGenerator](https://github.com/dotnet/roslyn-analyzers) for strongly typed `Strings` |
 | Installer and updates | [Velopack](https://velopack.io), releases hosted on GitHub Releases |
 | Tests | xUnit |
@@ -108,6 +115,24 @@ Build the installer locally (output in `artifacts/releases`):
 ./build/Publish-Release.ps1 -Version 0.2.0
 ```
 
+## Security
+
+Remote control lets another device kill processes on your computer, so it is built to be safe by default:
+
+- **Off by default.** Turn it on in *Computers → Remote control of this computer*. It only runs while the app is open.
+- **Pairing.** A device gets access only with a 6-digit code shown on this computer. The code is valid for
+  2 minutes, works once, and is discarded after 5 wrong guesses.
+- **Tokens.** A paired device receives a random 256-bit token. The agent stores only its SHA-256 hash;
+  the client stores it encrypted for the current Windows user (DPAPI). Revoke a device at any time.
+- **HTTPS with a pinned certificate.** The agent uses a self-signed certificate. The client remembers its
+  fingerprint when pairing ("trust on first use") and refuses any other certificate afterwards,
+  so **pair on a network you trust**.
+- **Network.** Use it on your home or office network, or over a VPN such as Tailscale.
+  The firewall button allows the port on *private* networks only. Never forward the port to the internet.
+
+Found a security problem? Please open a private
+[security advisory](https://github.com/Kstyk/ProjectsManagement/security/advisories/new) instead of a public issue.
+
 ## Releasing
 
 1. Make sure `AppInfo.RepositoryUrl` in `src/ProjectsManagement.Desktop/AppInfo.cs` points to this repository;
@@ -128,6 +153,7 @@ and installed copies update themselves.
 src/
   ProjectsManagement.Core      Windows integration: ports, windows, processes, shells. No UI, no database.
   ProjectsManagement.Data      SQLite database (EF Core), settings, JSON export/import.
+  ProjectsManagement.Remote    The agent (HTTPS API) and the client for other computers.
   ProjectsManagement.Desktop   WPF app: views, view models, localization, updates.
 tests/
   ProjectsManagement.Core.Tests
@@ -146,7 +172,7 @@ Conventions worth knowing before you change something:
 - **Schema changes are EF Core migrations**, applied automatically at startup:
 
   ```powershell
-  dotnet ef migrations add <Name> --project src/ProjectsManagement.Data -o Migrations
+  dotnet ef migrations add <Name> --project src/ProjectsManagement.Data --startup-project src/ProjectsManagement.Desktop -o Migrations
   ```
 
 ## Adding a language

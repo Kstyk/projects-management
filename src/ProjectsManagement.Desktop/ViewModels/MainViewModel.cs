@@ -22,6 +22,7 @@ public partial class MainViewModel : ObservableObject
         ProjectsViewModel projects,
         PortsViewModel ports,
         OpenWindowsViewModel openWindows,
+        MachinesViewModel machinesPage,
         SettingsViewModel settings,
         MachineContext machines,
         UpdateService updates,
@@ -33,9 +34,11 @@ public partial class MainViewModel : ObservableObject
         _notifier = notifier;
         _machines = machines;
 
-        _allPages = [projects, ports, openWindows, settings];
+        _allPages = [projects, ports, openWindows, machinesPage, settings];
         Pages = [.. _allPages];
         CurrentPage = projects;
+        SelectedMachine = machines.Current;
+        machines.Machines.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasRemoteMachines));
 
         _machines.PropertyChanged += (_, e) =>
         {
@@ -45,6 +48,16 @@ public partial class MainViewModel : ObservableObject
             }
         };
     }
+
+    /// <summary>Machines in the switcher above the side menu.</summary>
+    public ObservableCollection<IMachine> Machines => _machines.Machines;
+
+    /// <summary>The switcher is only shown once another computer has been added.</summary>
+    public bool HasRemoteMachines => _machines.Machines.Count > 1;
+
+    /// <summary>Machine picked in the switcher; becomes current once it answers.</summary>
+    [ObservableProperty]
+    public partial IMachine SelectedMachine { get; set; }
 
     /// <summary>Pages in the side menu: only those the selected machine supports.</summary>
     public ObservableCollection<PageViewModel> Pages { get; }
@@ -92,9 +105,31 @@ public partial class MainViewModel : ObservableObject
     /// Shows only the pages the new machine supports and refreshes the visible page,
     /// which now reads from the new machine.
     /// </summary>
+    partial void OnSelectedMachineChanged(IMachine value)
+    {
+        if (value is not null && value != _machines.Current)
+        {
+            _ = SwitchMachineAsync(value);
+        }
+    }
+
+    private async Task SwitchMachineAsync(IMachine machine)
+    {
+        try
+        {
+            await _machines.SelectAsync(machine);
+        }
+        catch (Exception ex)
+        {
+            _notifier.Error(Describe.Error(ex));
+            SelectedMachine = _machines.Current; // put the switcher back
+        }
+    }
+
     private void OnMachineChanged()
     {
         var machine = _machines.Current;
+        SelectedMachine = machine;
         var supported = _allPages.Where(page => machine.Supports(page.RequiredCapability)).ToList();
 
         // Move away from a page that is about to disappear before removing it from the menu.

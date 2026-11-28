@@ -58,4 +58,8 @@ public sealed class DialogService
     /// <returns><c>true</c> when the user clicked Save.</returns>
     public bool EditCommand(CommandEditorViewModel editor) =>
         new CommandEditorWindow(editor) { Owner = Application.Current.MainWindow }.ShowDialog() == true;
+
+    /// <returns><c>true</c> when the user clicked Pair with a valid address and code.</returns>
+    public bool AddMachine(AddMachineViewModel form) =>
+        new AddMachineWindow(form) { Owner = Application.Current.MainWindow }.ShowDialog() == true;
 }

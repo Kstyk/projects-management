@@ -147,6 +147,51 @@ Wszystkie okna tego programu zamkną się natychmiast, a niezapisana praca przep
   <data name="Windows_MovedTo" xml:space="preserve"><value>Przeniesiono „{0}” na: {1}.</value></data>
   <data name="Windows_MoveFailed" xml:space="preserve"><value>Nie udało się przenieść okna na inny pulpit.</value></data>
 
+  <!-- Computers page (remote control) -->
+  <data name="Page_Machines" xml:space="preserve"><value>Komputery</value></data>
+  <data name="Machines_ThisComputer" xml:space="preserve"><value>Ten komputer ({0})</value></data>
+  <data name="Machines_OtherSection" xml:space="preserve"><value>Inne komputery</value></data>
+  <data name="Machines_OtherHint" xml:space="preserve"><value>Steruj innym komputerem, na którym działa Projects Management. Na tamtym komputerze włącz poniżej zdalne sterowanie i pokaż kod parowania.</value></data>
+  <data name="Machines_Add" xml:space="preserve"><value>Dodaj komputer</value></data>
+  <data name="Machines_Connect" xml:space="preserve"><value>Przełącz na niego</value></data>
+  <data name="Machines_None" xml:space="preserve"><value>Brak innych komputerów.</value></data>
+  <data name="Machines_RemoveTitle" xml:space="preserve"><value>Usuń komputer</value></data>
+  <data name="Machines_RemoveMessage" xml:space="preserve"><value>Usunąć „{0}”? Aby znów nim sterować, potrzebny będzie nowy kod parowania.</value></data>
+  <data name="Machines_Added" xml:space="preserve"><value>Sparowano z: {0}.</value></data>
+  <data name="Machines_Switched" xml:space="preserve"><value>Wyświetlany komputer: {0}.</value></data>
+  <data name="Machines_AgentSection" xml:space="preserve"><value>Zdalne sterowanie tym komputerem</value></data>
+  <data name="Machines_AgentHint" xml:space="preserve"><value>Gdy włączone, sparowane urządzenia mogą widzieć i zabijać procesy, porty i okna na tym komputerze, dopóki Projects Management jest otwarty. Używaj tylko w zaufanych sieciach (dom, biuro, VPN) i nigdy nie wystawiaj portu do internetu.</value></data>
+  <data name="Machines_AgentEnabled" xml:space="preserve"><value>Pozwól sparowanym urządzeniom sterować tym komputerem</value></data>
+  <data name="Machines_AgentPort" xml:space="preserve"><value>Port</value></data>
+  <data name="Machines_AgentApply" xml:space="preserve"><value>Zastosuj</value></data>
+  <data name="Machines_AgentRunning" xml:space="preserve"><value>Włączone. Inne urządzenia mogą łączyć się z:</value></data>
+  <data name="Machines_AgentStopped" xml:space="preserve"><value>Wyłączone.</value></data>
+  <data name="Machines_InvalidPort" xml:space="preserve"><value>Port musi być liczbą od 1024 do 65535.</value></data>
+  <data name="Machines_ShowCode" xml:space="preserve"><value>Pokaż kod parowania</value></data>
+  <data name="Machines_CodeExpires" xml:space="preserve"><value>Ważny jeszcze {0} s. Wpisz go na drugim urządzeniu.</value></data>
+  <data name="Machines_DevicePaired" xml:space="preserve"><value>Sparowano nowe urządzenie.</value></data>
+  <data name="Machines_PairedDevices" xml:space="preserve"><value>Sparowane urządzenia</value></data>
+  <data name="Machines_NoDevices" xml:space="preserve"><value>Brak sparowanych urządzeń.</value></data>
+  <data name="Machines_DeviceDetails" xml:space="preserve"><value>Sparowano {0}, ostatnio widziane {1}</value></data>
+  <data name="Machines_NeverSeen" xml:space="preserve"><value>nigdy</value></data>
+  <data name="Machines_Revoke" xml:space="preserve"><value>Odbierz dostęp</value></data>
+  <data name="Machines_RevokeMessage" xml:space="preserve"><value>„{0}” nie będzie mógł już sterować tym komputerem.</value></data>
+  <data name="Machines_Firewall" xml:space="preserve"><value>Zezwól w Zaporze Windows</value></data>
+  <data name="Machines_FirewallHint" xml:space="preserve"><value>Dodaje regułę tylko dla sieci prywatnych. Windows poprosi o zgodę administratora.</value></data>
+  <data name="Machines_FirewallAdded" xml:space="preserve"><value>Dodano regułę zapory.</value></data>
+  <data name="Machines_FirewallFailed" xml:space="preserve"><value>Nie dodano reguły zapory.</value></data>
+  <data name="AddMachine_Address" xml:space="preserve"><value>Nazwa komputera lub adres IP</value></data>
+  <data name="AddMachine_AddressPlaceholder" xml:space="preserve"><value>np. 192.168.1.20 lub LAPTOP</value></data>
+  <data name="AddMachine_Code" xml:space="preserve"><value>Kod parowania</value></data>
+  <data name="AddMachine_CodeHint" xml:space="preserve"><value>Na drugim komputerze: Komputery → Pokaż kod parowania.</value></data>
+  <data name="AddMachine_Pair" xml:space="preserve"><value>Sparuj</value></data>
+  <data name="Validation_AddressInvalid" xml:space="preserve"><value>Podaj nazwę komputera lub adres IP.</value></data>
+  <data name="Validation_CodeInvalid" xml:space="preserve"><value>Kod parowania ma 6 cyfr.</value></data>
+  <data name="Error_MachineUnreachable" xml:space="preserve"><value>{0} nie odpowiada. Sprawdź, czy jest włączony, czy działa na nim Projects Management z włączonym zdalnym sterowaniem i czy zapora przepuszcza połączenie.</value></data>
+  <data name="Error_MachineRevoked" xml:space="preserve"><value>{0} nie akceptuje już tego komputera. Usuń go i sparuj ponownie.</value></data>
+  <data name="Error_PairingRejected" xml:space="preserve"><value>Błędny lub wygasły kod parowania.</value></data>
+  <data name="Error_PortInUse" xml:space="preserve"><value>Ten port jest już używany przez inny program. Wybierz inny port.</value></data>
+
   <!-- Settings page -->
   <data name="Settings_LanguageSection" xml:space="preserve"><value>Język</value></data>
   <data name="Settings_LanguageHint" xml:space="preserve"><value>Nowy język zostanie użyty po ponownym uruchomieniu aplikacji.</value></data>

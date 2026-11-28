@@ -6,10 +6,12 @@ using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Core.VirtualDesktops;
 using ProjectsManagement.Data;
+using ProjectsManagement.Data.Remote;
 using ProjectsManagement.Desktop.Localization;
 using ProjectsManagement.Desktop.Services;
 using ProjectsManagement.Desktop.ViewModels;
 using ProjectsManagement.Desktop.Views;
+using ProjectsManagement.Remote;
 using Wpf.Ui;
 
 namespace ProjectsManagement.Desktop;
@@ -36,6 +38,8 @@ public partial class App : Application
             var mainWindow = _services.GetRequiredService<MainWindow>();
             MainWindow = mainWindow;
             mainWindow.Show();
+
+            _ = StartRemoteControlAsync(_services);
         }
         catch (Exception ex)
         {
@@ -51,8 +55,22 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
-        _services?.Dispose();
+        // Stops the agent's web server too. Disposed on a background thread: waiting for an async
+        // shutdown on the UI thread could deadlock, because the UI thread is the one blocked.
+        if (_services is not null)
+        {
+            Task.Run(() => _services.DisposeAsync().AsTask()).Wait(TimeSpan.FromSeconds(5));
+        }
+
         base.OnExit(e);
+    }
+
+    /// <summary>Loads the saved remote computers and starts the agent if it is enabled.</summary>
+    private static async Task StartRemoteControlAsync(IServiceProvider services)
+    {
+        var notifier = services.GetRequiredService<Notifier>();
+        await notifier.TryAsync(services.GetRequiredService<MachineContext>().LoadRemoteMachinesAsync);
+        await notifier.TryAsync(services.GetRequiredService<AgentHost>().ApplySettingsAsync);
     }
 
     private static ServiceProvider ConfigureServices()
@@ -78,6 +96,18 @@ public partial class App : Application
         services.AddSingleton<MachineContext>();
         services.AddSingleton<UpdateService>();
 
+        // Remote control: this computer as an agent, and other computers it controls
+        services.AddSingleton<PairedDeviceStore>();
+        services.AddSingleton<RemoteMachineStore>();
+        services.AddSingleton<PairingCodes>();
+        services.AddSingleton<IMainThread, WpfMainThread>();
+        services.AddSingleton(provider => new AgentServer(
+            provider.GetRequiredService<LocalMachine>(), // the agent always exposes this computer
+            provider.GetRequiredService<IMainThread>(),
+            provider.GetRequiredService<PairedDeviceStore>(),
+            provider.GetRequiredService<PairingCodes>()));
+        services.AddSingleton<AgentHost>();
+
         // UI services
         services.AddSingleton<ISnackbarService, SnackbarService>();
         services.AddSingleton<Notifier>();
@@ -87,6 +117,7 @@ public partial class App : Application
         services.AddSingleton<ProjectsViewModel>();
         services.AddSingleton<PortsViewModel>();
         services.AddSingleton<OpenWindowsViewModel>();
+        services.AddSingleton<MachinesViewModel>();
         services.AddSingleton<SettingsViewModel>();
         services.AddSingleton<MainViewModel>();
         services.AddSingleton<MainWindow>();

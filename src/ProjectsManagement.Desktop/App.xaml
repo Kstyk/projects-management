@@ -20,6 +20,7 @@
             <converters:NullToVisibilityConverter x:Key="NotNullToVisibility" />
             <converters:NullToVisibilityConverter x:Key="NullToVisibility" Invert="True" />
             <converters:ShellNameConverter x:Key="ShellName" />
+            <converters:MachineNameConverter x:Key="MachineName" />
 
             <FontFamily x:Key="MonospaceFont">Cascadia Mono, Consolas, Courier New</FontFamily>
 
@@ -32,6 +33,9 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type viewModels:OpenWindowsViewModel}">
                 <views:OpenWindowsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModels:MachinesViewModel}">
+                <views:MachinesView />
             </DataTemplate>
             <DataTemplate DataType="{x:Type viewModels:SettingsViewModel}">
                 <views:SettingsView />

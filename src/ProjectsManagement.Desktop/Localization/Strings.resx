@@ -151,6 +151,51 @@ All windows of this program close immediately and unsaved work is lost. Use "Clo
   <data name="Windows_MovedTo" xml:space="preserve"><value>Moved "{0}" to {1}.</value></data>
   <data name="Windows_MoveFailed" xml:space="preserve"><value>Could not move the window to another desktop.</value></data>
 
+  <!-- Computers page (remote control) -->
+  <data name="Page_Machines" xml:space="preserve"><value>Computers</value></data>
+  <data name="Machines_ThisComputer" xml:space="preserve"><value>This computer ({0})</value></data>
+  <data name="Machines_OtherSection" xml:space="preserve"><value>Other computers</value></data>
+  <data name="Machines_OtherHint" xml:space="preserve"><value>Control another computer that runs Projects Management. On that computer, turn on remote control below and show a pairing code.</value></data>
+  <data name="Machines_Add" xml:space="preserve"><value>Add computer</value></data>
+  <data name="Machines_Connect" xml:space="preserve"><value>Switch to it</value></data>
+  <data name="Machines_None" xml:space="preserve"><value>No other computers yet.</value></data>
+  <data name="Machines_RemoveTitle" xml:space="preserve"><value>Remove computer</value></data>
+  <data name="Machines_RemoveMessage" xml:space="preserve"><value>Remove "{0}"? To control it again you will need a new pairing code.</value></data>
+  <data name="Machines_Added" xml:space="preserve"><value>Paired with {0}.</value></data>
+  <data name="Machines_Switched" xml:space="preserve"><value>Now showing {0}.</value></data>
+  <data name="Machines_AgentSection" xml:space="preserve"><value>Remote control of this computer</value></data>
+  <data name="Machines_AgentHint" xml:space="preserve"><value>When on, devices you pair can see and kill processes, ports and windows on this computer while Projects Management is open. Use it only on networks you trust (home, office, VPN) and never expose the port to the internet.</value></data>
+  <data name="Machines_AgentEnabled" xml:space="preserve"><value>Allow paired devices to control this computer</value></data>
+  <data name="Machines_AgentPort" xml:space="preserve"><value>Port</value></data>
+  <data name="Machines_AgentApply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Machines_AgentRunning" xml:space="preserve"><value>On. Other devices can connect to:</value></data>
+  <data name="Machines_AgentStopped" xml:space="preserve"><value>Off.</value></data>
+  <data name="Machines_InvalidPort" xml:space="preserve"><value>The port must be a number between 1024 and 65535.</value></data>
+  <data name="Machines_ShowCode" xml:space="preserve"><value>Show pairing code</value></data>
+  <data name="Machines_CodeExpires" xml:space="preserve"><value>Valid for {0} s. Enter it on the other device.</value></data>
+  <data name="Machines_DevicePaired" xml:space="preserve"><value>New device paired.</value></data>
+  <data name="Machines_PairedDevices" xml:space="preserve"><value>Paired devices</value></data>
+  <data name="Machines_NoDevices" xml:space="preserve"><value>No paired devices.</value></data>
+  <data name="Machines_DeviceDetails" xml:space="preserve"><value>Paired {0}, last seen {1}</value></data>
+  <data name="Machines_NeverSeen" xml:space="preserve"><value>never</value></data>
+  <data name="Machines_Revoke" xml:space="preserve"><value>Revoke access</value></data>
+  <data name="Machines_RevokeMessage" xml:space="preserve"><value>"{0}" will no longer be able to control this computer.</value></data>
+  <data name="Machines_Firewall" xml:space="preserve"><value>Allow through Windows Firewall</value></data>
+  <data name="Machines_FirewallHint" xml:space="preserve"><value>Adds a rule for private networks only. Windows asks for administrator approval.</value></data>
+  <data name="Machines_FirewallAdded" xml:space="preserve"><value>Firewall rule added.</value></data>
+  <data name="Machines_FirewallFailed" xml:space="preserve"><value>The firewall rule was not added.</value></data>
+  <data name="AddMachine_Address" xml:space="preserve"><value>Computer name or IP address</value></data>
+  <data name="AddMachine_AddressPlaceholder" xml:space="preserve"><value>e.g. 192.168.1.20 or LAPTOP</value></data>
+  <data name="AddMachine_Code" xml:space="preserve"><value>Pairing code</value></data>
+  <data name="AddMachine_CodeHint" xml:space="preserve"><value>On the other computer: Computers → Show pairing code.</value></data>
+  <data name="AddMachine_Pair" xml:space="preserve"><value>Pair</value></data>
+  <data name="Validation_AddressInvalid" xml:space="preserve"><value>Enter a computer name or IP address.</value></data>
+  <data name="Validation_CodeInvalid" xml:space="preserve"><value>The pairing code has 6 digits.</value></data>
+  <data name="Error_MachineUnreachable" xml:space="preserve"><value>{0} does not respond. Check that it is on, Projects Management is open there with remote control turned on, and the firewall allows the connection.</value></data>
+  <data name="Error_MachineRevoked" xml:space="preserve"><value>{0} no longer accepts this computer. Remove it and pair again.</value></data>
+  <data name="Error_PairingRejected" xml:space="preserve"><value>Wrong or expired pairing code.</value></data>
+  <data name="Error_PortInUse" xml:space="preserve"><value>This port is already used by another program. Choose a different port.</value></data>
+
   <!-- Settings page -->
   <data name="Settings_LanguageSection" xml:space="preserve"><value>Language</value></data>
   <data name="Settings_LanguageHint" xml:space="preserve"><value>The new language is used after the app restarts.</value></data>
