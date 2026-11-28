@@ -120,8 +120,8 @@ Nowe wersje pobierają się w tle; pojawia się pasek z przyciskiem *Aktualizuj 
 Wymagania: Windows 10/11 i [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```powershell
-git clone https://github.com/Kstyk/ProjectsManagement.git
-cd ProjectsManagement
+git clone https://github.com/Kstyk/projects-management.git
+cd projects-management
 dotnet build
 dotnet test
 dotnet run --project src/ProjectsManagement.Desktop
@@ -163,7 +163,7 @@ Zdalne sterowanie pozwala innemu urządzeniu zabijać procesy na Twoim komputerz
   nazwą komputera i portem HTTPS, niczym więcej. Rozgłoszenia nie wychodzą poza sieć lokalną.
 
 Znalazłeś problem z bezpieczeństwem? Zgłoś go jako prywatne
-[security advisory](https://github.com/Kstyk/ProjectsManagement/security/advisories/new), a nie publiczne zgłoszenie.
+[security advisory](https://github.com/Kstyk/projects-management/security/advisories/new), a nie publiczne zgłoszenie.
 
 ## Wydawanie nowej wersji
 

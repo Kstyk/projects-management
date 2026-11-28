@@ -119,8 +119,8 @@ New versions are downloaded in the background; you get a banner with an *Update 
 Requirements: Windows 10/11 and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```powershell
-git clone https://github.com/Kstyk/ProjectsManagement.git
-cd ProjectsManagement
+git clone https://github.com/Kstyk/projects-management.git
+cd projects-management
 dotnet build
 dotnet test
 dotnet run --project src/ProjectsManagement.Desktop
@@ -162,7 +162,7 @@ Remote control lets another device kill processes on your computer, so it is bui
   with its computer name and HTTPS port, nothing else. Broadcasts stay inside the local network.
 
 Found a security problem? Please open a private
-[security advisory](https://github.com/Kstyk/ProjectsManagement/security/advisories/new) instead of a public issue.
+[security advisory](https://github.com/Kstyk/projects-management/security/advisories/new) instead of a public issue.
 
 ## Releasing
 

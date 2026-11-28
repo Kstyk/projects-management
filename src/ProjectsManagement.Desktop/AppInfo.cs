@@ -10,7 +10,7 @@ public static class AppInfo
     /// GitHub repository that hosts the releases. Velopack downloads updates from its Releases page.
     /// Change this when you fork the project.
     /// </summary>
-    public const string RepositoryUrl = "https://github.com/Kstyk/ProjectsManagement";
+    public const string RepositoryUrl = "https://github.com/Kstyk/projects-management";
 
     public static string Version { get; } =
         Assembly.GetExecutingAssembly()
