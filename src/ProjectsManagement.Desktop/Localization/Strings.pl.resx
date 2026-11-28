@@ -195,6 +195,34 @@ Wszystkie okna tego programu zamkną się natychmiast, a niezapisana praca przep
   <data name="Projects_RemoteHint" xml:space="preserve"><value>Projekty komputera {0}. Stąd je otworzysz i uruchomisz ich komendy; dodawać i edytować możesz je na tamtym komputerze.</value></data>
   <data name="Error_ProjectNotFound" xml:space="preserve"><value>Ten projekt lub komenda już nie istnieje. Lista została odświeżona.</value></data>
 
+  <!-- Sessions page -->
+  <data name="Page_Sessions" xml:space="preserve"><value>Sesje</value></data>
+  <data name="Sessions_AdministratorHint" xml:space="preserve"><value>Bez uprawnień administratora widzisz tylko własne procesy i nie możesz rozłączać ani wylogowywać innych użytkowników. Użyj Ustawienia → Uruchom ponownie jako administrator.</value></data>
+  <data name="Sessions_NoUser" xml:space="preserve"><value>(brak użytkownika)</value></data>
+  <data name="Sessions_From" xml:space="preserve"><value>z {0}</value></data>
+  <data name="Sessions_LoggedOn" xml:space="preserve"><value>zalogowano {0}</value></data>
+  <data name="Sessions_Idle" xml:space="preserve"><value>bezczynny {0}</value></data>
+  <data name="Sessions_MessageTitle" xml:space="preserve"><value>Wyślij wiadomość</value></data>
+  <data name="Sessions_MessageLabel" xml:space="preserve"><value>Wiadomość, która pojawi się na ekranie użytkownika {0}:</value></data>
+  <data name="Sessions_Send" xml:space="preserve"><value>Wyślij</value></data>
+  <data name="Sessions_MessageSent" xml:space="preserve"><value>Wiadomość wysłana.</value></data>
+  <data name="Sessions_Disconnect" xml:space="preserve"><value>Rozłącz</value></data>
+  <data name="Sessions_DisconnectMessage" xml:space="preserve"><value>Rozłączyć {0}? Programy użytkownika działają dalej i może on połączyć się ponownie.</value></data>
+  <data name="Sessions_LogOff" xml:space="preserve"><value>Wyloguj</value></data>
+  <data name="Sessions_LogOffMessage" xml:space="preserve"><value>Wylogować {0}? Wszystkie programy użytkownika zostaną zamknięte, a niezapisana praca przepadnie.</value></data>
+  <data name="Sessions_ProcessSummary" xml:space="preserve"><value>Procesy: {0} z {1}</value></data>
+  <data name="Sessions_ColumnUser" xml:space="preserve"><value>Użytkownik</value></data>
+  <data name="Sessions_ColumnMemory" xml:space="preserve"><value>Pamięć</value></data>
+  <data name="SessionState_Active" xml:space="preserve"><value>aktywna</value></data>
+  <data name="SessionState_Connected" xml:space="preserve"><value>połączona</value></data>
+  <data name="SessionState_Disconnected" xml:space="preserve"><value>rozłączona</value></data>
+  <data name="SessionState_Idle" xml:space="preserve"><value>bezczynna</value></data>
+  <data name="SessionState_Listening" xml:space="preserve"><value>nasłuchuje</value></data>
+  <data name="Duration_Minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Duration_HoursMinutes" xml:space="preserve"><value>{0} godz. {1} min</value></data>
+  <data name="Duration_DaysHours" xml:space="preserve"><value>{0} d. {1} godz.</value></data>
+  <data name="Error_AccessDenied" xml:space="preserve"><value>Brak dostępu. To wymaga uprawnień administratora na tamtym komputerze.</value></data>
+
   <!-- Background and tray -->
   <data name="Tray_Open" xml:space="preserve"><value>Otwórz</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Zakończ</value></data>

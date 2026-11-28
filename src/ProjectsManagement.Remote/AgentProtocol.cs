@@ -36,6 +36,14 @@ public sealed record PairResponse(string Token, string MachineName);
 
 public sealed record MachineInfo(string Name, MachineCapabilities Capabilities);
 
+public sealed record SessionMessage(string Title, string Message);
+
+/// <summary>
+/// A Windows error (e.g. 5 = access denied) from a session action on the agent.
+/// The client rethrows it as <see cref="System.ComponentModel.Win32Exception"/> with the same code.
+/// </summary>
+public sealed record WindowsErrorResponse(int ErrorCode);
+
 public enum LaunchError
 {
     ProjectNotFound,

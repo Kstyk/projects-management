@@ -59,3 +59,25 @@ public sealed class MachineNameConverter : IValueConverter
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         throw new NotSupportedException();
 }
+
+/// <summary>Bytes as a short size: "512 KB", "37.4 MB", "1.2 GB".</summary>
+public sealed class FileSizeConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        var bytes = System.Convert.ToDouble(value, CultureInfo.InvariantCulture);
+        string[] units = ["B", "KB", "MB", "GB", "TB"];
+
+        var unit = 0;
+        while (bytes >= 1024 && unit < units.Length - 1)
+        {
+            bytes /= 1024;
+            unit++;
+        }
+
+        return unit == 0 ? $"{bytes:0} {units[unit]}" : string.Format(culture, "{0:0.#} {1}", bytes, units[unit]);
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}

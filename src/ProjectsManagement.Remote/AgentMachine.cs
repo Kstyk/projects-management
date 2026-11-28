@@ -1,8 +1,10 @@
+using System.ComponentModel;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.Projects;
+using ProjectsManagement.Core.Sessions;
 using ProjectsManagement.Core.OpenWindows;
 using ProjectsManagement.Core.Ports;
 using ProjectsManagement.Core.Processes;
@@ -99,7 +101,36 @@ public sealed class AgentMachine : IMachine, IDisposable
         response.EnsureSuccessStatusCode();
     }
 
+    public async Task<IReadOnlyList<SessionEntry>> GetSessionsAsync() => await GetAsync<List<SessionEntry>>("api/sessions");
+
+    public async Task<IReadOnlyList<SessionProcess>> GetSessionProcessesAsync() =>
+        await GetAsync<List<SessionProcess>>("api/sessions/processes");
+
+    public Task DisconnectSessionAsync(int sessionId) =>
+        SessionActionAsync(() => _http.PostAsync($"api/sessions/{sessionId}/disconnect", content: null));
+
+    public Task LogOffSessionAsync(int sessionId) =>
+        SessionActionAsync(() => _http.PostAsync($"api/sessions/{sessionId}/logoff", content: null));
+
+    public Task SendSessionMessageAsync(int sessionId, string title, string message) =>
+        SessionActionAsync(() => _http.PostAsJsonAsync(
+            $"api/sessions/{sessionId}/message", new SessionMessage(title, message), AgentProtocol.JsonOptions));
+
     public void Dispose() => _http.Dispose();
+
+    /// <summary>A Windows error on the other computer comes back as the same <see cref="Win32Exception"/> code.</summary>
+    private async Task SessionActionAsync(Func<Task<HttpResponseMessage>> send)
+    {
+        using var response = await SendAsync(send);
+
+        if (response.StatusCode == HttpStatusCode.UnprocessableEntity
+            && await response.Content.ReadFromJsonAsync<WindowsErrorResponse>(AgentProtocol.JsonOptions) is { } error)
+        {
+            throw new Win32Exception(error.ErrorCode);
+        }
+
+        response.EnsureSuccessStatusCode();
+    }
 
     private Task<T> GetAsync<T>(string path) => ReadAsync<T>(() => _http.GetAsync(path));
 

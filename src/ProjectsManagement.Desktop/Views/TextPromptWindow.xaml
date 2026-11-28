@@ -1,0 +1,47 @@
+<ui:FluentWindow
+    x:Class="ProjectsManagement.Desktop.Views.TextPromptWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:loc="clr-namespace:ProjectsManagement.Desktop.Localization"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    Width="480"
+    ExtendsContentIntoTitleBar="True"
+    ResizeMode="NoResize"
+    ShowInTaskbar="False"
+    SizeToContent="Height"
+    WindowBackdropType="Mica"
+    WindowStartupLocation="CenterOwner">
+
+    <StackPanel>
+        <ui:TitleBar
+            x:Name="TitleBar"
+            ShowMaximize="False"
+            ShowMinimize="False" />
+
+        <StackPanel Margin="24,8,24,24">
+            <TextBlock
+                x:Name="LabelText"
+                Margin="0,0,0,6"
+                TextWrapping="Wrap" />
+            <ui:TextBox
+                x:Name="InputBox"
+                Height="90"
+                Margin="0,0,0,16"
+                AcceptsReturn="True"
+                TextWrapping="Wrap"
+                VerticalScrollBarVisibility="Auto" />
+
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                <ui:Button
+                    Margin="0,0,8,0"
+                    Content="{x:Static loc:Strings.Common_Cancel}"
+                    IsCancel="True" />
+                <ui:Button
+                    Appearance="Primary"
+                    Click="OnOkClick"
+                    Content="{x:Static loc:Strings.Sessions_Send}"
+                    IsDefault="True" />
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</ui:FluentWindow>

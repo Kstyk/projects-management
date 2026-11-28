@@ -1,7 +1,9 @@
+using System.ComponentModel;
 using System.IO;
 using System.Net.Sockets;
 using ProjectsManagement.Core.Processes;
 using ProjectsManagement.Core.Projects;
+using ProjectsManagement.Core.Sessions;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Data;
 using ProjectsManagement.Remote;
@@ -47,6 +49,27 @@ public static class Describe
         PairingRejectedException => Strings.Error_PairingRejected,
         ProjectNotFoundException => Strings.Error_ProjectNotFound,
         IOException { InnerException: SocketException { SocketErrorCode: SocketError.AddressAlreadyInUse } } => Strings.Error_PortInUse,
+        Win32Exception { NativeErrorCode: ErrorAccessDenied } => Strings.Error_AccessDenied,
         _ => exception.Message,
     };
+
+    public static string SessionState(SessionState state) => state switch
+    {
+        Core.Sessions.SessionState.Active => Strings.SessionState_Active,
+        Core.Sessions.SessionState.Disconnected => Strings.SessionState_Disconnected,
+        Core.Sessions.SessionState.Idle => Strings.SessionState_Idle,
+        Core.Sessions.SessionState.Listening => Strings.SessionState_Listening,
+        Core.Sessions.SessionState.Connected => Strings.SessionState_Connected,
+        _ => state.ToString(),
+    };
+
+    /// <summary>A rough duration: "5 min", "2 h 10 min", "3 d 4 h".</summary>
+    public static string Duration(TimeSpan duration) => duration switch
+    {
+        { TotalDays: >= 1 } => Strings.FormatDuration_DaysHours((int)duration.TotalDays, duration.Hours),
+        { TotalHours: >= 1 } => Strings.FormatDuration_HoursMinutes((int)duration.TotalHours, duration.Minutes),
+        _ => Strings.FormatDuration_Minutes((int)duration.TotalMinutes),
+    };
+
+    private const int ErrorAccessDenied = 5;
 }

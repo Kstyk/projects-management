@@ -42,6 +42,11 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 - Pokazanie na wierzchu, minimalizacja, grzeczne zamknięcie (program może zapytać o zapis) albo zabicie
 - Pulpity wirtualne (Win+Tab): na którym pulpicie jest okno, filtr po pulpicie, przeniesienie okna na inny pulpit albo przejście na jego pulpit
 
+**Sesje**
+- Kto jest zalogowany, przy konsoli lub przez Pulpit zdalny: stan, komputer klienta, czas logowania i bezczynności
+- Procesy każdej sesji z użytkownikiem i pamięcią; zabijanie procesu
+- Wiadomość do sesji, rozłączenie lub wylogowanie użytkownika (inni użytkownicy wymagają uprawnień administratora)
+
 **Inne komputery**
 - Sterowanie innym komputerem z Projects Management: jego porty, procesy, okna i pulpity wirtualne,
   na tych samych stronach (komputer wybierasz w przełączniku nad menu)

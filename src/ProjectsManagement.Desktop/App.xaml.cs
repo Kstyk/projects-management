@@ -142,6 +142,7 @@ public partial class App : Application
         services.AddSingleton<ProjectsViewModel>();
         services.AddSingleton<PortsViewModel>();
         services.AddSingleton<OpenWindowsViewModel>();
+        services.AddSingleton<SessionsViewModel>();
         services.AddSingleton<MachinesViewModel>();
         services.AddSingleton<SettingsViewModel>();
         services.AddSingleton<MainViewModel>();

@@ -199,6 +199,34 @@ All windows of this program close immediately and unsaved work is lost. Use "Clo
   <data name="Projects_RemoteHint" xml:space="preserve"><value>Projects of {0}. Open them and run their commands from here; add or edit them on that computer.</value></data>
   <data name="Error_ProjectNotFound" xml:space="preserve"><value>This project or command no longer exists. The list has been refreshed.</value></data>
 
+  <!-- Sessions page -->
+  <data name="Page_Sessions" xml:space="preserve"><value>Sessions</value></data>
+  <data name="Sessions_AdministratorHint" xml:space="preserve"><value>Without administrator rights you only see your own processes and cannot disconnect or log off other users. Use Settings → Restart as administrator.</value></data>
+  <data name="Sessions_NoUser" xml:space="preserve"><value>(no user)</value></data>
+  <data name="Sessions_From" xml:space="preserve"><value>from {0}</value></data>
+  <data name="Sessions_LoggedOn" xml:space="preserve"><value>logged on {0}</value></data>
+  <data name="Sessions_Idle" xml:space="preserve"><value>idle {0}</value></data>
+  <data name="Sessions_MessageTitle" xml:space="preserve"><value>Send message</value></data>
+  <data name="Sessions_MessageLabel" xml:space="preserve"><value>Message shown on the screen of {0}:</value></data>
+  <data name="Sessions_Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Sessions_MessageSent" xml:space="preserve"><value>Message sent.</value></data>
+  <data name="Sessions_Disconnect" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="Sessions_DisconnectMessage" xml:space="preserve"><value>Disconnect {0}? Their programs keep running and they can reconnect later.</value></data>
+  <data name="Sessions_LogOff" xml:space="preserve"><value>Log off</value></data>
+  <data name="Sessions_LogOffMessage" xml:space="preserve"><value>Log off {0}? All their programs close and unsaved work is lost.</value></data>
+  <data name="Sessions_ProcessSummary" xml:space="preserve"><value>{0} of {1} processes</value></data>
+  <data name="Sessions_ColumnUser" xml:space="preserve"><value>User</value></data>
+  <data name="Sessions_ColumnMemory" xml:space="preserve"><value>Memory</value></data>
+  <data name="SessionState_Active" xml:space="preserve"><value>active</value></data>
+  <data name="SessionState_Connected" xml:space="preserve"><value>connected</value></data>
+  <data name="SessionState_Disconnected" xml:space="preserve"><value>disconnected</value></data>
+  <data name="SessionState_Idle" xml:space="preserve"><value>idle</value></data>
+  <data name="SessionState_Listening" xml:space="preserve"><value>listening</value></data>
+  <data name="Duration_Minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Duration_HoursMinutes" xml:space="preserve"><value>{0} h {1} min</value></data>
+  <data name="Duration_DaysHours" xml:space="preserve"><value>{0} d {1} h</value></data>
+  <data name="Error_AccessDenied" xml:space="preserve"><value>Access denied. This needs administrator rights on that computer.</value></data>
+
   <!-- Background and tray -->
   <data name="Tray_Open" xml:space="preserve"><value>Open</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Exit</value></data>

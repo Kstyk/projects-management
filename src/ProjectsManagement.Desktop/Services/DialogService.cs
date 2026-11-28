@@ -59,6 +59,13 @@ public sealed class DialogService
     public bool EditCommand(CommandEditorViewModel editor) =>
         new CommandEditorWindow(editor) { Owner = Application.Current.MainWindow }.ShowDialog() == true;
 
+    /// <returns>The text entered, or <c>null</c> when the user cancelled.</returns>
+    public string? PromptText(string title, string label)
+    {
+        var window = new TextPromptWindow(title, label) { Owner = Application.Current.MainWindow };
+        return window.ShowDialog() == true ? window.Text : null;
+    }
+
     /// <returns><c>true</c> when the user clicked Pair with a valid address and code.</returns>
     public bool AddMachine(AddMachineViewModel form) =>
         new AddMachineWindow(form) { Owner = Application.Current.MainWindow }.ShowDialog() == true;

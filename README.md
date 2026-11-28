@@ -42,6 +42,11 @@ Projects Management keeps all of that one click away.
 - Bring to front, minimize, close politely (the app can still ask to save) or kill
 - Virtual desktops (Win+Tab): see which desktop each window is on, filter by desktop, move a window to another desktop or jump to its desktop
 
+**Sessions**
+- Who is logged in, at the console or over Remote Desktop: state, client computer, logon time, idle time
+- Processes of each session with their user and memory; kill a process
+- Send a message to a session, disconnect it or log the user off (other users need administrator rights)
+
 **Other computers**
 - Control another computer that runs Projects Management: its ports, processes, windows and virtual desktops,
   from the same pages (pick the computer in the switcher above the menu)

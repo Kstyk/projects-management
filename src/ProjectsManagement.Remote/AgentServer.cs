@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Security.Cryptography.X509Certificates;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -83,6 +84,33 @@ public sealed class AgentServer(IMachine machine, IMainThread mainThread, Paired
 
         api.MapGet("/projects", () => OnMainThread(machine.GetProjectsAsync));
         api.MapPost("/projects/launch", LaunchAsync);
+
+        api.MapGet("/sessions", () => OnMainThread(machine.GetSessionsAsync));
+        api.MapGet("/sessions/processes", () => OnMainThread(machine.GetSessionProcessesAsync));
+        api.MapPost("/sessions/{sessionId:int}/disconnect", (int sessionId) =>
+            SessionActionAsync(() => machine.DisconnectSessionAsync(sessionId)));
+        api.MapPost("/sessions/{sessionId:int}/logoff", (int sessionId) =>
+            SessionActionAsync(() => machine.LogOffSessionAsync(sessionId)));
+        api.MapPost("/sessions/{sessionId:int}/message", (int sessionId, SessionMessage message) =>
+            SessionActionAsync(() => machine.SendSessionMessageAsync(sessionId, message.Title, message.Message)));
+    }
+
+    /// <summary>Windows errors (typically "access denied") are returned as data, not as a server error.</summary>
+    private async Task<IResult> SessionActionAsync(Func<Task> action)
+    {
+        try
+        {
+            await mainThread.RunAsync(async () =>
+            {
+                await action();
+                return true;
+            });
+            return Results.NoContent();
+        }
+        catch (Win32Exception ex)
+        {
+            return Results.UnprocessableEntity(new WindowsErrorResponse(ex.NativeErrorCode));
+        }
     }
 
     /// <summary>Known failures (missing tool, folder, project) are returned as data, not as a server error.</summary>

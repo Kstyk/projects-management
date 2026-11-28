@@ -1,6 +1,7 @@
 using ProjectsManagement.Core.OpenWindows;
 using ProjectsManagement.Core.Ports;
 using ProjectsManagement.Core.Projects;
+using ProjectsManagement.Core.Sessions;
 using ProjectsManagement.Core.Processes;
 using ProjectsManagement.Core.VirtualDesktops;
 
@@ -16,6 +17,7 @@ public enum MachineCapabilities
     Windows = 1 << 2,
     VirtualDesktops = 1 << 3,
     Projects = 1 << 4,
+    Sessions = 1 << 5,
 }
 
 /// <summary>
@@ -70,6 +72,22 @@ public interface IMachine
     /// <exception cref="Shells.ToolNotFoundException">The shell or editor is not installed there.</exception>
     /// <exception cref="Shells.FolderNotFoundException">The project folder does not exist there.</exception>
     Task LaunchAsync(ProjectLaunchRequest request);
+
+    /// <summary>Console and Remote Desktop sessions.</summary>
+    Task<IReadOnlyList<SessionEntry>> GetSessionsAsync();
+
+    /// <summary>Processes of all sessions. Without administrator rights, only your own.</summary>
+    Task<IReadOnlyList<SessionProcess>> GetSessionProcessesAsync();
+
+    /// <exception cref="System.ComponentModel.Win32Exception">E.g. access denied (5).</exception>
+    Task DisconnectSessionAsync(int sessionId);
+
+    /// <exception cref="System.ComponentModel.Win32Exception">E.g. access denied (5).</exception>
+    Task LogOffSessionAsync(int sessionId);
+
+    /// <summary>Shows a message box on the session's screen.</summary>
+    /// <exception cref="System.ComponentModel.Win32Exception">E.g. access denied (5).</exception>
+    Task SendSessionMessageAsync(int sessionId, string title, string message);
 }
 
 public static class MachineExtensions

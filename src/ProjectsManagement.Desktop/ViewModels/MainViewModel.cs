@@ -22,6 +22,7 @@ public partial class MainViewModel : ObservableObject
         ProjectsViewModel projects,
         PortsViewModel ports,
         OpenWindowsViewModel openWindows,
+        SessionsViewModel sessions,
         MachinesViewModel machinesPage,
         SettingsViewModel settings,
         MachineContext machines,
@@ -34,7 +35,7 @@ public partial class MainViewModel : ObservableObject
         _notifier = notifier;
         _machines = machines;
 
-        _allPages = [projects, ports, openWindows, machinesPage, settings];
+        _allPages = [projects, ports, openWindows, sessions, machinesPage, settings];
         Pages = [.. _allPages];
         CurrentPage = projects;
         SelectedMachine = machines.Current;

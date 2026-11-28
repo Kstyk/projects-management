@@ -8,6 +8,7 @@ using ProjectsManagement.Core.OpenWindows;
 using ProjectsManagement.Core.Ports;
 using ProjectsManagement.Core.Processes;
 using ProjectsManagement.Core.Projects;
+using ProjectsManagement.Core.Sessions;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Core.VirtualDesktops;
 using ProjectsManagement.Data;
@@ -92,6 +93,20 @@ public sealed class AgentTests : IAsyncLifetime
             machine.LaunchAsync(new ProjectLaunchRequest(8, ProjectLaunchKind.Explorer)));
 
         Assert.Equal(@"C:\Code\shop", missingFolder.Folder);
+    }
+
+    [Fact]
+    public async Task Sessions_and_windows_errors_travel_over_the_agent()
+    {
+        using var machine = Connect(await AgentPairing.PairAsync(_baseUrl, _pairingCodes.CreateCode(), "Laptop"));
+
+        var session = Assert.Single(await machine.GetSessionsAsync());
+        await machine.SendSessionMessageAsync(session.SessionId, "Title", "Hello");
+        var denied = await Assert.ThrowsAsync<System.ComponentModel.Win32Exception>(() => machine.LogOffSessionAsync(session.SessionId));
+
+        Assert.Equal(@"OFFICE\anna", session.FullUserName);
+        Assert.Equal(TimeSpan.FromMinutes(5), session.IdleTime);
+        Assert.Equal(5, denied.NativeErrorCode);
     }
 
     [Fact]
@@ -190,6 +205,20 @@ public sealed class AgentTests : IAsyncLifetime
         [
             new Project { Id = 7, Name = "Shop", Path = @"C:\Code\shop", FolderExists = false },
         ]);
+
+        public Task<IReadOnlyList<SessionEntry>> GetSessionsAsync() => Task.FromResult<IReadOnlyList<SessionEntry>>(
+        [
+            new SessionEntry(2, "RDP-Tcp#1", "anna", "OFFICE", SessionState.Active, "LAPTOP-ANNA", DateTime.UtcNow.AddHours(-1), TimeSpan.FromMinutes(5)),
+        ]);
+
+        public Task<IReadOnlyList<SessionProcess>> GetSessionProcessesAsync() => Task.FromResult<IReadOnlyList<SessionProcess>>([]);
+
+        public Task DisconnectSessionAsync(int sessionId) => Task.CompletedTask;
+
+        /// <summary>Logging users off needs administrator rights this fake agent does not have.</summary>
+        public Task LogOffSessionAsync(int sessionId) => throw new System.ComponentModel.Win32Exception(5);
+
+        public Task SendSessionMessageAsync(int sessionId, string title, string message) => Task.CompletedTask;
 
         /// <summary>Project 7 has no folder on this fake machine; anything else does not exist.</summary>
         public Task LaunchAsync(ProjectLaunchRequest request) => request.ProjectId == 7

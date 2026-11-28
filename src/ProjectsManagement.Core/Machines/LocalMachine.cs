@@ -2,6 +2,7 @@ using ProjectsManagement.Core.OpenWindows;
 using ProjectsManagement.Core.Ports;
 using ProjectsManagement.Core.Processes;
 using ProjectsManagement.Core.Projects;
+using ProjectsManagement.Core.Sessions;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Core.VirtualDesktops;
 
@@ -19,6 +20,7 @@ public sealed class LocalMachine(VirtualDesktopService virtualDesktops, IProject
         | MachineCapabilities.Processes
         | MachineCapabilities.Windows
         | MachineCapabilities.Projects
+        | MachineCapabilities.Sessions
         | (virtualDesktops.IsSupported ? MachineCapabilities.VirtualDesktops : MachineCapabilities.None);
 
     public Task ConnectAsync() => Task.CompletedTask;
@@ -82,4 +84,15 @@ public sealed class LocalMachine(VirtualDesktopService virtualDesktops, IProject
 
         await projects.MarkOpenedAsync(project.Id);
     }
+
+    public Task<IReadOnlyList<SessionEntry>> GetSessionsAsync() => Task.Run(TerminalServer.Local.GetSessions);
+
+    public Task<IReadOnlyList<SessionProcess>> GetSessionProcessesAsync() => Task.Run(TerminalServer.Local.GetProcesses);
+
+    public Task DisconnectSessionAsync(int sessionId) => Task.Run(() => TerminalServer.Local.Disconnect(sessionId));
+
+    public Task LogOffSessionAsync(int sessionId) => Task.Run(() => TerminalServer.Local.LogOff(sessionId));
+
+    public Task SendSessionMessageAsync(int sessionId, string title, string message) =>
+        Task.Run(() => TerminalServer.Local.SendMessage(sessionId, title, message));
 }
