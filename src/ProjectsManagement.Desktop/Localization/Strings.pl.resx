@@ -120,6 +120,10 @@ Foldery na dysku pozostaną nietknięte.</value></data>
   <data name="Ports_SearchPlaceholder" xml:space="preserve"><value>Port, PID, proces lub projekt</value></data>
   <data name="Ports_ColumnProtocol" xml:space="preserve"><value>Protokół</value></data>
   <data name="Ports_ColumnPort" xml:space="preserve"><value>Port</value></data>
+  <data name="AddMachine_Found" xml:space="preserve"><value>Znalezione w tej sieci</value></data>
+  <data name="AddMachine_Searching" xml:space="preserve"><value>Szukam w sieci…</value></data>
+  <data name="AddMachine_NoneFound" xml:space="preserve"><value>Nic nie znaleziono. Na drugim komputerze włącz zdalne sterowanie (strona Komputery) i zezwól na nie w zaporze albo wpisz jego adres poniżej.</value></data>
+  <data name="AddMachine_SearchAgain" xml:space="preserve"><value>Szukaj ponownie</value></data>
   <data name="Common_Project" xml:space="preserve"><value>Projekt</value></data>
   <data name="Sessions_SearchPlaceholder" xml:space="preserve"><value>Proces, PID lub projekt</value></data>
   <data name="Projects_RunningTooltip" xml:space="preserve"><value>Działa: jego procesy nasłuchują na tych portach</value></data>

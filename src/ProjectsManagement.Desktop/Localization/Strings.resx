@@ -124,6 +124,10 @@ The folders on disk are not touched.</value></data>
   <data name="Ports_SearchPlaceholder" xml:space="preserve"><value>Port, PID, process or project</value></data>
   <data name="Ports_ColumnProtocol" xml:space="preserve"><value>Protocol</value></data>
   <data name="Ports_ColumnPort" xml:space="preserve"><value>Port</value></data>
+  <data name="AddMachine_Found" xml:space="preserve"><value>Found on this network</value></data>
+  <data name="AddMachine_Searching" xml:space="preserve"><value>Searching the network…</value></data>
+  <data name="AddMachine_NoneFound" xml:space="preserve"><value>None found. On the other computer turn on remote control (Computers page) and allow it in the firewall, or type its address below.</value></data>
+  <data name="AddMachine_SearchAgain" xml:space="preserve"><value>Search again</value></data>
   <data name="Common_Project" xml:space="preserve"><value>Project</value></data>
   <data name="Sessions_SearchPlaceholder" xml:space="preserve"><value>Process, PID or project</value></data>
   <data name="Projects_RunningTooltip" xml:space="preserve"><value>Running: its processes listen on these ports</value></data>

@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:loc="clr-namespace:ProjectsManagement.Desktop.Localization"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:remote="clr-namespace:ProjectsManagement.Remote;assembly=ProjectsManagement.Remote"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:viewModels="clr-namespace:ProjectsManagement.Desktop.ViewModels"
     Title="{x:Static loc:Strings.Machines_Add}"
@@ -26,6 +27,51 @@
             ShowMinimize="False" />
 
         <StackPanel Margin="24,8,24,24">
+            <!--  Computers found on this network: one click fills in the address  -->
+            <DockPanel Margin="0,0,0,6">
+                <ui:Button
+                    Command="{Binding SearchCommand}"
+                    Content="{x:Static loc:Strings.AddMachine_SearchAgain}"
+                    DockPanel.Dock="Right"
+                    Style="{StaticResource QuietButton}" />
+                <TextBlock
+                    VerticalAlignment="Center"
+                    Style="{StaticResource SectionLabel}"
+                    Text="{x:Static loc:Strings.AddMachine_Found}" />
+            </DockPanel>
+            <ItemsControl Margin="0,0,0,4" ItemsSource="{Binding DiscoveredAgents}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type remote:DiscoveredAgent}">
+                        <Button
+                            Padding="10,8"
+                            HorizontalContentAlignment="Stretch"
+                            Background="Transparent"
+                            BorderBrush="{DynamicResource Linie.Rule}"
+                            BorderThickness="0,0,0,1"
+                            Command="{Binding DataContext.UseAgentCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                            CommandParameter="{Binding}"
+                            Cursor="Hand">
+                            <DockPanel>
+                                <TextBlock
+                                    DockPanel.Dock="Right"
+                                    Foreground="{DynamicResource Linie.Muted}"
+                                    Style="{StaticResource Code}"
+                                    Text="{Binding AddressWithPort}" />
+                                <TextBlock
+                                    FontWeight="Bold"
+                                    Foreground="{DynamicResource Linie.Text}"
+                                    Text="{Binding Name}" />
+                            </DockPanel>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock
+                Margin="0,0,0,16"
+                Foreground="{DynamicResource Linie.Muted}"
+                Text="{Binding DiscoveryStatus}"
+                TextWrapping="Wrap" />
+
             <TextBlock Margin="0,0,0,6" Text="{x:Static loc:Strings.AddMachine_Address}" />
             <ui:TextBox
                 x:Name="AddressBox"

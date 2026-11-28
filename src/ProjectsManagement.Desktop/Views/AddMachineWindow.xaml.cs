@@ -13,7 +13,11 @@ public partial class AddMachineWindow
         DataContext = form;
 
         InitializeComponent();
-        Loaded += (_, _) => AddressBox.Focus();
+        Loaded += (_, _) =>
+        {
+            AddressBox.Focus();
+            form.SearchCommand.Execute(null);
+        };
     }
 
     private void OnPairClick(object sender, RoutedEventArgs e)

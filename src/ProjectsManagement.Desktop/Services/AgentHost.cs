@@ -15,6 +15,9 @@ namespace ProjectsManagement.Desktop.Services;
 public sealed class AgentHost(AgentServer server, PairingCodes pairingCodes, SettingsStore settings)
 {
     private const string FirewallRuleName = "Projects Management agent";
+    private const string DiscoveryFirewallRuleName = "Projects Management discovery";
+
+    private IDisposable? _discoveryResponder;
 
     /// <summary>Raised on the UI thread after a new device has been paired.</summary>
     public event Action? DevicePaired;
@@ -31,6 +34,7 @@ public sealed class AgentHost(AgentServer server, PairingCodes pairingCodes, Set
         if (!settings.Current.AgentEnabled)
         {
             pairingCodes.Cancel();
+            StopDiscoveryResponder();
             await server.StopAsync();
             return;
         }
@@ -40,9 +44,14 @@ public sealed class AgentHost(AgentServer server, PairingCodes pairingCodes, Set
 
         var certificate = AgentCertificate.LoadOrCreate(AppDataPaths.DataFolder);
         await server.StartAsync(settings.Current.AgentPort, certificate);
+        StartDiscoveryResponder();
     }
 
-    public Task StopAsync() => server.StopAsync();
+    public Task StopAsync()
+    {
+        StopDiscoveryResponder();
+        return server.StopAsync();
+    }
 
     /// <summary>Addresses other devices can use to reach this computer, e.g. <c>192.168.1.20:47800</c>.</summary>
     public IReadOnlyList<string> GetAddresses()
@@ -60,7 +69,7 @@ public sealed class AgentHost(AgentServer server, PairingCodes pairingCodes, Set
     }
 
     /// <summary>
-    /// Allows incoming connections to the agent port on private networks only.
+    /// Allows incoming connections to the agent port (and discovery questions) on private networks only.
     /// Needs administrator rights, so Windows asks for confirmation.
     /// </summary>
     /// <returns><c>false</c> when the user declined the prompt.</returns>
@@ -68,7 +77,9 @@ public sealed class AgentHost(AgentServer server, PairingCodes pairingCodes, Set
     {
         var command =
             $"netsh advfirewall firewall delete rule name=\"{FirewallRuleName}\" & " +
-            $"netsh advfirewall firewall add rule name=\"{FirewallRuleName}\" dir=in action=allow protocol=TCP localport={Port} profile=private";
+            $"netsh advfirewall firewall add rule name=\"{FirewallRuleName}\" dir=in action=allow protocol=TCP localport={Port} profile=private & " +
+            $"netsh advfirewall firewall delete rule name=\"{DiscoveryFirewallRuleName}\" & " +
+            $"netsh advfirewall firewall add rule name=\"{DiscoveryFirewallRuleName}\" dir=in action=allow protocol=UDP localport={AgentDiscovery.Port} profile=private";
 
         try
         {
@@ -85,6 +96,33 @@ public sealed class AgentHost(AgentServer server, PairingCodes pairingCodes, Set
         {
             return false;
         }
+    }
+
+    /// <summary>
+    /// Lets other computers on the network find this one in "Add computer".
+    /// Failing to listen (port taken by another copy) only means this computer is not found automatically.
+    /// </summary>
+    private void StartDiscoveryResponder()
+    {
+        if (_discoveryResponder is not null)
+        {
+            return;
+        }
+
+        try
+        {
+            _discoveryResponder = AgentDiscovery.StartResponder(() => settings.Current.AgentPort);
+        }
+        catch (SocketException)
+        {
+            _discoveryResponder = null;
+        }
+    }
+
+    private void StopDiscoveryResponder()
+    {
+        _discoveryResponder?.Dispose();
+        _discoveryResponder = null;
     }
 
     private void OnDevicePaired() => Application.Current.Dispatcher.InvokeAsync(() => DevicePaired?.Invoke());
