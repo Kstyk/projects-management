@@ -133,8 +133,37 @@
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="ContentTemplate">
             <Setter.Value>
+                <!--  Header text plus a small triangle on the column the table is sorted by  -->
                 <DataTemplate>
-                    <TextBlock Text="{Binding Converter={StaticResource UpperCase}}" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="HeaderText" Text="{Binding Converter={StaticResource UpperCase}}" />
+                        <Path
+                            x:Name="SortArrow"
+                            Width="8"
+                            Height="5"
+                            Margin="6,0,0,1"
+                            VerticalAlignment="Center"
+                            Data="M0,5 L4,0 L8,5 Z"
+                            Fill="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                            RenderTransformOrigin="0.5,0.5"
+                            Stretch="Fill"
+                            Visibility="Collapsed" />
+                    </StackPanel>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding SortDirection, RelativeSource={RelativeSource AncestorType=DataGridColumnHeader}}" Value="Ascending">
+                            <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="HeaderText" Property="Foreground" Value="{DynamicResource Linie.Text}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding SortDirection, RelativeSource={RelativeSource AncestorType=DataGridColumnHeader}}" Value="Descending">
+                            <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="SortArrow" Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleY="-1" />
+                                </Setter.Value>
+                            </Setter>
+                            <Setter TargetName="HeaderText" Property="Foreground" Value="{DynamicResource Linie.Text}" />
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
                 </DataTemplate>
             </Setter.Value>
         </Setter>
@@ -165,6 +194,34 @@
                 <!-- WPF-UI makes cell text semi-bold; data reads better at normal weight -->
                 <Style BasedOn="{StaticResource {x:Type DataGridCell}}" TargetType="DataGridCell">
                     <Setter Property="FontWeight" Value="Normal" />
+                    <Setter Property="BorderThickness" Value="0" />
+                    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                    <Style.Triggers>
+                        <!--  The row paints the selection; cells stay see-through, with no blue system highlight  -->
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="BorderBrush" Value="Transparent" />
+                            <Setter Property="Foreground" Value="{DynamicResource Linie.Background}" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="RowStyle">
+            <Setter.Value>
+                <!--  Selected row is inverted (light on the dark theme, dark on the light one), like a lit-up departures board line  -->
+                <Style BasedOn="{StaticResource {x:Type DataGridRow}}" TargetType="DataGridRow">
+                    <Setter Property="Background" Value="{DynamicResource Linie.Background}" />
+                    <Setter Property="Foreground" Value="{DynamicResource Linie.Text}" />
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource Linie.Panel}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource Linie.Text}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Linie.Background}" />
+                        </Trigger>
+                    </Style.Triggers>
                 </Style>
             </Setter.Value>
         </Setter>

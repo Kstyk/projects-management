@@ -70,6 +70,15 @@ public partial class ProjectsViewModel : PageViewModel
 
     public bool HasSelection => SelectedProject is not null;
 
+    /// <summary>All projects selected in the list (Ctrl/Shift+click), for removing several at once.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasMultipleSelection), nameof(MultipleSelectionSummary))]
+    public partial IReadOnlyList<Project> SelectedProjects { get; set; } = [];
+
+    public bool HasMultipleSelection => SelectedProjects.Count > 1;
+
+    public string MultipleSelectionSummary => Strings.FormatProjects_SelectedCount(SelectedProjects.Count);
+
     public bool HasNoProjects => Projects.Count == 0;
 
     public string ProjectSummary => Strings.FormatProjects_Summary(Projects.Count);
@@ -249,6 +258,37 @@ public partial class ProjectsViewModel : PageViewModel
     }
 
     [RelayCommand]
+    private async Task DeleteSelectedProjectsAsync()
+    {
+        var selected = SelectedProjects;
+        if (selected.Count == 0)
+        {
+            return;
+        }
+
+        var confirmed = await _dialogs.ConfirmAsync(
+            Strings.Projects_RemoveTitle,
+            Strings.FormatProjects_RemoveManyMessage(selected.Count, ListNames(selected)),
+            Strings.Projects_RemoveButton,
+            isDestructive: true);
+
+        if (!confirmed)
+        {
+            return;
+        }
+
+        await _notifier.TryAsync(async () =>
+        {
+            foreach (var project in selected)
+            {
+                await _repository.DeleteAsync(project.Id);
+            }
+
+            await ReloadAsync(selectProjectId: null);
+        });
+    }
+
+    [RelayCommand]
     private Task OpenInExplorerAsync() => LaunchAsync(ProjectLaunchKind.Explorer);
 
     [RelayCommand]
@@ -407,6 +447,10 @@ public partial class ProjectsViewModel : PageViewModel
             _isReadingPorts = false;
         }
     }
+
+    /// <summary>Names for the confirmation, at most ten so the dialog stays readable.</summary>
+    private static string ListNames(IReadOnlyList<Project> projects) =>
+        string.Join(", ", projects.Take(10).Select(project => project.Name)) + (projects.Count > 10 ? ", …" : "");
 
     private bool MatchesSearch(Project project)
     {

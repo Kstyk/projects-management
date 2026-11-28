@@ -33,12 +33,16 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
             <StackPanel Grid.Row="0">
                 <TextBlock Style="{StaticResource PageTitle}" Text="{x:Static loc:Strings.Page_Projects}" />
-                <TextBlock Style="{StaticResource Lede}" Text="{Binding ProjectSummary}" />
+                <TextBlock
+                    Style="{StaticResource Lede}"
+                    Text="{Binding ProjectSummary}"
+                    ToolTip="{x:Static loc:Strings.Projects_MultiSelectHint}" />
             </StackPanel>
 
             <DockPanel Grid.Row="1" Margin="0,0,0,14">
@@ -71,14 +75,39 @@
                 Text="{Binding RemoteHint}"
                 Visibility="{Binding IsEditable, Converter={StaticResource InverseBoolToVisibility}}" />
 
-            <ListBox
+            <!--  Shown once several projects are selected with Ctrl/Shift+click  -->
+            <DockPanel
                 Grid.Row="3"
+                Margin="0,0,0,10"
+                Visibility="{Binding HasMultipleSelection, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <ui:Button
+                        Click="OnClearSelectionClick"
+                        Content="{x:Static loc:Strings.Projects_ClearSelection}"
+                        Style="{StaticResource QuietButton}" />
+                    <ui:Button
+                        Command="{Binding DeleteSelectedProjectsCommand}"
+                        Content="{x:Static loc:Strings.Projects_RemoveSelected}"
+                        Style="{StaticResource DangerTextButton}"
+                        Visibility="{Binding IsEditable, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontWeight="Bold"
+                    Text="{Binding MultipleSelectionSummary}" />
+            </DockPanel>
+
+            <ListBox
+                x:Name="ProjectList"
+                Grid.Row="4"
                 Background="Transparent"
                 BorderThickness="0"
                 ItemContainerStyle="{StaticResource LinieRow}"
                 ItemsSource="{Binding ProjectsView}"
                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                SelectedItem="{Binding SelectedProject}">
+                SelectedItem="{Binding SelectedProject}"
+                SelectionChanged="OnProjectSelectionChanged"
+                SelectionMode="Extended">
                 <ListBox.ItemTemplate>
                     <DataTemplate DataType="{x:Type projects:Project}">
                         <Grid>
@@ -160,7 +189,7 @@
 
             <!--  First run  -->
             <StackPanel
-                Grid.Row="3"
+                Grid.Row="4"
                 Margin="16"
                 VerticalAlignment="Center"
                 Visibility="{Binding HasNoProjects, Converter={StaticResource BoolToVisibility}}">

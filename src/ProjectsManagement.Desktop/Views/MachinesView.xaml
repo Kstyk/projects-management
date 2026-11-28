@@ -46,23 +46,22 @@
             <!--  ============================================================ other computers  -->
             <Border Style="{StaticResource LinieSection}">
                 <StackPanel>
-                    <DockPanel>
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                            <ui:Button
-                                Margin="0,0,6,0"
-                                Command="{Binding AddServerCommand}"
-                                Content="{x:Static loc:Strings.Machines_AddServer}"
-                                Icon="{ui:SymbolIcon Server24}"
-                                ToolTip="{x:Static loc:Strings.Machines_AddServerHint}" />
-                            <ui:Button
-                                Appearance="Primary"
-                                Command="{Binding AddMachineCommand}"
-                                Content="{x:Static loc:Strings.Machines_Add}"
-                                Icon="{ui:SymbolIcon Add24}" />
-                        </StackPanel>
-                        <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Machines_OtherSection}" />
-                    </DockPanel>
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Machines_OtherSection}" />
                     <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Machines_OtherHint}" />
+                    <!--  Below the description, so the buttons never cover it in a narrow window  -->
+                    <StackPanel Margin="0,4,0,14" Orientation="Horizontal">
+                        <ui:Button
+                            Appearance="Primary"
+                            Command="{Binding AddMachineCommand}"
+                            Content="{x:Static loc:Strings.Machines_Add}"
+                            Icon="{ui:SymbolIcon Add24}" />
+                        <ui:Button
+                            Margin="8,0,0,0"
+                            Command="{Binding AddServerCommand}"
+                            Content="{x:Static loc:Strings.Machines_AddServer}"
+                            Icon="{ui:SymbolIcon Server24}"
+                            ToolTip="{x:Static loc:Strings.Machines_AddServerHint}" />
+                    </StackPanel>
 
                     <TextBlock
                         Foreground="{DynamicResource Linie.Muted}"

@@ -101,6 +101,15 @@
 
 Folder na dysku pozostanie nietknięty.</value></data>
   <data name="Projects_RemoveButton" xml:space="preserve"><value>Usuń</value></data>
+  <data name="Projects_RemoveManyMessage" xml:space="preserve"><value>Usunąć z listy zaznaczone projekty ({0})?
+
+{1}
+
+Foldery na dysku pozostaną nietknięte.</value></data>
+  <data name="Projects_SelectedCount" xml:space="preserve"><value>Zaznaczono: {0}</value></data>
+  <data name="Projects_RemoveSelected" xml:space="preserve"><value>Usuń zaznaczone z listy</value></data>
+  <data name="Projects_ClearSelection" xml:space="preserve"><value>Odznacz</value></data>
+  <data name="Projects_MultiSelectHint" xml:space="preserve"><value>Ctrl+klik lub Shift+klik zaznacza kilka projektów</value></data>
   <data name="Commands_DeleteTitle" xml:space="preserve"><value>Usuń komendę</value></data>
   <data name="Commands_DeleteMessage" xml:space="preserve"><value>Usunąć „{0}”?</value></data>
 

@@ -105,6 +105,15 @@
 
 The folder on disk is not touched.</value></data>
   <data name="Projects_RemoveButton" xml:space="preserve"><value>Remove</value></data>
+  <data name="Projects_RemoveManyMessage" xml:space="preserve"><value>Remove the selected projects ({0}) from the list?
+
+{1}
+
+The folders on disk are not touched.</value></data>
+  <data name="Projects_SelectedCount" xml:space="preserve"><value>Selected: {0}</value></data>
+  <data name="Projects_RemoveSelected" xml:space="preserve"><value>Remove selected from list</value></data>
+  <data name="Projects_ClearSelection" xml:space="preserve"><value>Clear</value></data>
+  <data name="Projects_MultiSelectHint" xml:space="preserve"><value>Ctrl+click or Shift+click selects several projects</value></data>
   <data name="Commands_DeleteTitle" xml:space="preserve"><value>Delete command</value></data>
   <data name="Commands_DeleteMessage" xml:space="preserve"><value>Delete "{0}"?</value></data>
 
