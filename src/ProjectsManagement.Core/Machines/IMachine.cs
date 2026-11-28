@@ -1,5 +1,6 @@
 using ProjectsManagement.Core.OpenWindows;
 using ProjectsManagement.Core.Ports;
+using ProjectsManagement.Core.Projects;
 using ProjectsManagement.Core.Processes;
 using ProjectsManagement.Core.VirtualDesktops;
 
@@ -14,6 +15,7 @@ public enum MachineCapabilities
     Processes = 1 << 1,
     Windows = 1 << 2,
     VirtualDesktops = 1 << 3,
+    Projects = 1 << 4,
 }
 
 /// <summary>
@@ -56,6 +58,18 @@ public interface IMachine
     Task<bool> MoveWindowToDesktopAsync(long windowHandle, Guid desktopId);
 
     Task<bool> SwitchToDesktopAsync(Guid desktopId);
+
+    /// <summary>Projects saved on that machine, with their commands.</summary>
+    Task<IReadOnlyList<Project>> GetProjectsAsync();
+
+    /// <summary>
+    /// Opens a project (terminal, Explorer, VS Code) or runs one of its saved commands.
+    /// Windows open on that machine's screen.
+    /// </summary>
+    /// <exception cref="ProjectNotFoundException">The project or command does not exist there.</exception>
+    /// <exception cref="Shells.ToolNotFoundException">The shell or editor is not installed there.</exception>
+    /// <exception cref="Shells.FolderNotFoundException">The project folder does not exist there.</exception>
+    Task LaunchAsync(ProjectLaunchRequest request);
 }
 
 public static class MachineExtensions

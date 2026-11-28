@@ -6,6 +6,7 @@
     xmlns:loc="clr-namespace:ProjectsManagement.Desktop.Localization"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:tray="http://schemas.lepo.co/wpfui/2022/xaml/tray"
     xmlns:viewModels="clr-namespace:ProjectsManagement.Desktop.ViewModels"
     Title="{Binding WindowTitle}"
     Width="1280"
@@ -30,6 +31,23 @@
                 <ui:ImageIcon Source="pack://application:,,,/Assets/app.ico" />
             </ui:TitleBar.Icon>
         </ui:TitleBar>
+
+        <!--  Tray icon: double-click or "Open" shows the window; the app keeps running here in the background  -->
+        <tray:NotifyIcon
+            x:Name="TrayIcon"
+            Grid.Row="0"
+            FocusOnLeftClick="True"
+            Icon="pack://application:,,,/Assets/app.ico"
+            LeftDoubleClick="OnTrayOpen"
+            MenuOnRightClick="True"
+            TooltipText="Projects Management">
+            <tray:NotifyIcon.Menu>
+                <ContextMenu>
+                    <MenuItem Click="OnTrayOpen" Header="{x:Static loc:Strings.Tray_Open}" />
+                    <MenuItem Click="OnTrayExit" Header="{x:Static loc:Strings.Tray_Exit}" />
+                </ContextMenu>
+            </tray:NotifyIcon.Menu>
+        </tray:NotifyIcon>
 
         <!--  Update banner, only visible when a newer version was found at startup  -->
         <Border

@@ -3,6 +3,7 @@ using System.Windows.Threading;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using ProjectsManagement.Core.Machines;
+using ProjectsManagement.Core.Projects;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Core.VirtualDesktops;
 using ProjectsManagement.Data;
@@ -19,6 +20,21 @@ namespace ProjectsManagement.Desktop;
 public partial class App : Application
 {
     private ServiceProvider? _services;
+
+    /// <summary>Started with <c>--background</c> (e.g. with Windows): only the tray icon, no window.</summary>
+    public bool StartInBackground { get; init; }
+
+    /// <summary>Set while quitting for real, so closing the window no longer just hides it.</summary>
+    public bool IsExiting { get; private set; }
+
+    public void ShowMainWindow() => (MainWindow as MainWindow)?.ShowFromTray();
+
+    /// <summary>Quits the app, including the agent, even when "keep running in the background" is on.</summary>
+    public void ExitApplication()
+    {
+        IsExiting = true;
+        Shutdown();
+    }
 
     // Deliberately synchronous: the UI language set here must stay in effect for the whole app,
     // and .NET resets a culture set inside an async method once that method completes.
@@ -37,7 +53,15 @@ public partial class App : Application
 
             var mainWindow = _services.GetRequiredService<MainWindow>();
             MainWindow = mainWindow;
-            mainWindow.Show();
+
+            if (StartInBackground)
+            {
+                mainWindow.StartHidden();
+            }
+            else
+            {
+                mainWindow.Show();
+            }
 
             _ = StartRemoteControlAsync(_services);
         }
@@ -81,6 +105,7 @@ public partial class App : Application
         AppDataPaths.EnsureDataFolderExists();
         services.AddDbContextFactory<AppDbContext>(options => options.UseSqlite(AppDataPaths.ConnectionString));
         services.AddSingleton<ProjectRepository>();
+        services.AddSingleton<IProjectSource>(provider => provider.GetRequiredService<ProjectRepository>());
         services.AddSingleton<SettingsStore>();
         services.AddSingleton<ProjectTransferService>();
 

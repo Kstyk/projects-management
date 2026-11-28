@@ -46,6 +46,8 @@ Projects Management keeps all of that one click away.
 - Control another computer that runs Projects Management: its ports, processes, windows and virtual desktops,
   from the same pages (pick the computer in the switcher above the menu)
 - Pairing with a one-time 6-digit code; paired devices can be revoked at any time
+- Open the other computer's projects and run their saved commands; windows open on that computer's screen
+- Can keep running in the notification area and start with Windows, so the other computer stays reachable
 - Traffic is HTTPS; each side remembers the other's certificate / token (see [Security](#security))
 
 **And also**
@@ -119,7 +121,10 @@ Build the installer locally (output in `artifacts/releases`):
 
 Remote control lets another device kill processes on your computer, so it is built to be safe by default:
 
-- **Off by default.** Turn it on in *Computers → Remote control of this computer*. It only runs while the app is open.
+- **Off by default.** Turn it on in *Computers → Remote control of this computer*. It runs while the app runs
+  (window open, or in the notification area with *Settings → Running in the background*).
+- **Only saved actions.** A remote device can open a project or run a command that is already saved on this
+  computer, picked by id. It can never send its own path or command line to run.
 - **Pairing.** A device gets access only with a 6-digit code shown on this computer. The code is valid for
   2 minutes, works once, and is discarded after 5 wrong guesses.
 - **Tokens.** A paired device receives a random 256-bit token. The agent stores only its SHA-256 hash;

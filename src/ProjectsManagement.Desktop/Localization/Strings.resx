@@ -196,6 +196,17 @@ All windows of this program close immediately and unsaved work is lost. Use "Clo
   <data name="Error_PairingRejected" xml:space="preserve"><value>Wrong or expired pairing code.</value></data>
   <data name="Error_PortInUse" xml:space="preserve"><value>This port is already used by another program. Choose a different port.</value></data>
 
+  <data name="Projects_RemoteHint" xml:space="preserve"><value>Projects of {0}. Open them and run their commands from here; add or edit them on that computer.</value></data>
+  <data name="Error_ProjectNotFound" xml:space="preserve"><value>This project or command no longer exists. The list has been refreshed.</value></data>
+
+  <!-- Background and tray -->
+  <data name="Tray_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Settings_BackgroundSection" xml:space="preserve"><value>Running in the background</value></data>
+  <data name="Settings_BackgroundHint" xml:space="preserve"><value>Needed for remote control to keep working while the window is closed. Use the tray icon to open or exit the app.</value></data>
+  <data name="Settings_RunInBackground" xml:space="preserve"><value>Keep running in the notification area when the window is closed</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>Start with Windows (in the background)</value></data>
+
   <!-- Settings page -->
   <data name="Settings_LanguageSection" xml:space="preserve"><value>Language</value></data>
   <data name="Settings_LanguageHint" xml:space="preserve"><value>The new language is used after the app restarts.</value></data>

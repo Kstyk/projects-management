@@ -42,6 +42,12 @@ public partial class SettingsViewModel(
     public partial bool CheckForUpdatesOnStartup { get; set; }
 
     [ObservableProperty]
+    public partial bool RunInBackground { get; set; }
+
+    [ObservableProperty]
+    public partial bool StartWithWindows { get; set; }
+
+    [ObservableProperty]
     public partial string DetectedGitFolder { get; set; } = "";
 
     [ObservableProperty]
@@ -55,11 +61,30 @@ public partial class SettingsViewModel(
     {
         GitInstallFolder = settings.Current.GitInstallFolder ?? "";
         CheckForUpdatesOnStartup = settings.Current.CheckForUpdatesOnStartup;
+        RunInBackground = settings.Current.RunInBackground;
+        StartWithWindows = StartupRegistration.IsEnabled;
         SelectedLanguage = Languages.All.FirstOrDefault(language => language.CultureName == settings.Current.Language)
             ?? Languages.All[0];
 
         RefreshDetectedTools();
         return Task.CompletedTask;
+    }
+
+    // Starting hidden with Windows only makes sense if closing the window keeps the app running.
+    partial void OnStartWithWindowsChanged(bool value)
+    {
+        if (value)
+        {
+            RunInBackground = true;
+        }
+    }
+
+    partial void OnRunInBackgroundChanged(bool value)
+    {
+        if (!value)
+        {
+            StartWithWindows = false;
+        }
     }
 
     [RelayCommand]
@@ -75,7 +100,17 @@ public partial class SettingsViewModel(
                 GitInstallFolder = string.IsNullOrWhiteSpace(GitInstallFolder) ? null : GitInstallFolder.Trim(),
                 CheckForUpdatesOnStartup = CheckForUpdatesOnStartup,
                 Language = newLanguage,
+                RunInBackground = RunInBackground,
             });
+
+            if (StartWithWindows)
+            {
+                StartupRegistration.Enable();
+            }
+            else
+            {
+                StartupRegistration.Disable();
+            }
 
             RefreshDetectedTools();
             notifier.Success(Strings.Settings_Saved);

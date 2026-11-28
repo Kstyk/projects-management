@@ -6,6 +6,8 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.Ports;
+using ProjectsManagement.Core.Projects;
+using ProjectsManagement.Core.Shells;
 
 namespace ProjectsManagement.Remote;
 
@@ -33,6 +35,36 @@ public sealed record PairRequest(string Code, string DeviceName);
 public sealed record PairResponse(string Token, string MachineName);
 
 public sealed record MachineInfo(string Name, MachineCapabilities Capabilities);
+
+public enum LaunchError
+{
+    ProjectNotFound,
+    ToolNotFound,
+    FolderNotFound,
+}
+
+/// <summary>
+/// Why opening a project or running a command failed on the agent. Sent as data so the
+/// client can show the message in its own language, and rethrown there as the same exception.
+/// </summary>
+public sealed record LaunchFailure(LaunchError Error, string? ToolName = null, ShellKind? Shell = null, string? Folder = null, int? ProjectId = null)
+{
+    /// <returns>The failure for a known launch exception, or <c>null</c> for anything else.</returns>
+    public static LaunchFailure? From(Exception exception) => exception switch
+    {
+        ProjectNotFoundException missing => new LaunchFailure(LaunchError.ProjectNotFound, ProjectId: missing.ProjectId),
+        ToolNotFoundException missing => new LaunchFailure(LaunchError.ToolNotFound, missing.ToolName, missing.Shell),
+        FolderNotFoundException missing => new LaunchFailure(LaunchError.FolderNotFound, Folder: missing.Folder),
+        _ => null,
+    };
+
+    public Exception ToException() => Error switch
+    {
+        LaunchError.ProjectNotFound => new ProjectNotFoundException(ProjectId ?? 0),
+        LaunchError.ToolNotFound => new ToolNotFoundException(ToolName ?? "", Shell),
+        _ => new FolderNotFoundException(Folder ?? ""),
+    };
+}
 
 /// <summary>
 /// <see cref="PortEntry"/> as sent over the network: addresses as text, since

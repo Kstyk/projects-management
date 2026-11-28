@@ -1,6 +1,7 @@
 using System.IO;
 using System.Net.Sockets;
 using ProjectsManagement.Core.Processes;
+using ProjectsManagement.Core.Projects;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Data;
 using ProjectsManagement.Remote;
@@ -44,6 +45,7 @@ public static class Describe
         MachineUnreachableException unreachable => Strings.FormatError_MachineUnreachable(unreachable.MachineName),
         MachineAccessRevokedException revoked => Strings.FormatError_MachineRevoked(revoked.MachineName),
         PairingRejectedException => Strings.Error_PairingRejected,
+        ProjectNotFoundException => Strings.Error_ProjectNotFound,
         IOException { InnerException: SocketException { SocketErrorCode: SocketError.AddressAlreadyInUse } } => Strings.Error_PortInUse,
         _ => exception.Message,
     };

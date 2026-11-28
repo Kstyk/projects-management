@@ -192,6 +192,17 @@ Wszystkie okna tego programu zamkną się natychmiast, a niezapisana praca przep
   <data name="Error_PairingRejected" xml:space="preserve"><value>Błędny lub wygasły kod parowania.</value></data>
   <data name="Error_PortInUse" xml:space="preserve"><value>Ten port jest już używany przez inny program. Wybierz inny port.</value></data>
 
+  <data name="Projects_RemoteHint" xml:space="preserve"><value>Projekty komputera {0}. Stąd je otworzysz i uruchomisz ich komendy; dodawać i edytować możesz je na tamtym komputerze.</value></data>
+  <data name="Error_ProjectNotFound" xml:space="preserve"><value>Ten projekt lub komenda już nie istnieje. Lista została odświeżona.</value></data>
+
+  <!-- Background and tray -->
+  <data name="Tray_Open" xml:space="preserve"><value>Otwórz</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Zakończ</value></data>
+  <data name="Settings_BackgroundSection" xml:space="preserve"><value>Praca w tle</value></data>
+  <data name="Settings_BackgroundHint" xml:space="preserve"><value>Potrzebne, aby zdalne sterowanie działało przy zamkniętym oknie. Aplikację otworzysz lub zakończysz ikoną w zasobniku.</value></data>
+  <data name="Settings_RunInBackground" xml:space="preserve"><value>Po zamknięciu okna działaj dalej w zasobniku systemowym</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>Uruchamiaj razem z Windows (w tle)</value></data>
+
   <!-- Settings page -->
   <data name="Settings_LanguageSection" xml:space="preserve"><value>Język</value></data>
   <data name="Settings_LanguageHint" xml:space="preserve"><value>Nowy język zostanie użyty po ponownym uruchomieniu aplikacji.</value></data>

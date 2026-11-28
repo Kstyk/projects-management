@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using ProjectsManagement.Core.Machines;
+using ProjectsManagement.Core.Projects;
 using ProjectsManagement.Data.Remote;
 
 namespace ProjectsManagement.Remote;
@@ -79,6 +80,27 @@ public sealed class AgentServer(IMachine machine, IMainThread mainThread, Paired
         api.MapGet("/desktops", () => OnMainThread(machine.GetDesktopsAsync));
         api.MapPost("/desktops/{desktopId:guid}/switch", (Guid desktopId) =>
             OnMainThread(() => machine.SwitchToDesktopAsync(desktopId)));
+
+        api.MapGet("/projects", () => OnMainThread(machine.GetProjectsAsync));
+        api.MapPost("/projects/launch", LaunchAsync);
+    }
+
+    /// <summary>Known failures (missing tool, folder, project) are returned as data, not as a server error.</summary>
+    private async Task<IResult> LaunchAsync(ProjectLaunchRequest request)
+    {
+        try
+        {
+            await mainThread.RunAsync(async () =>
+            {
+                await machine.LaunchAsync(request);
+                return true;
+            });
+            return Results.NoContent();
+        }
+        catch (Exception ex) when (LaunchFailure.From(ex) is { } failure)
+        {
+            return Results.UnprocessableEntity(failure);
+        }
     }
 
     private async Task<IResult> PairAsync(PairRequest request)

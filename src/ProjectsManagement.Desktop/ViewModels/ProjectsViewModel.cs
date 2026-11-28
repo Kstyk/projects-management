@@ -4,6 +4,7 @@ using System.IO;
 using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.Projects;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Data;
@@ -16,14 +17,14 @@ namespace ProjectsManagement.Desktop.ViewModels;
 public partial class ProjectsViewModel : PageViewModel
 {
     private readonly ProjectRepository _repository;
-    private readonly ShellLauncher _launcher;
+    private readonly MachineContext _machines;
     private readonly DialogService _dialogs;
     private readonly Notifier _notifier;
 
-    public ProjectsViewModel(ProjectRepository repository, ShellLauncher launcher, DialogService dialogs, Notifier notifier)
+    public ProjectsViewModel(ProjectRepository repository, MachineContext machines, DialogService dialogs, Notifier notifier)
     {
         _repository = repository;
-        _launcher = launcher;
+        _machines = machines;
         _dialogs = dialogs;
         _notifier = notifier;
 
@@ -34,6 +35,18 @@ public partial class ProjectsViewModel : PageViewModel
     public override string Title => Strings.Page_Projects;
 
     public override SymbolRegular Icon => SymbolRegular.FolderOpen24;
+
+    public override MachineCapabilities RequiredCapability => MachineCapabilities.Projects;
+
+    private IMachine Machine => _machines.Current;
+
+    /// <summary>
+    /// Projects can only be added and edited on the computer they belong to; for a remote computer
+    /// the page shows its projects and can open them and run their saved commands.
+    /// </summary>
+    public bool IsEditable => Machine is LocalMachine;
+
+    public string RemoteHint => Strings.FormatProjects_RemoteHint(Machine.DisplayName);
 
     public ObservableCollection<Project> Projects { get; } = [];
 
@@ -54,7 +67,12 @@ public partial class ProjectsViewModel : PageViewModel
 
     public bool HasNoProjects => Projects.Count == 0;
 
-    public override Task OnActivatedAsync() => _notifier.TryAsync(() => ReloadAsync(SelectedProject?.Id));
+    public override Task OnActivatedAsync()
+    {
+        OnPropertyChanged(nameof(IsEditable));
+        OnPropertyChanged(nameof(RemoteHint));
+        return _notifier.TryAsync(() => ReloadAsync(SelectedProject?.Id));
+    }
 
     partial void OnSearchTextChanged(string value) => ProjectsView.Refresh();
 
@@ -213,22 +231,21 @@ public partial class ProjectsViewModel : PageViewModel
     }
 
     [RelayCommand]
-    private void OpenInExplorer() => RunForSelected(project => _launcher.OpenInExplorer(project.Path));
+    private Task OpenInExplorerAsync() => LaunchAsync(ProjectLaunchKind.Explorer);
 
     [RelayCommand]
-    private void OpenInVisualStudioCode() => RunForSelected(project => _launcher.OpenInVisualStudioCode(project.Path));
+    private Task OpenInVisualStudioCodeAsync() => LaunchAsync(ProjectLaunchKind.VisualStudioCode);
 
     [RelayCommand]
-    private void OpenTerminal(ShellKind shell) => RunForSelected(project => _launcher.OpenTerminal(shell, project.Path));
+    private Task OpenTerminalAsync(ShellKind shell) => LaunchAsync(ProjectLaunchKind.Terminal, shell);
 
     [RelayCommand]
-    private void OpenDefaultTerminal() => RunForSelected(project => _launcher.OpenTerminal(project.DefaultShell, project.Path));
+    private Task OpenDefaultTerminalAsync() => LaunchAsync(ProjectLaunchKind.Terminal);
 
     // ------------------------------------------------------------------ saved commands
 
     [RelayCommand]
-    private void RunCommand(ProjectCommand command) => RunForSelected(project =>
-        _launcher.RunCommand(command.Shell, command.ResolveWorkingDirectory(project.Path), command.CommandText));
+    private Task RunCommandAsync(ProjectCommand command) => LaunchAsync(ProjectLaunchKind.Command, commandId: command.Id);
 
     [RelayCommand]
     private async Task AddCommandAsync()
@@ -291,24 +308,37 @@ public partial class ProjectsViewModel : PageViewModel
 
     // ------------------------------------------------------------------ helpers
 
-    private void RunForSelected(Action<Project> action)
+    /// <summary>Opens the selected project or runs one of its commands, on the machine it belongs to.</summary>
+    private async Task LaunchAsync(ProjectLaunchKind kind, ShellKind? shell = null, int? commandId = null)
     {
         if (SelectedProject is not { } project)
         {
             return;
         }
 
-        _notifier.Try(() => action(project));
-        _ = _repository.MarkOpenedAsync(project.Id);
+        try
+        {
+            await Machine.LaunchAsync(new ProjectLaunchRequest(project.Id, kind, shell, commandId));
+        }
+        catch (ProjectNotFoundException ex)
+        {
+            // Deleted meanwhile (possibly on the other computer): show the current list.
+            _notifier.Error(Describe.Error(ex));
+            await _notifier.TryAsync(() => ReloadAsync(selectProjectId: null));
+        }
+        catch (Exception ex)
+        {
+            _notifier.Error(Describe.Error(ex));
+        }
     }
 
     /// <summary>
-    /// Reloads everything from the database and reselects a project.
+    /// Reloads the list from the current machine and reselects a project.
     /// The list is small, so a full reload keeps the code simple and the screen always in sync.
     /// </summary>
     private async Task ReloadAsync(int? selectProjectId)
     {
-        var projects = await _repository.GetAllAsync();
+        var projects = await Machine.GetProjectsAsync();
 
         Projects.Clear();
         foreach (var project in projects)

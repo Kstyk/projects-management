@@ -22,7 +22,7 @@ Refactor only: pages talk to an `IMachine` ("this computer" today) instead of st
 so the same pages can show another computer. Each machine declares what it supports
 (ports, processes, windows, desktops, projects, sessions).
 
-## Phase 4: Agent on your own computers (part 1 done)
+## Phase 4: Agent on your own computers (done)
 
 - The app on the other computer runs in the background (tray, starts with Windows) and exposes an API
 - Off by default; HTTPS with a self-signed certificate pinned on first connection;
@@ -33,8 +33,8 @@ so the same pages can show another computer. Each machine declares what it suppo
 Done: agent, pairing, revoking, HTTPS with a pinned certificate, machine switcher, Computers page;
 Ports, Windows and virtual desktops work on remote computers.
 
-Still to do: run in the background (tray icon, start with Windows) so the agent works while the window
-is closed; remote Projects (list, run saved commands, open terminals).
+Also done: running in the notification area and starting with Windows (the agent keeps working with the
+window closed), one running copy per computer, remote Projects (list, open, run saved commands).
 
 ## Phase 5: Servers without an agent, RDP sessions
 

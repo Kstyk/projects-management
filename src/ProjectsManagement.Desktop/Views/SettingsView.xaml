@@ -47,6 +47,19 @@
                 </StackPanel>
             </ui:Card>
 
+            <!--  Background  -->
+            <ui:Card Margin="0,0,0,12" Padding="16">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_BackgroundSection}" />
+                    <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Settings_BackgroundHint}" />
+                    <ui:ToggleSwitch
+                        Margin="0,0,0,8"
+                        Content="{x:Static loc:Strings.Settings_RunInBackground}"
+                        IsChecked="{Binding RunInBackground}" />
+                    <ui:ToggleSwitch Content="{x:Static loc:Strings.Settings_StartWithWindows}" IsChecked="{Binding StartWithWindows}" />
+                </StackPanel>
+            </ui:Card>
+
             <!--  Tools  -->
             <ui:Card Margin="0,0,0,12" Padding="16">
                 <StackPanel>

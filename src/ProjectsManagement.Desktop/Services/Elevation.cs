@@ -18,7 +18,8 @@ public static class Elevation
     /// <returns><c>false</c> when the new copy could not start, e.g. the user declined the UAC prompt.</returns>
     public static bool Restart(bool asAdministrator = false)
     {
-        var startInfo = new ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = true };
+        // --restarted: the new copy waits for this one to quit instead of handing over to it.
+        var startInfo = new ProcessStartInfo(Environment.ProcessPath!, StartupRegistration.RestartedArgument) { UseShellExecute = true };
 
         // Keep administrator rights when restarting an elevated copy (e.g. after changing the language).
         if (asAdministrator || IsAdministrator)
@@ -35,7 +36,7 @@ public static class Elevation
             return false;
         }
 
-        Application.Current.Shutdown();
+        ((App)Application.Current).ExitApplication();
         return true;
     }
 }

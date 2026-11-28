@@ -7,6 +7,8 @@ using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.OpenWindows;
 using ProjectsManagement.Core.Ports;
 using ProjectsManagement.Core.Processes;
+using ProjectsManagement.Core.Projects;
+using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Core.VirtualDesktops;
 using ProjectsManagement.Data;
 using ProjectsManagement.Data.Remote;
@@ -66,6 +68,30 @@ public sealed class AgentTests : IAsyncLifetime
         var port = Assert.Single(ports);
         Assert.Equal(IPAddress.Loopback, port.LocalAddress);
         Assert.Equal(TcpState.Listen, port.State);
+    }
+
+    [Fact]
+    public async Task Remote_projects_keep_the_state_of_the_other_computer()
+    {
+        using var machine = Connect(await AgentPairing.PairAsync(_baseUrl, _pairingCodes.CreateCode(), "Laptop"));
+
+        var project = Assert.Single(await machine.GetProjectsAsync());
+
+        Assert.Equal("Shop", project.Name);
+        Assert.False(project.FolderExists); // as reported by the agent, not checked on this computer
+    }
+
+    [Fact]
+    public async Task Launch_errors_on_the_other_computer_arrive_as_the_same_exceptions()
+    {
+        using var machine = Connect(await AgentPairing.PairAsync(_baseUrl, _pairingCodes.CreateCode(), "Laptop"));
+
+        var missingFolder = await Assert.ThrowsAsync<FolderNotFoundException>(() =>
+            machine.LaunchAsync(new ProjectLaunchRequest(7, ProjectLaunchKind.Explorer)));
+        await Assert.ThrowsAsync<ProjectNotFoundException>(() =>
+            machine.LaunchAsync(new ProjectLaunchRequest(8, ProjectLaunchKind.Explorer)));
+
+        Assert.Equal(@"C:\Code\shop", missingFolder.Folder);
     }
 
     [Fact]
@@ -159,5 +185,15 @@ public sealed class AgentTests : IAsyncLifetime
         public Task<bool> MoveWindowToDesktopAsync(long windowHandle, Guid desktopId) => Task.FromResult(true);
 
         public Task<bool> SwitchToDesktopAsync(Guid desktopId) => Task.FromResult(true);
+
+        public Task<IReadOnlyList<Project>> GetProjectsAsync() => Task.FromResult<IReadOnlyList<Project>>(
+        [
+            new Project { Id = 7, Name = "Shop", Path = @"C:\Code\shop", FolderExists = false },
+        ]);
+
+        /// <summary>Project 7 has no folder on this fake machine; anything else does not exist.</summary>
+        public Task LaunchAsync(ProjectLaunchRequest request) => request.ProjectId == 7
+            ? throw new FolderNotFoundException(@"C:\Code\shop")
+            : throw new ProjectNotFoundException(request.ProjectId);
     }
 }

@@ -20,6 +20,9 @@ public sealed record AppSettings
     /// <summary>TCP port the agent listens on.</summary>
     public int AgentPort { get; init; } = DefaultAgentPort;
 
+    /// <summary>Closing the window keeps the app (and the agent) running in the notification area.</summary>
+    public bool RunInBackground { get; init; }
+
     public const int DefaultAgentPort = 47800;
 }
 
@@ -34,6 +37,7 @@ public sealed class SettingsStore(IDbContextFactory<AppDbContext> contextFactory
     private const string LanguageKey = "Language";
     private const string AgentEnabledKey = "AgentEnabled";
     private const string AgentPortKey = "AgentPort";
+    private const string RunInBackgroundKey = "RunInBackground";
 
     /// <summary>Last loaded or saved settings, for code that cannot await (e.g. shell lookup).</summary>
     public AppSettings Current { get; private set; } = new();
@@ -58,6 +62,7 @@ public sealed class SettingsStore(IDbContextFactory<AppDbContext> contextFactory
             Language = values.GetValueOrDefault(LanguageKey),
             AgentEnabled = bool.TryParse(values.GetValueOrDefault(AgentEnabledKey), out var agentEnabled) && agentEnabled,
             AgentPort = int.TryParse(values.GetValueOrDefault(AgentPortKey), out var agentPort) ? agentPort : defaults.AgentPort,
+            RunInBackground = bool.TryParse(values.GetValueOrDefault(RunInBackgroundKey), out var runInBackground) && runInBackground,
         };
 
         return Current;
@@ -72,6 +77,7 @@ public sealed class SettingsStore(IDbContextFactory<AppDbContext> contextFactory
         await SetAsync(db, LanguageKey, string.IsNullOrWhiteSpace(settings.Language) ? null : settings.Language);
         await SetAsync(db, AgentEnabledKey, settings.AgentEnabled.ToString());
         await SetAsync(db, AgentPortKey, settings.AgentPort.ToString(CultureInfo.InvariantCulture));
+        await SetAsync(db, RunInBackgroundKey, settings.RunInBackground.ToString());
 
         await db.SaveChangesAsync();
         Current = settings;

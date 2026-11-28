@@ -46,6 +46,8 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 - Sterowanie innym komputerem z Projects Management: jego porty, procesy, okna i pulpity wirtualne,
   na tych samych stronach (komputer wybierasz w przełączniku nad menu)
 - Parowanie jednorazowym 6-cyfrowym kodem; dostęp sparowanych urządzeń można w każdej chwili odebrać
+- Otwieranie projektów drugiego komputera i uruchamianie ich zapisanych komend; okna otwierają się na tamtym ekranie
+- Może działać w zasobniku systemowym i startować z Windows, żeby drugi komputer był zawsze osiągalny
 - Ruch idzie po HTTPS; każda strona pamięta certyfikat / token drugiej (zobacz [Bezpieczeństwo](#bezpieczeństwo))
 
 **Poza tym**
@@ -120,7 +122,10 @@ Instalator lokalnie (wynik w `artifacts/releases`):
 
 Zdalne sterowanie pozwala innemu urządzeniu zabijać procesy na Twoim komputerze, więc domyślnie jest bezpieczne:
 
-- **Domyślnie wyłączone.** Włączasz je w *Komputery → Zdalne sterowanie tym komputerem*. Działa tylko, gdy aplikacja jest otwarta.
+- **Domyślnie wyłączone.** Włączasz je w *Komputery → Zdalne sterowanie tym komputerem*. Działa, dopóki działa aplikacja
+  (otwarte okno albo zasobnik systemowy przy *Ustawienia → Praca w tle*).
+- **Tylko zapisane akcje.** Zdalne urządzenie może otworzyć projekt lub uruchomić komendę zapisaną już na tym
+  komputerze, wskazaną po identyfikatorze. Nigdy nie wyśle własnej ścieżki ani komendy do wykonania.
 - **Parowanie.** Urządzenie dostaje dostęp tylko z 6-cyfrowym kodem pokazanym na tym komputerze. Kod jest ważny
   2 minuty, działa raz i przepada po 5 błędnych próbach.
 - **Tokeny.** Sparowane urządzenie dostaje losowy 256-bitowy token. Agent przechowuje tylko jego skrót SHA-256,

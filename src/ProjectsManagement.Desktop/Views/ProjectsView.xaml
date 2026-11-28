@@ -37,13 +37,23 @@
                         Command="{Binding AddProjectCommand}"
                         Content="{x:Static loc:Strings.Projects_Add}"
                         Icon="{ui:SymbolIcon Add24}"
-                        ToolTip="{x:Static loc:Strings.Projects_AddTooltip}" />
+                        ToolTip="{x:Static loc:Strings.Projects_AddTooltip}"
+                        Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
                     <ui:Button
                         Command="{Binding ScanFolderCommand}"
                         Content="{x:Static loc:Strings.Projects_Scan}"
                         Icon="{ui:SymbolIcon Search24}"
-                        ToolTip="{x:Static loc:Strings.Projects_ScanTooltip}" />
+                        ToolTip="{x:Static loc:Strings.Projects_ScanTooltip}"
+                        Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>
+                <!--  Shown for a remote computer: its projects are listed but edited only over there  -->
+                <TextBlock
+                    Margin="0,6,0,0"
+                    DockPanel.Dock="Bottom"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="{Binding RemoteHint}"
+                    TextWrapping="Wrap"
+                    Visibility="{Binding IsEditable, Converter={StaticResource InverseBoolToVisibility}}" />
                 <TextBlock
                     VerticalAlignment="Center"
                     FontSize="24"
@@ -138,16 +148,19 @@
                             Margin="0,0,6,0"
                             Command="{Binding DataContext.ToggleFavoriteCommand, ElementName=Root}"
                             Icon="{ui:SymbolIcon Star24}"
-                            ToolTip="{x:Static loc:Strings.Projects_ToggleFavorite}" />
+                            ToolTip="{x:Static loc:Strings.Projects_ToggleFavorite}"
+                            Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
                         <ui:Button
                             Margin="0,0,6,0"
                             Command="{Binding DataContext.EditProjectCommand, ElementName=Root}"
                             Icon="{ui:SymbolIcon Edit24}"
-                            ToolTip="{x:Static loc:Strings.Projects_Edit}" />
+                            ToolTip="{x:Static loc:Strings.Projects_Edit}"
+                            Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
                         <ui:Button
                             Command="{Binding DataContext.DeleteProjectCommand, ElementName=Root}"
                             Icon="{ui:SymbolIcon Delete24}"
-                            ToolTip="{x:Static loc:Strings.Projects_Remove}" />
+                            ToolTip="{x:Static loc:Strings.Projects_Remove}"
+                            Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
                     </StackPanel>
                     <TextBlock
                         VerticalAlignment="Center"
@@ -249,7 +262,8 @@
                                 Command="{Binding DataContext.AddCommandCommand, ElementName=Root}"
                                 Content="{x:Static loc:Strings.Projects_AddCommand}"
                                 DockPanel.Dock="Right"
-                                Icon="{ui:SymbolIcon Add24}" />
+                                Icon="{ui:SymbolIcon Add24}"
+                                Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
                             <TextBlock
                                 VerticalAlignment="Center"
                                 FontSize="16"
@@ -311,12 +325,14 @@
                                                     Command="{Binding DataContext.EditCommandCommand, ElementName=Root}"
                                                     CommandParameter="{Binding}"
                                                     Icon="{ui:SymbolIcon Edit24}"
-                                                    ToolTip="{x:Static loc:Strings.Common_Edit}" />
+                                                    ToolTip="{x:Static loc:Strings.Common_Edit}"
+                                                    Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
                                                 <ui:Button
                                                     Command="{Binding DataContext.DeleteCommandCommand, ElementName=Root}"
                                                     CommandParameter="{Binding}"
                                                     Icon="{ui:SymbolIcon Delete24}"
-                                                    ToolTip="{x:Static loc:Strings.Common_Delete}" />
+                                                    ToolTip="{x:Static loc:Strings.Common_Delete}"
+                                                    Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
                                             </StackPanel>
                                         </Grid>
                                     </Border>

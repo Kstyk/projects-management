@@ -2,13 +2,15 @@ using System.Net;
 using System.Net.Sockets;
 using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.Processes;
+using ProjectsManagement.Core.Projects;
+using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Core.VirtualDesktops;
 
 namespace ProjectsManagement.Core.Tests;
 
 public class LocalMachineTests
 {
-    private readonly LocalMachine _machine = new(new VirtualDesktopService());
+    private readonly LocalMachine _machine = new(new VirtualDesktopService(), new NoProjects(), new ShellLauncher(new ShellLocator()));
 
     [Fact]
     public void Supports_the_basics_of_this_computer()
@@ -51,5 +53,19 @@ public class LocalMachineTests
         var windows = await _machine.GetWindowsAsync();
 
         Assert.All(windows, window => Assert.False(window.IsCloaked));
+    }
+
+    [Fact]
+    public async Task Launching_an_unknown_project_fails_without_running_anything()
+    {
+        await Assert.ThrowsAsync<ProjectNotFoundException>(() =>
+            _machine.LaunchAsync(new ProjectLaunchRequest(ProjectId: 999, ProjectLaunchKind.Terminal)));
+    }
+
+    private sealed class NoProjects : IProjectSource
+    {
+        public Task<List<Project>> GetAllAsync() => Task.FromResult(new List<Project>());
+
+        public Task MarkOpenedAsync(int projectId) => Task.CompletedTask;
     }
 }

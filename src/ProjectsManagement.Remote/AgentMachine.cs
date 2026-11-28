@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using ProjectsManagement.Core.Machines;
+using ProjectsManagement.Core.Projects;
 using ProjectsManagement.Core.OpenWindows;
 using ProjectsManagement.Core.Ports;
 using ProjectsManagement.Core.Processes;
@@ -82,13 +83,37 @@ public sealed class AgentMachine : IMachine, IDisposable
 
     public Task<bool> SwitchToDesktopAsync(Guid desktopId) => PostAsync<bool>($"api/desktops/{desktopId}/switch");
 
+    public async Task<IReadOnlyList<Project>> GetProjectsAsync() => await GetAsync<List<Project>>("api/projects");
+
+    public async Task LaunchAsync(ProjectLaunchRequest request)
+    {
+        using var response = await SendAsync(() => _http.PostAsJsonAsync("api/projects/launch", request, AgentProtocol.JsonOptions));
+
+        // A missing tool or folder on the other computer: rethrow it as the same exception a local launch would throw.
+        if (response.StatusCode == HttpStatusCode.UnprocessableEntity
+            && await response.Content.ReadFromJsonAsync<LaunchFailure>(AgentProtocol.JsonOptions) is { } failure)
+        {
+            throw failure.ToException();
+        }
+
+        response.EnsureSuccessStatusCode();
+    }
+
     public void Dispose() => _http.Dispose();
 
-    private Task<T> GetAsync<T>(string path) => SendAsync<T>(() => _http.GetAsync(path));
+    private Task<T> GetAsync<T>(string path) => ReadAsync<T>(() => _http.GetAsync(path));
 
-    private Task<T> PostAsync<T>(string path) => SendAsync<T>(() => _http.PostAsync(path, content: null));
+    private Task<T> PostAsync<T>(string path) => ReadAsync<T>(() => _http.PostAsync(path, content: null));
 
-    private async Task<T> SendAsync<T>(Func<Task<HttpResponseMessage>> send)
+    private async Task<T> ReadAsync<T>(Func<Task<HttpResponseMessage>> send)
+    {
+        using var response = await SendAsync(send);
+        response.EnsureSuccessStatusCode();
+        return (await response.Content.ReadFromJsonAsync<T>(AgentProtocol.JsonOptions))!;
+    }
+
+    /// <summary>Sends a request and turns network and authorization problems into clear exceptions.</summary>
+    private async Task<HttpResponseMessage> SendAsync(Func<Task<HttpResponseMessage>> send)
     {
         HttpResponseMessage response;
         try
@@ -100,15 +125,12 @@ public sealed class AgentMachine : IMachine, IDisposable
             throw new MachineUnreachableException(DisplayName, ex);
         }
 
-        using (response)
+        if (response.StatusCode == HttpStatusCode.Unauthorized)
         {
-            if (response.StatusCode == HttpStatusCode.Unauthorized)
-            {
-                throw new MachineAccessRevokedException(DisplayName);
-            }
-
-            response.EnsureSuccessStatusCode();
-            return (await response.Content.ReadFromJsonAsync<T>(AgentProtocol.JsonOptions))!;
+            response.Dispose();
+            throw new MachineAccessRevokedException(DisplayName);
         }
+
+        return response;
     }
 }

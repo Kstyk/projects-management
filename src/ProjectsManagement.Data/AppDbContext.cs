@@ -43,6 +43,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             project.Property(p => p.Path).UseCollation("NOCASE");
             project.HasIndex(p => p.Path).IsUnique();
 
+            // Computed when loading, never stored.
+            project.Ignore(p => p.FolderExists);
+
             // Stored as text so the database stays readable in any SQLite browser.
             project.Property(p => p.DefaultShell).HasConversion<string>().HasMaxLength(50);
 

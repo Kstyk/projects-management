@@ -8,7 +8,7 @@ namespace ProjectsManagement.Data;
 /// Each method uses its own short-lived <see cref="AppDbContext"/>, which is the recommended
 /// pattern for desktop apps (no stale tracked entities lingering between screens).
 /// </summary>
-public sealed class ProjectRepository(IDbContextFactory<AppDbContext> contextFactory)
+public sealed class ProjectRepository(IDbContextFactory<AppDbContext> contextFactory) : IProjectSource
 {
     public async Task<List<Project>> GetAllAsync()
     {
@@ -22,6 +22,7 @@ public sealed class ProjectRepository(IDbContextFactory<AppDbContext> contextFac
         foreach (var project in projects)
         {
             project.Commands = [.. project.Commands.OrderBy(command => command.SortOrder).ThenBy(command => command.Id)];
+            project.FolderExists = Directory.Exists(project.Path);
         }
 
         return projects

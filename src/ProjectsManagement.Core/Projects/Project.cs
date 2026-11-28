@@ -26,7 +26,11 @@ public class Project
 
     public List<ProjectCommand> Commands { get; set; } = [];
 
-    public bool FolderExists => Directory.Exists(Path);
+    /// <summary>
+    /// Whether <see cref="Path"/> exists on the computer the project belongs to. Filled in when the
+    /// project is loaded (not stored), so it is also correct for projects of a remote computer.
+    /// </summary>
+    public bool FolderExists { get; set; } = true;
 
     public string TagsText => string.Join(", ", Tags);
 
