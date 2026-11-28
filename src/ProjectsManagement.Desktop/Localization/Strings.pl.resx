@@ -248,6 +248,8 @@ Wszystkie okna tego programu zamkną się natychmiast, a niezapisana praca przep
   <data name="Theme_Dark" xml:space="preserve"><value>Ciemny</value></data>
   <data name="Theme_Light" xml:space="preserve"><value>Jasny</value></data>
 
+  <data name="Machines_Switcher" xml:space="preserve"><value>Komputer</value></data>
+
   <!-- Background and tray -->
   <data name="Tray_Open" xml:space="preserve"><value>Otwórz</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Zakończ</value></data>
