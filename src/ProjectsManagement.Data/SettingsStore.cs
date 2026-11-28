@@ -3,6 +3,15 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ProjectsManagement.Data;
 
+/// <summary>Light or dark look of the app.</summary>
+public enum ThemePreference
+{
+    /// <summary>Follow the Windows setting, including when it changes.</summary>
+    System,
+    Dark,
+    Light,
+}
+
 /// <summary>User preferences for this computer.</summary>
 public sealed record AppSettings
 {
@@ -23,6 +32,8 @@ public sealed record AppSettings
     /// <summary>Closing the window keeps the app (and the agent) running in the notification area.</summary>
     public bool RunInBackground { get; init; }
 
+    public ThemePreference Theme { get; init; } = ThemePreference.System;
+
     public const int DefaultAgentPort = 47800;
 }
 
@@ -38,6 +49,7 @@ public sealed class SettingsStore(IDbContextFactory<AppDbContext> contextFactory
     private const string AgentEnabledKey = "AgentEnabled";
     private const string AgentPortKey = "AgentPort";
     private const string RunInBackgroundKey = "RunInBackground";
+    private const string ThemeKey = "Theme";
 
     /// <summary>Last loaded or saved settings, for code that cannot await (e.g. shell lookup).</summary>
     public AppSettings Current { get; private set; } = new();
@@ -63,6 +75,7 @@ public sealed class SettingsStore(IDbContextFactory<AppDbContext> contextFactory
             AgentEnabled = bool.TryParse(values.GetValueOrDefault(AgentEnabledKey), out var agentEnabled) && agentEnabled,
             AgentPort = int.TryParse(values.GetValueOrDefault(AgentPortKey), out var agentPort) ? agentPort : defaults.AgentPort,
             RunInBackground = bool.TryParse(values.GetValueOrDefault(RunInBackgroundKey), out var runInBackground) && runInBackground,
+            Theme = Enum.TryParse<ThemePreference>(values.GetValueOrDefault(ThemeKey), out var theme) ? theme : defaults.Theme,
         };
 
         return Current;
@@ -78,6 +91,7 @@ public sealed class SettingsStore(IDbContextFactory<AppDbContext> contextFactory
         await SetAsync(db, AgentEnabledKey, settings.AgentEnabled.ToString());
         await SetAsync(db, AgentPortKey, settings.AgentPort.ToString(CultureInfo.InvariantCulture));
         await SetAsync(db, RunInBackgroundKey, settings.RunInBackground.ToString());
+        await SetAsync(db, ThemeKey, settings.Theme.ToString());
 
         await db.SaveChangesAsync();
         Current = settings;

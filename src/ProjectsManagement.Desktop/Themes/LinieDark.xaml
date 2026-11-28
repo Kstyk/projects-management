@@ -1,0 +1,14 @@
+<!--
+    "Linie" palette, dark variant. Swapped at runtime with LinieLight.xaml by ThemeService.
+    Views use these through DynamicResource so a theme change applies immediately.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Linie.Background" Color="#16191D" />
+    <SolidColorBrush x:Key="Linie.Panel" Color="#1F2328" />
+    <SolidColorBrush x:Key="Linie.Raised" Color="#272C32" />
+    <SolidColorBrush x:Key="Linie.Rule" Color="#2F353C" />
+    <SolidColorBrush x:Key="Linie.Text" Color="#E6E8EA" />
+    <SolidColorBrush x:Key="Linie.Muted" Color="#8D959E" />
+    <SolidColorBrush x:Key="Linie.Danger" Color="#E5534B" />
+    <SolidColorBrush x:Key="Linie.Ok" Color="#3FB950" />
+</ResourceDictionary>

@@ -15,11 +15,12 @@
     MinHeight="560"
     d:DataContext="{d:DesignInstance Type=viewModels:MainViewModel}"
     ExtendsContentIntoTitleBar="True"
-    WindowBackdropType="Mica"
+    FontFamily="{StaticResource UiFont}"
+    WindowBackdropType="None"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
 
-    <Grid>
+    <Grid Background="{DynamicResource Linie.Background}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />

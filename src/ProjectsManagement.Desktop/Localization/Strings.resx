@@ -247,6 +247,11 @@ All windows of this program close immediately and unsaved work is lost. Use "Clo
   <data name="Duration_DaysHours" xml:space="preserve"><value>{0} d {1} h</value></data>
   <data name="Error_AccessDenied" xml:space="preserve"><value>Access denied. This needs administrator rights on that computer.</value></data>
 
+  <data name="Settings_ThemeSection" xml:space="preserve"><value>Theme</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Light</value></data>
+
   <!-- Background and tray -->
   <data name="Tray_Open" xml:space="preserve"><value>Open</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Exit</value></data>

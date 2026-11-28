@@ -33,6 +33,19 @@
                 FontWeight="SemiBold"
                 Text="{x:Static loc:Strings.Page_Settings}" />
 
+            <!--  Theme  -->
+            <ui:Card Margin="0,0,0,12" Padding="16">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_ThemeSection}" />
+                    <ComboBox
+                        Width="260"
+                        HorizontalAlignment="Left"
+                        DisplayMemberPath="Label"
+                        ItemsSource="{Binding ThemeOptions}"
+                        SelectedItem="{Binding SelectedTheme}" />
+                </StackPanel>
+            </ui:Card>
+
             <!--  Language  -->
             <ui:Card Margin="0,0,0,12" Padding="16">
                 <StackPanel>
@@ -92,7 +105,7 @@
                                     <TextBlock
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
-                                        FontFamily="{StaticResource MonospaceFont}"
+                                        FontFamily="{StaticResource CodeFont}"
                                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                         Text="{Binding Location}"
                                         TextTrimming="CharacterEllipsis"
@@ -166,7 +179,7 @@
                             Icon="{ui:SymbolIcon FolderOpen24}" />
                     </WrapPanel>
                     <TextBlock
-                        FontFamily="{StaticResource MonospaceFont}"
+                        FontFamily="{StaticResource CodeFont}"
                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                         Text="{Binding DataFolder}" />
                 </StackPanel>

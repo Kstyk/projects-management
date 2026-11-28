@@ -18,6 +18,7 @@ public sealed class DialogService
         var dialog = new FluentMessageBox
         {
             Owner = Application.Current.MainWindow,
+            FontFamily = (System.Windows.Media.FontFamily)Application.Current.Resources["UiFont"],
             Title = title,
             Content = message,
             PrimaryButtonText = confirmText,

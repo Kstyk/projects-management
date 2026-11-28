@@ -2,9 +2,9 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Interop;
 using ProjectsManagement.Data;
+using ProjectsManagement.Desktop.Services;
 using ProjectsManagement.Desktop.ViewModels;
 using Wpf.Ui;
-using Wpf.Ui.Appearance;
 
 namespace ProjectsManagement.Desktop.Views;
 
@@ -12,12 +12,14 @@ public partial class MainWindow
 {
     private readonly MainViewModel _viewModel;
     private readonly SettingsStore _settings;
+    private readonly AppThemeService _theme;
     private bool _isInitialized;
 
-    public MainWindow(MainViewModel viewModel, ISnackbarService snackbarService, SettingsStore settings)
+    public MainWindow(MainViewModel viewModel, ISnackbarService snackbarService, SettingsStore settings, AppThemeService theme)
     {
         _viewModel = viewModel;
         _settings = settings;
+        _theme = theme;
         DataContext = viewModel;
 
         InitializeComponent();
@@ -62,9 +64,8 @@ public partial class MainWindow
 
         _isInitialized = true;
 
-        // Follow the Windows light/dark setting, also when it changes while the app is running.
-        ApplicationThemeManager.ApplySystemTheme();
-        SystemThemeWatcher.Watch(this);
+        // With the "same as Windows" theme, follow Windows when it switches light/dark.
+        _theme.Attach(this);
 
         await _viewModel.InitializeAsync();
     }

@@ -9,10 +9,11 @@
     ResizeMode="NoResize"
     ShowInTaskbar="False"
     SizeToContent="Height"
-    WindowBackdropType="Mica"
+    FontFamily="{StaticResource UiFont}"
+    WindowBackdropType="None"
     WindowStartupLocation="CenterOwner">
 
-    <StackPanel>
+    <StackPanel Background="{DynamicResource Linie.Background}">
         <ui:TitleBar
             x:Name="TitleBar"
             ShowMaximize="False"

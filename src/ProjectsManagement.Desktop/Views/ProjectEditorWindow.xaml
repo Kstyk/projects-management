@@ -14,11 +14,12 @@
     ResizeMode="NoResize"
     ShowInTaskbar="False"
     SizeToContent="Height"
-    WindowBackdropType="Mica"
+    FontFamily="{StaticResource UiFont}"
+    WindowBackdropType="None"
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">
 
-    <StackPanel>
+    <StackPanel Background="{DynamicResource Linie.Background}">
         <ui:TitleBar
             Title="{Binding DialogTitle}"
             ShowMaximize="False"

@@ -91,7 +91,7 @@
                                                 <Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Kind, Mode=OneWay, StringFormat='  ·  {0}'}" />
                                             </TextBlock>
                                             <TextBlock
-                                                FontFamily="{StaticResource MonospaceFont}"
+                                                FontFamily="{StaticResource CodeFont}"
                                                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                                 Text="{Binding Address}" />
                                         </StackPanel>
@@ -142,7 +142,7 @@
                                 <DataTemplate>
                                     <TextBlock
                                         Margin="12,0,0,2"
-                                        FontFamily="{StaticResource MonospaceFont}"
+                                        FontFamily="{StaticResource CodeFont}"
                                         Text="{Binding}" />
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -171,7 +171,7 @@
                             Visibility="{Binding PairingCode, Converter={StaticResource NotNullToVisibility}}">
                             <StackPanel>
                                 <TextBlock
-                                    FontFamily="{StaticResource MonospaceFont}"
+                                    FontFamily="{StaticResource CodeFont}"
                                     FontSize="36"
                                     FontWeight="SemiBold"
                                     Text="{Binding PairingCode}" />

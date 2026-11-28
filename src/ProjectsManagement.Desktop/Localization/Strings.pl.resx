@@ -243,6 +243,11 @@ Wszystkie okna tego programu zamkną się natychmiast, a niezapisana praca przep
   <data name="Duration_DaysHours" xml:space="preserve"><value>{0} d. {1} godz.</value></data>
   <data name="Error_AccessDenied" xml:space="preserve"><value>Brak dostępu. To wymaga uprawnień administratora na tamtym komputerze.</value></data>
 
+  <data name="Settings_ThemeSection" xml:space="preserve"><value>Motyw</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Jak w Windows</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Ciemny</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Jasny</value></data>
+
   <!-- Background and tray -->
   <data name="Tray_Open" xml:space="preserve"><value>Otwórz</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Zakończ</value></data>

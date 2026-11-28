@@ -175,7 +175,7 @@
                     Padding="0"
                     Background="Transparent"
                     BorderThickness="0"
-                    FontFamily="{StaticResource MonospaceFont}"
+                    FontFamily="{StaticResource CodeFont}"
                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                     IsReadOnly="True"
                     Text="{Binding Path, Mode=OneWay}" />
@@ -306,7 +306,7 @@
                                                     <Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Shell, Mode=OneWay, Converter={StaticResource ShellName}, StringFormat='  ·  {0}'}" />
                                                 </TextBlock>
                                                 <TextBlock
-                                                    FontFamily="{StaticResource MonospaceFont}"
+                                                    FontFamily="{StaticResource CodeFont}"
                                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                                     Text="{Binding CommandText}"
                                                     TextTrimming="CharacterEllipsis"
