@@ -11,6 +11,8 @@
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
     <PackageVersion Include="Velopack" Version="1.2.161" />
+    <!-- Virtual desktops: wraps the undocumented Windows API and adapts to each Windows build. -->
+    <PackageVersion Include="Slions.VirtualDesktop" Version="6.9.2" />
     <PackageVersion Include="WPF-UI" Version="4.3.0" />
 
     <PackageVersion Include="coverlet.collector" Version="6.0.4" />

@@ -6,6 +6,11 @@ namespace ProjectsManagement.Core.OpenWindows;
 /// <summary>Lists and controls top-level windows of other applications.</summary>
 public static class WindowManager
 {
+    /// <summary>
+    /// Top-level windows of other applications. Includes windows the shell currently hides
+    /// (<see cref="WindowEntry.IsCloaked"/>); <c>VirtualDesktopService.AttachDesktops</c> sorts out
+    /// which of them are on another virtual desktop and which are leftovers.
+    /// </summary>
     public static IReadOnlyList<WindowEntry> GetWindows()
     {
         var processes = ProcessDirectory.Snapshot();
@@ -25,7 +30,8 @@ public static class WindowManager
                         processId,
                         processes.GetName(processId),
                         processes.GetPath(processId),
-                        NativeMethods.IsIconic(handle)));
+                        NativeMethods.IsIconic(handle),
+                        IsCloaked(handle)));
                 }
             }
 
@@ -81,15 +87,17 @@ public static class WindowManager
         }
 
         var extendedStyle = NativeMethods.GetWindowLong(handle, NativeMethods.GwlExStyle);
-        if ((extendedStyle & NativeMethods.WsExToolWindow) != 0)
-        {
-            return false;
-        }
+        return (extendedStyle & NativeMethods.WsExToolWindow) == 0;
+    }
 
-        // "Cloaked" windows exist but are hidden by the shell, e.g. suspended Store apps
-        // or windows on another virtual desktop.
+    /// <summary>
+    /// "Cloaked" windows exist but the shell hides them: windows on another virtual desktop,
+    /// but also leftovers such as suspended Store apps.
+    /// </summary>
+    private static bool IsCloaked(nint handle)
+    {
         var hr = NativeMethods.DwmGetWindowAttribute(handle, NativeMethods.DwmwaCloaked, out var cloaked, sizeof(int));
-        return hr != 0 || cloaked == 0;
+        return hr == 0 && cloaked != 0;
     }
 
     private static string GetTitle(nint handle)

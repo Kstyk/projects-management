@@ -10,28 +10,44 @@
 - Settings: tool detection, Git folder override, English/Polish UI, JSON export/import, restart as administrator
 - Installer and automatic updates (Velopack + GitHub Releases)
 
-## Phase 2: Everyday comfort
+## Phase 2: Virtual desktops (done)
+
+- Windows page shows windows from every virtual desktop (before, windows on other desktops were hidden)
+- Desktop column: pick another desktop to move the window there
+- Filter by desktop, "go to this window's desktop", bringing a window to front switches desktop first
+
+## Phase 3: Machine abstraction
+
+Refactor only: pages talk to an `IMachine` ("this computer" today) instead of static helpers,
+so the same pages can show another computer. Each machine declares what it supports
+(ports, processes, windows, desktops, projects, sessions).
+
+## Phase 4: Agent on your own computers
+
+- The app on the other computer runs in the background (tray, starts with Windows) and exposes an API
+- Off by default; HTTPS with a self-signed certificate pinned on first connection;
+  pairing with a 6-digit code gives a token; paired devices can be revoked
+- Machine switcher in the side menu and a "Machines" page to add, test and remove computers
+- Works on the local network or over a VPN such as Tailscale; never expose the port to the internet
+
+## Phase 5: Servers without an agent, RDP sessions
+
+- Ports and processes over WinRM/CIM, for domain-joined servers (your Windows account)
+  and workgroup servers (stored credentials, encrypted with Windows DPAPI)
+- Sessions page: users logged in over Remote Desktop, their processes; send a message,
+  disconnect, log off, kill a process. Also works for this computer.
+
+## Phase 6: Phone
+
+- Web app (PWA) served by the agent, paired with a QR code: projects and commands, ports, windows, desktops
+
+## Ideas for later
 
 - Tray icon and a global hotkey (e.g. `Ctrl+Alt+P`) that opens a quick project switcher
 - Git status per project: branch, uncommitted changes, ahead/behind
 - Track processes started from the app (Windows Job Objects): "stop everything started for project X"
-- Link ports to projects ("this project usually listens on 3000"), highlight conflicts
+- Link ports to projects, highlight conflicts
+- Open a project on a chosen virtual desktop
 - Window and process icons in the lists
-
-## Phase 3: Remote control from a phone
-
-- Optional HTTP API built into the app (ASP.NET Core / Kestrel), off by default
-- Pairing with a QR code; every request needs the paired device's token
-- Firewall rule limited to private networks
-- A small web app (PWA) served by the desktop app: projects, commands, ports, windows
-- Discovery on the local network via mDNS
-- Remote access outside home via a VPN such as Tailscale, not by exposing the port
-
-Bluetooth is not planned: it is a lot of work for little gain over the local network.
-
-## Ideas for later
-
-- Project templates ("new React app" = folder + git init + commands)
-- Command output log inside the app
-- Native mobile app (.NET MAUI) if the PWA turns out to be too limited
+- Project templates, command output log
 - Avalonia UI for Linux/macOS

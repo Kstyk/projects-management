@@ -40,6 +40,7 @@ Projects Management keeps all of that one click away.
 **Windows**
 - All open application windows with their process
 - Bring to front, minimize, close politely (the app can still ask to save) or kill
+- Virtual desktops (Win+Tab): see which desktop each window is on, filter by desktop, move a window to another desktop or jump to its desktop
 
 **And also**
 - English and Polish UI
@@ -76,6 +77,7 @@ New versions are downloaded in the background; you get a banner with an *Update 
 | Dependency injection | Microsoft.Extensions.DependencyInjection |
 | Database | SQLite via [Entity Framework Core](https://learn.microsoft.com/ef/core/), with migrations |
 | Windows integration | Win32 P/Invoke (`LibraryImport`): IP Helper API for ports, `EnumWindows` and friends for windows |
+| Virtual desktops | [Slions.VirtualDesktop](https://github.com/Slion/VirtualDesktop) (adapts to the undocumented Windows API of each build) |
 | Localization | `.resx` files + [ResxSourceGenerator](https://github.com/dotnet/roslyn-analyzers) for strongly typed `Strings` |
 | Installer and updates | [Velopack](https://velopack.io), releases hosted on GitHub Releases |
 | Tests | xUnit |
@@ -157,8 +159,8 @@ Conventions worth knowing before you change something:
 
 ## Roadmap
 
-Next up: tray icon with a global hotkey, Git status per project, tracking processes started from the app,
-and remote control from a phone on the local network. Details in [docs/ROADMAP.md](docs/ROADMAP.md).
+Next up: managing other computers from this app (an agent on your own PCs, agentless servers over WinRM,
+RDP sessions), then a phone app, tray icon and Git status. Details in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Contributing
 

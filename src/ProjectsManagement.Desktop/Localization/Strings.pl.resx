@@ -138,6 +138,15 @@ Procesy potomne również zostaną zabite. Niezapisana praca w tym programie prz
 
 Wszystkie okna tego programu zamkną się natychmiast, a niezapisana praca przepadnie. Użyj „Zamknij”, aby program mógł najpierw zapytać.</value></data>
 
+  <!-- Virtual desktops -->
+  <data name="Desktops_All" xml:space="preserve"><value>Wszystkie pulpity</value></data>
+  <data name="Desktops_Numbered" xml:space="preserve"><value>Pulpit {0}</value></data>
+  <data name="Windows_ColumnDesktop" xml:space="preserve"><value>Pulpit</value></data>
+  <data name="Windows_GoToDesktop" xml:space="preserve"><value>Przejdź na pulpit tego okna</value></data>
+  <data name="Windows_Pinned" xml:space="preserve"><value>Widoczne na wszystkich pulpitach</value></data>
+  <data name="Windows_MovedTo" xml:space="preserve"><value>Przeniesiono „{0}” na: {1}.</value></data>
+  <data name="Windows_MoveFailed" xml:space="preserve"><value>Nie udało się przenieść okna na inny pulpit.</value></data>
+
   <!-- Settings page -->
   <data name="Settings_LanguageSection" xml:space="preserve"><value>Język</value></data>
   <data name="Settings_LanguageHint" xml:space="preserve"><value>Nowy język zostanie użyty po ponownym uruchomieniu aplikacji.</value></data>

@@ -16,6 +16,7 @@
 
             <converters:BoolToVisibilityConverter x:Key="BoolToVisibility" />
             <converters:BoolToVisibilityConverter x:Key="InverseBoolToVisibility" Invert="True" />
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityKeepSpace" KeepSpace="True" />
             <converters:NullToVisibilityConverter x:Key="NotNullToVisibility" />
             <converters:NullToVisibilityConverter x:Key="NullToVisibility" Invert="True" />
             <converters:ShellNameConverter x:Key="ShellName" />

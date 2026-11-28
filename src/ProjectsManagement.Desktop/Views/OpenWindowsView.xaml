@@ -5,7 +5,6 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:loc="clr-namespace:ProjectsManagement.Desktop.Localization"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:openWindows="clr-namespace:ProjectsManagement.Core.OpenWindows;assembly=ProjectsManagement.Core"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:viewModels="clr-namespace:ProjectsManagement.Desktop.ViewModels"
     x:Name="Root"
@@ -35,13 +34,22 @@
                 Text="{x:Static loc:Strings.Windows_Title}" />
         </DockPanel>
 
+        <!--  Toolbar: search, desktop filter, refresh  -->
         <DockPanel Grid.Row="1" Margin="0,0,0,12">
             <ui:Button
-                Margin="16,0,0,0"
+                Margin="12,0,0,0"
                 Command="{Binding RefreshCommand}"
                 Content="{x:Static loc:Strings.Common_Refresh}"
                 DockPanel.Dock="Right"
                 Icon="{ui:SymbolIcon ArrowSync24}" />
+            <ComboBox
+                Width="200"
+                Margin="12,0,0,0"
+                DisplayMemberPath="Label"
+                DockPanel.Dock="Right"
+                ItemsSource="{Binding DesktopFilters}"
+                SelectedItem="{Binding SelectedDesktopFilter}"
+                Visibility="{Binding AreDesktopsSupported, Converter={StaticResource BoolToVisibility}}" />
             <ui:TextBox
                 Icon="{ui:SymbolIcon Search24}"
                 PlaceholderText="{x:Static loc:Strings.Windows_SearchPlaceholder}"
@@ -62,39 +70,66 @@
                 <DataGridTemplateColumn
                     Width="4*"
                     Header="{x:Static loc:Strings.Windows_ColumnTitle}"
-                    SortMemberPath="Title">
+                    SortMemberPath="Window.Title">
                     <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type openWindows:WindowEntry}">
+                        <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
                             <TextBlock
                                 VerticalAlignment="Center"
-                                Text="{Binding Title}"
+                                Text="{Binding Window.Title}"
                                 TextTrimming="CharacterEllipsis"
-                                ToolTip="{Binding Title}" />
+                                ToolTip="{Binding Window.Title}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTemplateColumn
                     Width="2*"
                     Header="{x:Static loc:Strings.Common_Process}"
-                    SortMemberPath="ProcessName">
+                    SortMemberPath="Window.ProcessName">
                     <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type openWindows:WindowEntry}">
+                        <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
                             <TextBlock
                                 VerticalAlignment="Center"
-                                Text="{Binding ProcessName}"
+                                Text="{Binding Window.ProcessName}"
                                 TextTrimming="CharacterEllipsis"
-                                ToolTip="{Binding ProcessPath, TargetNullValue={x:Static loc:Strings.Windows_PathUnavailable}}" />
+                                ToolTip="{Binding Window.ProcessPath, TargetNullValue={x:Static loc:Strings.Windows_PathUnavailable}}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTextColumn
                     Width="70"
-                    Binding="{Binding ProcessId}"
+                    Binding="{Binding Window.ProcessId}"
                     Header="{x:Static loc:Strings.Common_Pid}" />
+
+                <!--  Picking another desktop here moves the window there  -->
+                <DataGridTemplateColumn
+                    Width="170"
+                    Header="{x:Static loc:Strings.Windows_ColumnDesktop}"
+                    SortMemberPath="Desktop.Label">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
+                            <ComboBox
+                                Margin="0,2,8,2"
+                                DisplayMemberPath="Label"
+                                IsEnabled="{Binding CanMoveBetweenDesktops}"
+                                ItemsSource="{Binding DataContext.Desktops, ElementName=Root}"
+                                SelectedItem="{Binding Desktop, UpdateSourceTrigger=PropertyChanged}"
+                                ToolTip="{Binding DesktopToolTip}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
                 <DataGridTemplateColumn Width="Auto">
                     <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type openWindows:WindowEntry}">
+                        <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
                             <StackPanel Orientation="Horizontal">
+                                <ui:Button
+                                    Margin="0,0,6,0"
+                                    Padding="6"
+                                    Command="{Binding DataContext.GoToDesktopCommand, ElementName=Root}"
+                                    CommandParameter="{Binding}"
+                                    Icon="{ui:SymbolIcon DesktopArrowRight24}"
+                                    ToolTip="{x:Static loc:Strings.Windows_GoToDesktop}"
+                                    Visibility="{Binding IsOnOtherDesktop, Converter={StaticResource BoolToVisibilityKeepSpace}}" />
                                 <ui:Button
                                     Margin="0,0,6,0"
                                     Padding="6"

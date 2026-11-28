@@ -6,13 +6,18 @@ using ProjectsManagement.Desktop.Localization;
 
 namespace ProjectsManagement.Desktop.Converters;
 
-/// <summary><c>true</c> → Visible, <c>false</c> → Collapsed (or the other way round with <see cref="Invert"/>).</summary>
+/// <summary>
+/// <c>true</c> → Visible, <c>false</c> → Collapsed (or the other way round with <see cref="Invert"/>).
+/// With <see cref="KeepSpace"/> the element is Hidden instead, so neighbours do not shift.
+/// </summary>
 public sealed class BoolToVisibilityConverter : IValueConverter
 {
     public bool Invert { get; set; }
 
+    public bool KeepSpace { get; set; }
+
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-        (value is true) != Invert ? Visibility.Visible : Visibility.Collapsed;
+        (value is true) != Invert ? Visibility.Visible : KeepSpace ? Visibility.Hidden : Visibility.Collapsed;
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         throw new NotSupportedException();

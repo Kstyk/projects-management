@@ -1,10 +1,21 @@
 namespace ProjectsManagement.Core.OpenWindows;
 
 /// <summary>A top-level window, as it would appear in the Alt+Tab switcher.</summary>
+/// <param name="IsCloaked">
+/// The shell hides the window right now, e.g. because it is on another virtual desktop.
+/// </param>
 public sealed record WindowEntry(
     nint Handle,
     string Title,
     int ProcessId,
     string ProcessName,
     string? ProcessPath,
-    bool IsMinimized);
+    bool IsMinimized,
+    bool IsCloaked = false)
+{
+    /// <summary>Virtual desktop the window is on. Filled in by <c>VirtualDesktopService.AttachDesktops</c>.</summary>
+    public Guid? DesktopId { get; init; }
+
+    /// <summary>The window is shown on every virtual desktop.</summary>
+    public bool IsPinnedToAllDesktops { get; init; }
+}

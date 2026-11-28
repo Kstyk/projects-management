@@ -142,6 +142,15 @@ Child processes are killed too. Unsaved work in that program will be lost.</valu
 
 All windows of this program close immediately and unsaved work is lost. Use "Close" to let the program ask first.</value></data>
 
+  <!-- Virtual desktops -->
+  <data name="Desktops_All" xml:space="preserve"><value>All desktops</value></data>
+  <data name="Desktops_Numbered" xml:space="preserve"><value>Desktop {0}</value></data>
+  <data name="Windows_ColumnDesktop" xml:space="preserve"><value>Desktop</value></data>
+  <data name="Windows_GoToDesktop" xml:space="preserve"><value>Go to this window's desktop</value></data>
+  <data name="Windows_Pinned" xml:space="preserve"><value>Shown on all desktops</value></data>
+  <data name="Windows_MovedTo" xml:space="preserve"><value>Moved "{0}" to {1}.</value></data>
+  <data name="Windows_MoveFailed" xml:space="preserve"><value>Could not move the window to another desktop.</value></data>
+
   <!-- Settings page -->
   <data name="Settings_LanguageSection" xml:space="preserve"><value>Language</value></data>
   <data name="Settings_LanguageHint" xml:space="preserve"><value>The new language is used after the app restarts.</value></data>

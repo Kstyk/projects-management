@@ -40,6 +40,7 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 **Okna**
 - Wszystkie otwarte okna aplikacji wraz z procesem
 - Pokazanie na wierzchu, minimalizacja, grzeczne zamknięcie (program może zapytać o zapis) albo zabicie
+- Pulpity wirtualne (Win+Tab): na którym pulpicie jest okno, filtr po pulpicie, przeniesienie okna na inny pulpit albo przejście na jego pulpit
 
 **Poza tym**
 - Interfejs po polsku i po angielsku
@@ -77,6 +78,7 @@ Nowe wersje pobierają się w tle; pojawia się pasek z przyciskiem *Aktualizuj 
 | Wstrzykiwanie zależności | Microsoft.Extensions.DependencyInjection |
 | Baza danych | SQLite przez [Entity Framework Core](https://learn.microsoft.com/ef/core/), z migracjami |
 | Integracja z Windows | Win32 P/Invoke (`LibraryImport`): IP Helper API dla portów, `EnumWindows` i spółka dla okien |
+| Pulpity wirtualne | [Slions.VirtualDesktop](https://github.com/Slion/VirtualDesktop) (dopasowuje się do nieudokumentowanego API każdej wersji Windows) |
 | Tłumaczenia | Pliki `.resx` + [ResxSourceGenerator](https://github.com/dotnet/roslyn-analyzers) generujący klasę `Strings` |
 | Instalator i aktualizacje | [Velopack](https://velopack.io), wydania na GitHub Releases |
 | Testy | xUnit |
@@ -158,8 +160,8 @@ Zasady, które warto znać przed zmianami:
 
 ## Plany
 
-Dalej w kolejce: ikona w zasobniku z globalnym skrótem klawiszowym, status Git dla projektów,
-śledzenie procesów uruchomionych z aplikacji i sterowanie z telefonu w sieci lokalnej.
+Dalej w kolejce: zarządzanie innymi komputerami z tej aplikacji (agent na własnych PC, serwery bez agenta przez WinRM,
+sesje RDP), potem aplikacja na telefon, ikona w zasobniku i status Git.
 Szczegóły w [docs/ROADMAP.md](docs/ROADMAP.md) (po angielsku).
 
 ## Współtworzenie

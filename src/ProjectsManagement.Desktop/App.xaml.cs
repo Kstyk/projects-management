@@ -3,6 +3,7 @@ using System.Windows.Threading;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using ProjectsManagement.Core.Shells;
+using ProjectsManagement.Core.VirtualDesktops;
 using ProjectsManagement.Data;
 using ProjectsManagement.Desktop.Localization;
 using ProjectsManagement.Desktop.Services;
@@ -71,6 +72,7 @@ public partial class App : Application
             return new ShellLocator(() => settings.Current.GitInstallFolder);
         });
         services.AddSingleton<ShellLauncher>();
+        services.AddSingleton<VirtualDesktopService>();
         services.AddSingleton<UpdateService>();
 
         // UI services
