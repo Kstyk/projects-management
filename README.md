@@ -33,6 +33,7 @@ Projects Management keeps all of that one click away.
 - Save commands you run often (`npm run dev`, `dotnet watch`, ...), each with its own shell and working folder
 - Every project gets a line code and colour, like a metro line (`SHP`, `API`), used everywhere it appears
 - See at a glance which projects are running and on which ports
+- Logos of the main technologies of each project (React, Django, .NET, ...), read from its files
 - Select several projects (Ctrl/Shift+click) to remove them from the list in one go
 
 **Ports**
@@ -43,18 +44,19 @@ Projects Management keeps all of that one click away.
 - Kill the process to free a port, or open `http://localhost:<port>` in the browser
 
 **Windows**
-- All open application windows with their process
+- All open application windows with their process and project
 - Bring to front, minimize, close politely (the app can still ask to save) or kill
 - Virtual desktops (Win+Tab): see which desktop each window is on, filter by desktop, move a window to another desktop or jump to its desktop
 
 **Sessions**
 - Who is logged in, at the console or over Remote Desktop: state, client computer, logon time, idle time
-- Processes of each session with their user and memory; kill a process
+- Processes of each session with their user, memory and project; kill a process
 - Send a message to a session, disconnect it or log the user off (other users need administrator rights)
 
 **Other computers**
 - Control another computer that runs Projects Management: its ports, processes, windows and virtual desktops,
   from the same pages (pick the computer in the switcher above the menu)
+- Finds other computers on the local network by itself; or type a name or address
 - Pairing with a one-time 6-digit code; paired devices can be revoked at any time
 - Open the other computer's projects and run their saved commands; windows open on that computer's screen
 - Can keep running in the notification area and start with Windows, so the other computer stays reachable
@@ -99,6 +101,7 @@ New versions are downloaded in the background; you get a banner with an *Update 
 |---|---|
 | Runtime | [.NET 10](https://dotnet.microsoft.com/), C# 14 |
 | UI | WPF with [WPF-UI](https://github.com/lepoco/wpfui) controls in an own "Linie" look: Windows accent colour, dark/light theme |
+| Technology logos | [Simple Icons](https://simpleicons.org) (CC0); logos are trademarks of their owners |
 | Fonts | [Overpass](https://overpassfont.org/) and [Martian Mono](https://github.com/evilmartians/mono), both under the SIL Open Font License, shipped with the app |
 | MVVM | [CommunityToolkit.Mvvm](https://learn.microsoft.com/dotnet/communitytoolkit/mvvm/) (source-generated properties and commands) |
 | Dependency injection | Microsoft.Extensions.DependencyInjection |
@@ -155,6 +158,8 @@ Remote control lets another device kill processes on your computer, so it is bui
   Windows account (DPAPI). Prefer a dedicated account with only the rights you need.
 - **Network.** Use it on your home or office network, or over a VPN such as Tailscale.
   The firewall button allows the port on *private* networks only. Never forward the port to the internet.
+- **Discovery.** While remote control is on, the app answers "who is there?" broadcasts on UDP port 47801
+  with its computer name and HTTPS port, nothing else. Broadcasts stay inside the local network.
 
 Found a security problem? Please open a private
 [security advisory](https://github.com/Kstyk/ProjectsManagement/security/advisories/new) instead of a public issue.

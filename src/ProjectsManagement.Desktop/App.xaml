@@ -12,6 +12,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ui:ThemesDictionary Theme="Dark" />
                 <ui:ControlsDictionary />
+                <ResourceDictionary Source="Themes/TechIcons.xaml" />
                 <ResourceDictionary Source="Themes/LinieStyles.xaml" />
             </ResourceDictionary.MergedDictionaries>
 

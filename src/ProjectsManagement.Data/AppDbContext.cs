@@ -58,6 +58,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
             // Computed when loading, never stored.
             project.Ignore(p => p.FolderExists);
+            project.Ignore(p => p.Technologies);
+            project.Ignore(p => p.Stack);
 
             // Stored as text so the database stays readable in any SQLite browser.
             project.Property(p => p.DefaultShell).HasConversion<string>().HasMaxLength(50);

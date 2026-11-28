@@ -63,7 +63,21 @@ public sealed class LocalMachine(VirtualDesktopService virtualDesktops, IProject
 
     public Task<bool> SwitchToDesktopAsync(Guid desktopId) => Task.FromResult(virtualDesktops.SwitchTo(desktopId));
 
-    public async Task<IReadOnlyList<Project>> GetProjectsAsync() => await projects.GetAllAsync();
+    /// <summary>Saved projects, each with the technologies found in its folder.</summary>
+    public async Task<IReadOnlyList<Project>> GetProjectsAsync()
+    {
+        var savedProjects = await projects.GetAllAsync();
+
+        await Task.Run(() =>
+        {
+            foreach (var project in savedProjects)
+            {
+                project.Technologies = [.. ProjectTechnologyDetector.Detect(project.Path)];
+            }
+        });
+
+        return savedProjects;
+    }
 
     public async Task LaunchAsync(ProjectLaunchRequest request)
     {

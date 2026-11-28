@@ -16,6 +16,7 @@
     <converters:HexToBrushConverter x:Key="HexToBrush" />
     <converters:UpperCaseConverter x:Key="UpperCase" />
     <converters:ProjectPortsConverter x:Key="ProjectPorts" />
+    <converters:TechnologyIconConverter x:Key="TechnologyGeometry" />
 
     <!--  ============================================================ type  -->
 
@@ -298,5 +299,41 @@
                 Foreground="White"
                 Text="{Binding LineCode}" />
         </Border>
+    </DataTemplate>
+
+    <!--  ============================================================ technology logos  -->
+
+    <!--  One technology's logo in its brand colour; black logos take the text colour so they show on the dark theme  -->
+    <DataTemplate x:Key="TechnologyIcon" DataType="{x:Type projects:ProjectTechnology}">
+        <Path
+            x:Name="Logo"
+            Width="16"
+            Height="16"
+            Margin="0,0,7,0"
+            VerticalAlignment="Center"
+            Data="{Binding Slug, Converter={StaticResource TechnologyGeometry}}"
+            Fill="{Binding Color, Converter={StaticResource HexToBrush}}"
+            Stretch="Uniform"
+            ToolTip="{Binding Name}" />
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Color}" Value="{x:Null}">
+                <Setter TargetName="Logo" Property="Fill" Value="{DynamicResource Linie.Text}" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!--  Logo and name, for the project page  -->
+    <DataTemplate x:Key="TechnologyLabel" DataType="{x:Type projects:ProjectTechnology}">
+        <StackPanel Margin="0,0,14,0" Orientation="Horizontal">
+            <ContentControl
+                Content="{Binding}"
+                ContentTemplate="{StaticResource TechnologyIcon}"
+                Focusable="False" />
+            <TextBlock
+                VerticalAlignment="Center"
+                FontSize="12"
+                Foreground="{DynamicResource Linie.Muted}"
+                Text="{Binding Name}" />
+        </StackPanel>
     </DataTemplate>
 </ResourceDictionary>

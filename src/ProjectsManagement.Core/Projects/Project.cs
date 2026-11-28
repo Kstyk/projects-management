@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using ProjectsManagement.Core.Shells;
 
 namespace ProjectsManagement.Core.Projects;
@@ -41,6 +42,15 @@ public class Project
     /// project is loaded (not stored), so it is also correct for projects of a remote computer.
     /// </summary>
     public bool FolderExists { get; set; } = true;
+
+    /// <summary>
+    /// Slugs of the technologies found in the folder (see <see cref="ProjectTechnologyDetector"/>).
+    /// Filled in by the computer the project belongs to (not stored), so remote projects get theirs too.
+    /// </summary>
+    public List<string> Technologies { get; set; } = [];
+
+    [JsonIgnore]
+    public IReadOnlyList<ProjectTechnology> Stack => ProjectTechnology.FromSlugs(Technologies);
 
     public string TagsText => string.Join(", ", Tags);
 

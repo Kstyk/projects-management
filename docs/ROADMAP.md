@@ -55,6 +55,9 @@ current Windows account or a stored, DPAPI-encrypted login.
 - Ports tied to projects: the Ports page shows each port's project, the Projects page shows which
   projects are running and on which ports
 - Sort arrows in tables, removing several projects at once
+- Project line on the Windows and Sessions pages too
+- Other computers found on the local network (UDP broadcast) in Add computer
+- Technology logos per project (Simple Icons), detected from package.json, requirements.txt, *.csproj, ...
 
 ## Phase 7: Phone
 

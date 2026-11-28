@@ -33,6 +33,7 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 - Zapisane komendy, których często używasz (`npm run dev`, `dotnet watch`, ...), każda z własną powłoką i folderem roboczym
 - Każdy projekt ma kod i kolor linii jak w metrze (`SHP`, `API`), widoczne wszędzie, gdzie się pojawia
 - Od razu widać, które projekty działają i na jakich portach
+- Logo głównych technologii każdego projektu (React, Django, .NET, ...), rozpoznanych z jego plików
 - Zaznaczenie kilku projektów (Ctrl/Shift+klik) i usunięcie ich z listy za jednym razem
 
 **Porty**
@@ -43,18 +44,19 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 - Zabicie procesu, żeby zwolnić port, albo otwarcie `http://localhost:<port>` w przeglądarce
 
 **Okna**
-- Wszystkie otwarte okna aplikacji wraz z procesem
+- Wszystkie otwarte okna aplikacji wraz z procesem i projektem
 - Pokazanie na wierzchu, minimalizacja, grzeczne zamknięcie (program może zapytać o zapis) albo zabicie
 - Pulpity wirtualne (Win+Tab): na którym pulpicie jest okno, filtr po pulpicie, przeniesienie okna na inny pulpit albo przejście na jego pulpit
 
 **Sesje**
 - Kto jest zalogowany, przy konsoli lub przez Pulpit zdalny: stan, komputer klienta, czas logowania i bezczynności
-- Procesy każdej sesji z użytkownikiem i pamięcią; zabijanie procesu
+- Procesy każdej sesji z użytkownikiem, pamięcią i projektem; zabijanie procesu
 - Wiadomość do sesji, rozłączenie lub wylogowanie użytkownika (inni użytkownicy wymagają uprawnień administratora)
 
 **Inne komputery**
 - Sterowanie innym komputerem z Projects Management: jego porty, procesy, okna i pulpity wirtualne,
   na tych samych stronach (komputer wybierasz w przełączniku nad menu)
+- Sam znajduje inne komputery w sieci lokalnej; można też wpisać nazwę lub adres
 - Parowanie jednorazowym 6-cyfrowym kodem; dostęp sparowanych urządzeń można w każdej chwili odebrać
 - Otwieranie projektów drugiego komputera i uruchamianie ich zapisanych komend; okna otwierają się na tamtym ekranie
 - Może działać w zasobniku systemowym i startować z Windows, żeby drugi komputer był zawsze osiągalny
@@ -100,6 +102,7 @@ Nowe wersje pobierają się w tle; pojawia się pasek z przyciskiem *Aktualizuj 
 |---|---|
 | Środowisko | [.NET 10](https://dotnet.microsoft.com/), C# 14 |
 | Interfejs | WPF z kontrolkami [WPF-UI](https://github.com/lepoco/wpfui) we własnym wyglądzie "Linie": kolor akcentu Windows, motyw ciemny/jasny |
+| Logo technologii | [Simple Icons](https://simpleicons.org) (CC0); logotypy są znakami towarowymi ich właścicieli |
 | Czcionki | [Overpass](https://overpassfont.org/) i [Martian Mono](https://github.com/evilmartians/mono), obie na licencji SIL Open Font License, dołączone do aplikacji |
 | MVVM | [CommunityToolkit.Mvvm](https://learn.microsoft.com/dotnet/communitytoolkit/mvvm/) (właściwości i komendy generowane w czasie kompilacji) |
 | Wstrzykiwanie zależności | Microsoft.Extensions.DependencyInjection |
@@ -156,6 +159,8 @@ Zdalne sterowanie pozwala innemu urządzeniu zabijać procesy na Twoim komputerz
   konta Windows (DPAPI). Najlepiej użyj osobnego konta tylko z potrzebnymi uprawnieniami.
 - **Sieć.** Używaj w sieci domowej lub firmowej albo przez VPN, np. Tailscale. Przycisk zapory otwiera port
   tylko dla sieci *prywatnych*. Nigdy nie przekierowuj portu do internetu.
+- **Wykrywanie.** Gdy zdalne sterowanie jest włączone, aplikacja odpowiada na rozgłoszenia „kto tu jest?” na porcie UDP 47801
+  nazwą komputera i portem HTTPS, niczym więcej. Rozgłoszenia nie wychodzą poza sieć lokalną.
 
 Znalazłeś problem z bezpieczeństwem? Zgłoś go jako prywatne
 [security advisory](https://github.com/Kstyk/ProjectsManagement/security/advisories/new), a nie publiczne zgłoszenie.

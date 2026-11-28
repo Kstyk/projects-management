@@ -138,3 +138,13 @@ public sealed class ProjectPortsConverter : IMultiValueConverter
     public object[] ConvertBack(object? value, Type[] targetTypes, object? parameter, CultureInfo culture) =>
         throw new NotSupportedException();
 }
+
+/// <summary>Turns a technology slug (e.g. "react") into its logo from <c>Themes/TechIcons.xaml</c>.</summary>
+public sealed class TechnologyIconConverter : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value is string slug ? Application.Current.TryFindResource("Tech." + slug) as Geometry : null;
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
