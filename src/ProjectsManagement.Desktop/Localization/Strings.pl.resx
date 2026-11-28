@@ -258,6 +258,13 @@ Wszystkie okna tego programu zamkną się natychmiast, a niezapisana praca przep
   <data name="ProjectEditor_LineHint" xml:space="preserve"><value>Krótki kod i kolor, widoczne przy projekcie w całej aplikacji. Zostaw kod pusty, aby wygenerować go z nazwy.</value></data>
   <data name="Validation_LineCode" xml:space="preserve"><value>Kod linii ma do 4 liter lub cyfr.</value></data>
 
+  <data name="Ports_OpenShort" xml:space="preserve"><value>Otwórz</value></data>
+
+  <data name="Windows_Show" xml:space="preserve"><value>Pokaż</value></data>
+  <data name="Windows_CloseShort" xml:space="preserve"><value>Zamknij</value></data>
+
+  <data name="Sessions_MessageShort" xml:space="preserve"><value>Wiadomość</value></data>
+
   <!-- Background and tray -->
   <data name="Tray_Open" xml:space="preserve"><value>Otwórz</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Zakończ</value></data>

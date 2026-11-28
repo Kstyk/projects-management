@@ -21,7 +21,7 @@
             <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
         <Style x:Key="Hint" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource Linie.Muted}" />
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
@@ -34,15 +34,17 @@
     </UserControl.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+        <StackPanel
+            MaxWidth="820"
+            HorizontalAlignment="Left"
+            Background="{DynamicResource Linie.Background}">
             <TextBlock
-                Margin="0,0,0,16"
-                FontSize="24"
-                FontWeight="SemiBold"
+                Margin="0,0,0,20"
+                Style="{StaticResource PageTitle}"
                 Text="{x:Static loc:Strings.Page_Machines}" />
 
             <!--  ============================================================ other computers  -->
-            <ui:Card Margin="0,0,0,12" Padding="16">
+            <Border Style="{StaticResource LinieSection}">
                 <StackPanel>
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -63,7 +65,7 @@
                     <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Machines_OtherHint}" />
 
                     <TextBlock
-                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Foreground="{DynamicResource Linie.Muted}"
                         Text="{x:Static loc:Strings.Machines_None}"
                         Visibility="{Binding HasNoRemoteMachines, Converter={StaticResource BoolToVisibility}}" />
 
@@ -88,11 +90,11 @@
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock FontWeight="SemiBold">
                                                 <Run Text="{Binding Machine.DisplayName, Mode=OneWay}" />
-                                                <Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Kind, Mode=OneWay, StringFormat='  ·  {0}'}" />
+                                                <Run Foreground="{DynamicResource Linie.Muted}" Text="{Binding Kind, Mode=OneWay, StringFormat='  ·  {0}'}" />
                                             </TextBlock>
                                             <TextBlock
                                                 FontFamily="{StaticResource CodeFont}"
-                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                Foreground="{DynamicResource Linie.Muted}"
                                                 Text="{Binding Address}" />
                                         </StackPanel>
                                     </DockPanel>
@@ -101,10 +103,10 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </StackPanel>
-            </ui:Card>
+            </Border>
 
             <!--  ============================================================ this computer as agent  -->
-            <ui:Card Margin="0,0,0,12" Padding="16">
+            <Border Style="{StaticResource LinieSection}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Machines_AgentSection}" />
                     <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Machines_AgentHint}" />
@@ -175,7 +177,7 @@
                                     FontSize="36"
                                     FontWeight="SemiBold"
                                     Text="{Binding PairingCode}" />
-                                <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding PairingCodeHint}" />
+                                <TextBlock Foreground="{DynamicResource Linie.Muted}" Text="{Binding PairingCodeHint}" />
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -186,7 +188,7 @@
                         FontWeight="SemiBold"
                         Text="{x:Static loc:Strings.Machines_PairedDevices}" />
                     <TextBlock
-                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Foreground="{DynamicResource Linie.Muted}"
                         Text="{x:Static loc:Strings.Machines_NoDevices}"
                         Visibility="{Binding HasNoPairedDevices, Converter={StaticResource BoolToVisibility}}" />
                     <ItemsControl ItemsSource="{Binding PairedDevices}">
@@ -202,7 +204,7 @@
                                             DockPanel.Dock="Right" />
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock FontWeight="SemiBold" Text="{Binding Name}" />
-                                            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Details}" />
+                                            <TextBlock Foreground="{DynamicResource Linie.Muted}" Text="{Binding Details}" />
                                         </StackPanel>
                                     </DockPanel>
                                 </Border>
@@ -210,7 +212,7 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </StackPanel>
-            </ui:Card>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>
