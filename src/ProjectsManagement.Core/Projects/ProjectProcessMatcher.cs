@@ -17,8 +17,15 @@ public static class ProjectProcessMatcher
     /// <summary>How far up the parent chain to look; dev servers are rarely deeper than this.</summary>
     private const int MaxParentLevels = 8;
 
+    /// <param name="knownProcesses">
+    /// Processes already known to belong to a project (see <see cref="ProjectProcessHints"/>); they count like
+    /// a process that names the folder, so their children inherit the project.
+    /// </param>
     /// <returns>Process id → project id, only for processes that belong to a project.</returns>
-    public static Dictionary<int, int> Match(IReadOnlyList<ProcessInfo> processes, IReadOnlyList<Project> projects)
+    public static Dictionary<int, int> Match(
+        IReadOnlyList<ProcessInfo> processes,
+        IReadOnlyList<Project> projects,
+        IReadOnlyDictionary<int, int>? knownProcesses = null)
     {
         var result = new Dictionary<int, int>();
         if (projects.Count == 0)
@@ -33,8 +40,12 @@ public static class ProjectProcessMatcher
             .OrderByDescending(project => project.Folder.Length)
             .ToList();
 
-        var direct = new Dictionary<int, int>();
-        foreach (var process in processes)
+        var projectIds = projects.Select(project => project.Id).ToHashSet();
+        var direct = (knownProcesses ?? new Dictionary<int, int>())
+            .Where(known => projectIds.Contains(known.Value))
+            .ToDictionary(known => known.Key, known => known.Value);
+
+        foreach (var process in processes.Where(process => !direct.ContainsKey(process.ProcessId)))
         {
             var text = Normalize($"{process.ExecutablePath} {process.CommandLine}");
             foreach (var (projectId, folder) in folders)

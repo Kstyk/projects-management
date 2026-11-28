@@ -140,6 +140,6 @@ public sealed class LocalMachine(VirtualDesktopService virtualDesktops, IProject
             return [];
         }
 
-        return await Task.Run(() => ProjectProcessMatcher.Match(ProcessTree.Snapshot(), savedProjects));
+        return await Task.Run(() => ProjectProcessMatcher.Match(ProcessTree.Snapshot(), savedProjects, ProjectProcessHints.Snapshot()));
     }
 }
