@@ -12,6 +12,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ui:ThemesDictionary Theme="Dark" />
                 <ui:ControlsDictionary />
+                <ResourceDictionary Source="Themes/LinieStyles.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
             <converters:BoolToVisibilityConverter x:Key="BoolToVisibility" />
@@ -23,9 +24,6 @@
             <converters:MachineNameConverter x:Key="MachineName" />
             <converters:FileSizeConverter x:Key="FileSize" />
 
-            <!--  Fonts shipped with the app (Assets/Fonts, SIL Open Font License)  -->
-            <FontFamily x:Key="UiFont">pack://application:,,,/Assets/Fonts/#Overpass, Segoe UI</FontFamily>
-            <FontFamily x:Key="CodeFont">pack://application:,,,/Assets/Fonts/#Martian Mono, Cascadia Mono, Consolas</FontFamily>
 
             <!--  Each page view model is rendered by its view: MainWindow just shows the current view model.  -->
             <DataTemplate DataType="{x:Type viewModels:ProjectsViewModel}">

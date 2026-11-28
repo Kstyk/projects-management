@@ -254,6 +254,14 @@ All windows of this program close immediately and unsaved work is lost. Use "Clo
 
   <data name="Machines_Switcher" xml:space="preserve"><value>Computer</value></data>
 
+  <data name="Projects_Summary" xml:space="preserve"><value>{0} projects</value></data>
+  <data name="Projects_SearchShort" xml:space="preserve"><value>Search projects or tags</value></data>
+  <data name="Projects_OtherShell" xml:space="preserve"><value>Other shell</value></data>
+  <data name="Projects_Favorite" xml:space="preserve"><value>Favorite</value></data>
+  <data name="ProjectEditor_Line" xml:space="preserve"><value>Line</value></data>
+  <data name="ProjectEditor_LineHint" xml:space="preserve"><value>A short code and a colour, shown next to the project everywhere. Leave the code empty to generate it from the name.</value></data>
+  <data name="Validation_LineCode" xml:space="preserve"><value>The line code has up to 4 letters or digits.</value></data>
+
   <!-- Background and tray -->
   <data name="Tray_Open" xml:space="preserve"><value>Open</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Exit</value></data>

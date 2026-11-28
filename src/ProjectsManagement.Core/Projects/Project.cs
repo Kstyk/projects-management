@@ -24,6 +24,16 @@ public class Project
 
     public DateTime? LastOpenedAtUtc { get; set; }
 
+    /// <summary>Line code chosen by the user; <c>null</c> uses the generated one (see <see cref="ProjectLine"/>).</summary>
+    public string? Code { get; set; }
+
+    /// <summary>Index into <see cref="ProjectLine.Palette"/> chosen by the user; <c>null</c> uses the default.</summary>
+    public int? ColorIndex { get; set; }
+
+    public string LineCode => string.IsNullOrWhiteSpace(Code) ? ProjectLine.CodeFor(Name) : Code;
+
+    public string LineColor => ProjectLine.Palette[(ColorIndex ?? ProjectLine.DefaultColorIndex(Id)) % ProjectLine.Palette.Count];
+
     public List<ProjectCommand> Commands { get; set; } = [];
 
     /// <summary>

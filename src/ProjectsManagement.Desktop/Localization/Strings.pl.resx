@@ -250,6 +250,14 @@ Wszystkie okna tego programu zamkną się natychmiast, a niezapisana praca przep
 
   <data name="Machines_Switcher" xml:space="preserve"><value>Komputer</value></data>
 
+  <data name="Projects_Summary" xml:space="preserve"><value>Projekty: {0}</value></data>
+  <data name="Projects_SearchShort" xml:space="preserve"><value>Szukaj projektu lub tagu</value></data>
+  <data name="Projects_OtherShell" xml:space="preserve"><value>Inna powłoka</value></data>
+  <data name="Projects_Favorite" xml:space="preserve"><value>Ulubiony</value></data>
+  <data name="ProjectEditor_Line" xml:space="preserve"><value>Linia</value></data>
+  <data name="ProjectEditor_LineHint" xml:space="preserve"><value>Krótki kod i kolor, widoczne przy projekcie w całej aplikacji. Zostaw kod pusty, aby wygenerować go z nazwy.</value></data>
+  <data name="Validation_LineCode" xml:space="preserve"><value>Kod linii ma do 4 liter lub cyfr.</value></data>
+
   <!-- Background and tray -->
   <data name="Tray_Open" xml:space="preserve"><value>Otwórz</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Zakończ</value></data>

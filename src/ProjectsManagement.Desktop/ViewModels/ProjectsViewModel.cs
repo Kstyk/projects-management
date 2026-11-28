@@ -67,6 +67,8 @@ public partial class ProjectsViewModel : PageViewModel
 
     public bool HasNoProjects => Projects.Count == 0;
 
+    public string ProjectSummary => Strings.FormatProjects_Summary(Projects.Count);
+
     public override Task OnActivatedAsync()
     {
         OnPropertyChanged(nameof(IsEditable));
@@ -347,6 +349,7 @@ public partial class ProjectsViewModel : PageViewModel
         }
 
         OnPropertyChanged(nameof(HasNoProjects));
+        OnPropertyChanged(nameof(ProjectSummary));
         SelectedProject = Projects.FirstOrDefault(project => project.Id == selectProjectId) ?? Projects.FirstOrDefault();
     }
 

@@ -18,6 +18,8 @@ public partial class ProjectEditorViewModel : ObservableObject
         Notes = project.Notes ?? "";
         IsFavorite = project.IsFavorite;
         DefaultShell = project.DefaultShell;
+        Code = project.Code ?? "";
+        SelectedColor = ColorOptions[(project.ColorIndex ?? ProjectLine.DefaultColorIndex(project.Id)) % ColorOptions.Count];
     }
 
     public bool IsNew { get; }
@@ -26,8 +28,22 @@ public partial class ProjectEditorViewModel : ObservableObject
 
     public IReadOnlyList<ShellKind> Shells { get; } = Enum.GetValues<ShellKind>();
 
+    public IReadOnlyList<LineColorOption> ColorOptions { get; } =
+        [.. ProjectLine.Palette.Select((hex, index) => new LineColorOption(index, hex))];
+
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(GeneratedCode))]
     public partial string Name { get; set; }
+
+    /// <summary>Line code typed by the user; empty means "generate it from the name".</summary>
+    [ObservableProperty]
+    public partial string Code { get; set; }
+
+    /// <summary>Shown as the placeholder of the code box, so the user sees what empty means.</summary>
+    public string GeneratedCode => ProjectLine.CodeFor(Name ?? "");
+
+    [ObservableProperty]
+    public partial LineColorOption SelectedColor { get; set; }
 
     [ObservableProperty]
     public partial string Path { get; set; }
@@ -62,6 +78,12 @@ public partial class ProjectEditorViewModel : ObservableObject
             return Strings.Validation_FolderMissing;
         }
 
+        var code = Code.Trim();
+        if (code.Length > ProjectLine.MaxCodeLength || !code.All(char.IsLetterOrDigit))
+        {
+            return Strings.Validation_LineCode;
+        }
+
         return null;
     }
 
@@ -74,5 +96,10 @@ public partial class ProjectEditorViewModel : ObservableObject
         project.Notes = string.IsNullOrWhiteSpace(Notes) ? null : Notes.Trim();
         project.IsFavorite = IsFavorite;
         project.DefaultShell = DefaultShell;
+        project.Code = string.IsNullOrWhiteSpace(Code) ? null : Code.Trim().ToUpperInvariant();
+        project.ColorIndex = SelectedColor.Index;
     }
 }
+
+/// <summary>A colour in the line colour picker.</summary>
+public sealed record LineColorOption(int Index, string Hex);

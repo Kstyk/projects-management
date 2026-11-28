@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
+using System.Windows.Media;
 using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Desktop.Localization;
@@ -77,6 +78,42 @@ public sealed class FileSizeConverter : IValueConverter
 
         return unit == 0 ? $"{bytes:0} {units[unit]}" : string.Format(culture, "{0:0.#} {1}", bytes, units[unit]);
     }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+/// <summary>"#1F8A70" → a brush. Brushes are cached and frozen, there are only a few colours.</summary>
+public sealed class HexToBrushConverter : IValueConverter
+{
+    private static readonly Dictionary<string, SolidColorBrush> Cache = [];
+
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value is not string hex)
+        {
+            return Brushes.Transparent;
+        }
+
+        if (!Cache.TryGetValue(hex, out var brush))
+        {
+            brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
+            brush.Freeze();
+            Cache[hex] = brush;
+        }
+
+        return brush;
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+/// <summary>Section labels are written in normal case in the translations and shown in capitals.</summary>
+public sealed class UpperCaseConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value?.ToString()?.ToUpper(culture) ?? "";
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         throw new NotSupportedException();

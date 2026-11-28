@@ -1,0 +1,149 @@
+<!--
+    Shared building blocks of the "Linie" look. Colours come from LinieDark/LinieLight.xaml
+    (DynamicResource, so a theme switch applies at once); the accent is the Windows accent.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="clr-namespace:ProjectsManagement.Desktop.Converters"
+    xmlns:projects="clr-namespace:ProjectsManagement.Core.Projects;assembly=ProjectsManagement.Core"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+
+    <!--  Fonts shipped with the app (Assets/Fonts, SIL Open Font License)  -->
+    <FontFamily x:Key="UiFont">pack://application:,,,/Assets/Fonts/#Overpass, Segoe UI</FontFamily>
+    <FontFamily x:Key="CodeFont">pack://application:,,,/Assets/Fonts/#Martian Mono, Cascadia Mono, Consolas</FontFamily>
+
+    <converters:HexToBrushConverter x:Key="HexToBrush" />
+    <converters:UpperCaseConverter x:Key="UpperCase" />
+
+    <!--  ============================================================ type  -->
+
+    <Style x:Key="PageTitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="FontWeight" Value="ExtraBold" />
+        <Setter Property="Foreground" Value="{DynamicResource Linie.Text}" />
+    </Style>
+
+    <!--  One line under the page title saying what is on the page, e.g. "5 projects"  -->
+    <Style x:Key="Lede" TargetType="TextBlock">
+        <Setter Property="Margin" Value="0,2,0,16" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{DynamicResource Linie.Muted}" />
+    </Style>
+
+    <!--  Small capitals above a section, like the labels on a transit map  -->
+    <Style x:Key="SectionLabel" TargetType="TextBlock">
+        <Setter Property="Margin" Value="0,0,0,10" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{DynamicResource Linie.Muted}" />
+    </Style>
+
+    <Style x:Key="Muted" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource Linie.Muted}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="Code" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource CodeFont}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <!--  ============================================================ buttons  -->
+
+    <!--  Secondary actions: text only, no box, so the primary action stands out  -->
+    <Style
+        x:Key="QuietButton"
+        BasedOn="{StaticResource {x:Type ui:Button}}"
+        TargetType="ui:Button">
+        <Setter Property="Appearance" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource Linie.Muted}" />
+    </Style>
+
+    <Style
+        x:Key="DangerTextButton"
+        BasedOn="{StaticResource QuietButton}"
+        TargetType="ui:Button">
+        <Setter Property="Foreground" Value="{DynamicResource Linie.Danger}" />
+    </Style>
+
+    <!--  ============================================================ lists  -->
+
+    <!--  A list row separated by a hairline; the selected row gets a panel colour and an accent bar  -->
+    <Style x:Key="LinieRow" TargetType="ListBoxItem">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border
+                        x:Name="Row"
+                        Padding="10,10"
+                        Background="Transparent"
+                        BorderBrush="{DynamicResource Linie.Rule}"
+                        BorderThickness="0,0,0,1">
+                        <Grid>
+                            <Rectangle
+                                x:Name="SelectionBar"
+                                Width="3"
+                                Margin="-10,-10,0,-10"
+                                HorizontalAlignment="Left"
+                                Fill="{DynamicResource AccentFillColorDefaultBrush}"
+                                Visibility="Collapsed" />
+                            <ContentPresenter />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Row" Property="Background" Value="{DynamicResource Linie.Panel}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Row" Property="Background" Value="{DynamicResource Linie.Panel}" />
+                            <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  ============================================================ line bullet  -->
+
+    <!--  A project's line: its code on its colour, like a metro line sign. DataContext is the Project.  -->
+    <DataTemplate x:Key="LineBullet" DataType="{x:Type projects:Project}">
+        <Border
+            MinWidth="46"
+            Height="26"
+            Padding="8,0"
+            Background="{Binding LineColor, Converter={StaticResource HexToBrush}}"
+            CornerRadius="13">
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontFamily="{StaticResource CodeFont}"
+                FontSize="12"
+                FontWeight="Bold"
+                Foreground="White"
+                Text="{Binding LineCode}" />
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="LineBulletLarge" DataType="{x:Type projects:Project}">
+        <Border
+            MinWidth="64"
+            Height="36"
+            Padding="12,0"
+            Background="{Binding LineColor, Converter={StaticResource HexToBrush}}"
+            CornerRadius="18">
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontFamily="{StaticResource CodeFont}"
+                FontSize="16"
+                FontWeight="Bold"
+                Foreground="White"
+                Text="{Binding LineCode}" />
+        </Border>
+    </DataTemplate>
+</ResourceDictionary>

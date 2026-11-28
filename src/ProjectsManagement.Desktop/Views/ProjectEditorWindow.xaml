@@ -32,6 +32,65 @@
                 Margin="0,0,0,12"
                 Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
 
+            <!--  The project's line: a short code and a colour shown everywhere the project appears  -->
+            <TextBlock Margin="0,0,0,6" Text="{x:Static loc:Strings.ProjectEditor_Line}" />
+            <DockPanel Margin="0,0,0,4">
+                <ui:TextBox
+                    Width="110"
+                    Margin="0,0,12,0"
+                    VerticalAlignment="Center"
+                    CharacterCasing="Upper"
+                    DockPanel.Dock="Left"
+                    FontFamily="{StaticResource CodeFont}"
+                    MaxLength="4"
+                    PlaceholderText="{Binding GeneratedCode}"
+                    Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}" />
+                <ListBox
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ItemsSource="{Binding ColorOptions}"
+                    SelectedItem="{Binding SelectedColor}">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Cursor" Value="Hand" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border
+                                            x:Name="Ring"
+                                            Margin="0,0,6,0"
+                                            Padding="3"
+                                            BorderBrush="Transparent"
+                                            BorderThickness="2"
+                                            CornerRadius="16">
+                                            <Ellipse
+                                                Width="22"
+                                                Height="22"
+                                                Fill="{Binding Hex, Converter={StaticResource HexToBrush}}" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource Linie.Text}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
+            </DockPanel>
+            <TextBlock
+                Margin="0,0,0,12"
+                FontSize="12"
+                Style="{StaticResource Muted}"
+                Text="{x:Static loc:Strings.ProjectEditor_LineHint}" />
+
             <TextBlock Margin="0,0,0,6" Text="{x:Static loc:Strings.Common_Folder}" />
             <DockPanel Margin="0,0,0,12">
                 <ui:Button
