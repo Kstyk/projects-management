@@ -86,6 +86,7 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <ContentControl
                                 Grid.Column="0"
@@ -113,8 +114,40 @@
                                     Text="{x:Static loc:Strings.Projects_FolderMissing}"
                                     Visibility="{Binding FolderExists, Converter={StaticResource InverseBoolToVisibility}}" />
                             </StackPanel>
-                            <ui:SymbolIcon
+                            <!--  "● 5173": the project is running, its dev server listens on that port  -->
+                            <StackPanel
                                 Grid.Column="2"
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal"
+                                ToolTip="{x:Static loc:Strings.Projects_RunningTooltip}">
+                                <StackPanel.Visibility>
+                                    <MultiBinding Converter="{StaticResource ProjectPorts}" ConverterParameter="Visibility">
+                                        <Binding Path="Id" />
+                                        <Binding Path="DataContext.ListeningPorts" ElementName="Root" />
+                                    </MultiBinding>
+                                </StackPanel.Visibility>
+                                <Ellipse
+                                    Width="7"
+                                    Height="7"
+                                    Margin="0,0,6,0"
+                                    VerticalAlignment="Center"
+                                    Fill="{DynamicResource Linie.Ok}" />
+                                <TextBlock
+                                    FontSize="11"
+                                    Foreground="{DynamicResource Linie.Ok}"
+                                    Style="{StaticResource Code}">
+                                    <TextBlock.Text>
+                                        <MultiBinding Converter="{StaticResource ProjectPorts}">
+                                            <Binding Path="Id" />
+                                            <Binding Path="DataContext.ListeningPorts" ElementName="Root" />
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+                            <ui:SymbolIcon
+                                Grid.Column="3"
+                                Margin="8,0,0,0"
                                 VerticalAlignment="Center"
                                 Filled="True"
                                 Foreground="{DynamicResource Linie.Muted}"
@@ -201,6 +234,37 @@
                         Foreground="{DynamicResource Linie.Muted}"
                         IsReadOnly="True"
                         Text="{Binding Path, Mode=OneWay}" />
+                    <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                        <StackPanel.Visibility>
+                            <MultiBinding Converter="{StaticResource ProjectPorts}" ConverterParameter="Visibility">
+                                <Binding Path="Id" />
+                                <Binding Path="DataContext.ListeningPorts" ElementName="Root" />
+                            </MultiBinding>
+                        </StackPanel.Visibility>
+                        <Ellipse
+                            Width="8"
+                            Height="8"
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            Fill="{DynamicResource Linie.Ok}" />
+                        <TextBlock
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            FontWeight="Bold"
+                            Foreground="{DynamicResource Linie.Ok}"
+                            Text="{x:Static loc:Strings.Projects_RunningOnPorts}" />
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Foreground="{DynamicResource Linie.Text}"
+                            Style="{StaticResource Code}">
+                            <TextBlock.Text>
+                                <MultiBinding Converter="{StaticResource ProjectPorts}">
+                                    <Binding Path="Id" />
+                                    <Binding Path="DataContext.ListeningPorts" ElementName="Root" />
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel>
                     <ItemsControl Margin="0,6,0,0" ItemsSource="{Binding Tags}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>

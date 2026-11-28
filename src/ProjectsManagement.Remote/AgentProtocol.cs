@@ -87,7 +87,8 @@ public sealed record PortDto(
     TcpState? State,
     int ProcessId,
     string ProcessName,
-    string? ProcessPath)
+    string? ProcessPath,
+    int? ProjectId = null)
 {
     public static PortDto From(PortEntry port) => new(
         port.Protocol,
@@ -98,7 +99,8 @@ public sealed record PortDto(
         port.State,
         port.ProcessId,
         port.ProcessName,
-        port.ProcessPath);
+        port.ProcessPath,
+        port.ProjectId);
 
     public PortEntry ToPortEntry() => new(
         Protocol,
@@ -109,5 +111,8 @@ public sealed record PortDto(
         State,
         ProcessId,
         ProcessName,
-        ProcessPath);
+        ProcessPath)
+    {
+        ProjectId = ProjectId,
+    };
 }

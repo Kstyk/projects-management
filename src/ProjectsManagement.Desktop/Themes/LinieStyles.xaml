@@ -15,6 +15,7 @@
 
     <converters:HexToBrushConverter x:Key="HexToBrush" />
     <converters:UpperCaseConverter x:Key="UpperCase" />
+    <converters:ProjectPortsConverter x:Key="ProjectPorts" />
 
     <!--  ============================================================ type  -->
 

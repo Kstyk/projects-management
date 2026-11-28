@@ -2,9 +2,11 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
 using System.Windows.Data;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ProjectsManagement.Core.Machines;
+using ProjectsManagement.Core.Ports;
 using ProjectsManagement.Core.Projects;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Data;
@@ -20,6 +22,8 @@ public partial class ProjectsViewModel : PageViewModel
     private readonly MachineContext _machines;
     private readonly DialogService _dialogs;
     private readonly Notifier _notifier;
+    private readonly DispatcherTimer _portsTimer = new() { Interval = TimeSpan.FromSeconds(5) };
+    private bool _isReadingPorts;
 
     public ProjectsViewModel(ProjectRepository repository, MachineContext machines, DialogService dialogs, Notifier notifier)
     {
@@ -30,6 +34,7 @@ public partial class ProjectsViewModel : PageViewModel
 
         ProjectsView = CollectionViewSource.GetDefaultView(Projects);
         ProjectsView.Filter = item => item is Project project && MatchesSearch(project);
+        _portsTimer.Tick += async (_, _) => await RefreshListeningPortsAsync();
     }
 
     public override string Title => Strings.Page_Projects;
@@ -69,12 +74,23 @@ public partial class ProjectsViewModel : PageViewModel
 
     public string ProjectSummary => Strings.FormatProjects_Summary(Projects.Count);
 
+    /// <summary>Project id → its listening ports, e.g. "3000 · 5173"; projects with nothing running are left out.</summary>
+    [ObservableProperty]
+    public partial IReadOnlyDictionary<int, string> ListeningPorts { get; set; } = new Dictionary<int, string>();
+
     public override Task OnActivatedAsync()
     {
         OnPropertyChanged(nameof(IsEditable));
         OnPropertyChanged(nameof(RemoteHint));
-        return _notifier.TryAsync(() => ReloadAsync(SelectedProject?.Id));
+        _portsTimer.Start();
+        return _notifier.TryAsync(async () =>
+        {
+            await ReloadAsync(SelectedProject?.Id);
+            await RefreshListeningPortsAsync();
+        });
     }
+
+    public override void OnDeactivated() => _portsTimer.Stop();
 
     partial void OnSearchTextChanged(string value) => ProjectsView.Refresh();
 
@@ -351,6 +367,45 @@ public partial class ProjectsViewModel : PageViewModel
         OnPropertyChanged(nameof(HasNoProjects));
         OnPropertyChanged(nameof(ProjectSummary));
         SelectedProject = Projects.FirstOrDefault(project => project.Id == selectProjectId) ?? Projects.FirstOrDefault();
+    }
+
+    /// <summary>
+    /// Shows which projects are running right now, from the ports their processes listen on.
+    /// Runs on a timer, so a failure (e.g. the remote computer went away) is not worth a message.
+    /// </summary>
+    private async Task RefreshListeningPortsAsync()
+    {
+        if (!Machine.Supports(MachineCapabilities.Ports))
+        {
+            ListeningPorts = new Dictionary<int, string>();
+            return;
+        }
+
+        // A slow (remote) scan may outlast the timer; skip instead of piling up.
+        if (_isReadingPorts)
+        {
+            return;
+        }
+
+        _isReadingPorts = true;
+        try
+        {
+            var ports = await Machine.GetPortsAsync();
+            ListeningPorts = ports
+                .Where(port => port is { ProjectId: not null, Protocol: PortProtocol.Tcp, IsListening: true })
+                .GroupBy(port => port.ProjectId!.Value)
+                .ToDictionary(
+                    group => group.Key,
+                    group => string.Join(" · ", group.Select(port => port.LocalPort).Distinct().Order()));
+        }
+        catch (Exception)
+        {
+            ListeningPorts = new Dictionary<int, string>();
+        }
+        finally
+        {
+            _isReadingPorts = false;
+        }
     }
 
     private bool MatchesSearch(Project project)

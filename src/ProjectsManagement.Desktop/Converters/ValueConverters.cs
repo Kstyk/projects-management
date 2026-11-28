@@ -118,3 +118,23 @@ public sealed class UpperCaseConverter : IValueConverter
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         throw new NotSupportedException();
 }
+
+/// <summary>
+/// Looks up the listening ports of a project: values are the project id and
+/// <c>ProjectsViewModel.ListeningPorts</c>; the result is e.g. "3000 · 5173", or "" when nothing runs.
+/// With <c>ConverterParameter=Visibility</c> it answers whether anything runs instead.
+/// </summary>
+public sealed class ProjectPortsConverter : IMultiValueConverter
+{
+    public object Convert(object?[] values, Type targetType, object? parameter, CultureInfo culture)
+    {
+        var text = values is [int projectId, IReadOnlyDictionary<int, string> ports] && ports.TryGetValue(projectId, out var found) ? found : "";
+
+        return parameter is "Visibility"
+            ? text.Length > 0 ? Visibility.Visible : Visibility.Collapsed
+            : text;
+    }
+
+    public object[] ConvertBack(object? value, Type[] targetTypes, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}

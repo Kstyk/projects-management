@@ -22,6 +22,9 @@ public sealed record PortEntry(
     string ProcessName,
     string? ProcessPath)
 {
+    /// <summary>Project the owning process belongs to, when it can be told (see <c>ProjectProcessMatcher</c>).</summary>
+    public int? ProjectId { get; init; }
+
     public bool IsIPv6 => LocalAddress.AddressFamily == AddressFamily.InterNetworkV6;
 
     /// <summary>UDP has no connection state, so every bound UDP port counts as listening.</summary>

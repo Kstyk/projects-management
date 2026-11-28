@@ -25,7 +25,25 @@ public sealed class LocalMachine(VirtualDesktopService virtualDesktops, IProject
 
     public Task ConnectAsync() => Task.CompletedTask;
 
-    public Task<IReadOnlyList<PortEntry>> GetPortsAsync() => Task.Run(PortScanner.GetPorts);
+    /// <summary>Ports, each tagged with the project its process belongs to (if any).</summary>
+    public async Task<IReadOnlyList<PortEntry>> GetPortsAsync()
+    {
+        var savedProjects = await projects.GetAllAsync();
+
+        return await Task.Run(() =>
+        {
+            var ports = PortScanner.GetPorts();
+            if (savedProjects.Count == 0)
+            {
+                return ports;
+            }
+
+            var projectByProcess = ProjectProcessMatcher.Match(ProcessTree.Snapshot(), savedProjects);
+            return (IReadOnlyList<PortEntry>)ports
+                .Select(port => projectByProcess.TryGetValue(port.ProcessId, out var projectId) ? port with { ProjectId = projectId } : port)
+                .ToList();
+        });
+    }
 
     public Task<KillResult> KillProcessAsync(int processId) => Task.Run(() => ProcessKiller.Kill(processId));
 
