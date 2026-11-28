@@ -12,6 +12,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ui:ThemesDictionary Theme="Dark" />
                 <ui:ControlsDictionary />
+                <ResourceDictionary Source="Themes/LinieStyles.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
             <converters:BoolToVisibilityConverter x:Key="BoolToVisibility" />
@@ -23,7 +24,6 @@
             <converters:MachineNameConverter x:Key="MachineName" />
             <converters:FileSizeConverter x:Key="FileSize" />
 
-            <FontFamily x:Key="MonospaceFont">Cascadia Mono, Consolas, Courier New</FontFamily>
 
             <!--  Each page view model is rendered by its view: MainWindow just shows the current view model.  -->
             <DataTemplate DataType="{x:Type viewModels:ProjectsViewModel}">

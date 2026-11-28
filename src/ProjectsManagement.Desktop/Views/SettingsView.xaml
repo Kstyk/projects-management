@@ -19,22 +19,37 @@
             <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
         <Style x:Key="Hint" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource Linie.Muted}" />
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
     </UserControl.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+        <StackPanel
+            MaxWidth="820"
+            HorizontalAlignment="Left"
+            Background="{DynamicResource Linie.Background}">
             <TextBlock
-                Margin="0,0,0,16"
-                FontSize="24"
-                FontWeight="SemiBold"
+                Margin="0,0,0,20"
+                Style="{StaticResource PageTitle}"
                 Text="{x:Static loc:Strings.Page_Settings}" />
 
+            <!--  Theme  -->
+            <Border Style="{StaticResource LinieSection}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_ThemeSection}" />
+                    <ComboBox
+                        Width="260"
+                        HorizontalAlignment="Left"
+                        DisplayMemberPath="Label"
+                        ItemsSource="{Binding ThemeOptions}"
+                        SelectedItem="{Binding SelectedTheme}" />
+                </StackPanel>
+            </Border>
+
             <!--  Language  -->
-            <ui:Card Margin="0,0,0,12" Padding="16">
+            <Border Style="{StaticResource LinieSection}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_LanguageSection}" />
                     <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Settings_LanguageHint}" />
@@ -45,10 +60,10 @@
                         ItemsSource="{Binding AvailableLanguages}"
                         SelectedItem="{Binding SelectedLanguage}" />
                 </StackPanel>
-            </ui:Card>
+            </Border>
 
             <!--  Background  -->
-            <ui:Card Margin="0,0,0,12" Padding="16">
+            <Border Style="{StaticResource LinieSection}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_BackgroundSection}" />
                     <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Settings_BackgroundHint}" />
@@ -58,10 +73,10 @@
                         IsChecked="{Binding RunInBackground}" />
                     <ui:ToggleSwitch Content="{x:Static loc:Strings.Settings_StartWithWindows}" IsChecked="{Binding StartWithWindows}" />
                 </StackPanel>
-            </ui:Card>
+            </Border>
 
             <!--  Tools  -->
-            <ui:Card Margin="0,0,0,12" Padding="16">
+            <Border Style="{StaticResource LinieSection}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_ToolsSection}" />
                     <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Settings_ToolsHint}" />
@@ -92,8 +107,8 @@
                                     <TextBlock
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
-                                        FontFamily="{StaticResource MonospaceFont}"
-                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                        FontFamily="{StaticResource CodeFont}"
+                                        Foreground="{DynamicResource Linie.Muted}"
                                         Text="{Binding Location}"
                                         TextTrimming="CharacterEllipsis"
                                         ToolTip="{Binding Location}" />
@@ -112,10 +127,10 @@
                         <ui:TextBox PlaceholderText="{Binding DetectedGitFolder}" Text="{Binding GitInstallFolder, UpdateSourceTrigger=PropertyChanged}" />
                     </DockPanel>
                 </StackPanel>
-            </ui:Card>
+            </Border>
 
             <!--  Updates  -->
-            <ui:Card Margin="0,0,0,12" Padding="16">
+            <Border Style="{StaticResource LinieSection}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_UpdatesSection}" />
                     <TextBlock Style="{StaticResource Hint}">
@@ -135,7 +150,7 @@
                         Content="{x:Static loc:Strings.Settings_CheckNow}"
                         Icon="{ui:SymbolIcon ArrowSync24}" />
                 </StackPanel>
-            </ui:Card>
+            </Border>
 
             <ui:Button
                 Margin="0,0,0,24"
@@ -145,7 +160,7 @@
                 Icon="{ui:SymbolIcon Save24}" />
 
             <!--  Data  -->
-            <ui:Card Margin="0,0,0,12" Padding="16">
+            <Border Style="{StaticResource LinieSection}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_DataSection}" />
                     <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Settings_DataHint}" />
@@ -166,16 +181,15 @@
                             Icon="{ui:SymbolIcon FolderOpen24}" />
                     </WrapPanel>
                     <TextBlock
-                        FontFamily="{StaticResource MonospaceFont}"
-                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        FontFamily="{StaticResource CodeFont}"
+                        Foreground="{DynamicResource Linie.Muted}"
                         Text="{Binding DataFolder}" />
                 </StackPanel>
-            </ui:Card>
+            </Border>
 
             <!--  Administrator  -->
-            <ui:Card
-                Margin="0,0,0,12"
-                Padding="16"
+            <Border
+                Style="{StaticResource LinieSection}"
                 Visibility="{Binding IsAdministrator, Converter={StaticResource InverseBoolToVisibility}}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_AdminSection}" />
@@ -185,7 +199,7 @@
                         Content="{x:Static loc:Strings.Settings_RestartAsAdmin}"
                         Icon="{ui:SymbolIcon ShieldKeyhole24}" />
                 </StackPanel>
-            </ui:Card>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

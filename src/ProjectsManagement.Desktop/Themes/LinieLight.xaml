@@ -1,0 +1,13 @@
+<!--
+    "Linie" palette, light variant. Swapped at runtime with LinieDark.xaml by ThemeService.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Linie.Background" Color="#ECEEF0" />
+    <SolidColorBrush x:Key="Linie.Panel" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Linie.Raised" Color="#F4F5F6" />
+    <SolidColorBrush x:Key="Linie.Rule" Color="#DADDE1" />
+    <SolidColorBrush x:Key="Linie.Text" Color="#15171A" />
+    <SolidColorBrush x:Key="Linie.Muted" Color="#5E666F" />
+    <SolidColorBrush x:Key="Linie.Danger" Color="#C9302C" />
+    <SolidColorBrush x:Key="Linie.Ok" Color="#1A7F37" />
+</ResourceDictionary>

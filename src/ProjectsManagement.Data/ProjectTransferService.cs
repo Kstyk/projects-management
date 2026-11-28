@@ -91,6 +91,8 @@ public sealed class ProjectTransferService(ProjectRepository repository)
             Notes = project.Notes,
             IsFavorite = project.IsFavorite,
             DefaultShell = project.DefaultShell,
+            Code = project.Code,
+            ColorIndex = project.ColorIndex,
             Commands = project.Commands.Select(command => new ExportedCommand
             {
                 Name = command.Name,
@@ -109,6 +111,8 @@ public sealed class ProjectTransferService(ProjectRepository repository)
         Notes = exported.Notes,
         IsFavorite = exported.IsFavorite,
         DefaultShell = exported.DefaultShell,
+        Code = exported.Code,
+        ColorIndex = exported.ColorIndex,
         Commands = (exported.Commands ?? [])
             .Where(command => !string.IsNullOrWhiteSpace(command.Name) && !string.IsNullOrWhiteSpace(command.CommandText))
             .Select((command, index) => new ProjectCommand
@@ -144,6 +148,10 @@ public sealed class ProjectTransferService(ProjectRepository repository)
         public bool IsFavorite { get; init; }
 
         public ShellKind DefaultShell { get; init; } = ShellKind.WindowsTerminal;
+
+        public string? Code { get; init; }
+
+        public int? ColorIndex { get; init; }
 
         public List<ExportedCommand>? Commands { get; init; }
     }

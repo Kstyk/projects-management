@@ -15,21 +15,152 @@
     MinHeight="560"
     d:DataContext="{d:DesignInstance Type=viewModels:MainViewModel}"
     ExtendsContentIntoTitleBar="True"
-    WindowBackdropType="Mica"
+    FontFamily="{StaticResource UiFont}"
+    WindowBackdropType="None"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
 
-    <Grid>
+    <ui:FluentWindow.Resources>
+        <!--  One stop of the route-map menu: a station on a vertical line, then the page name  -->
+        <Style x:Key="RouteStopStyle" TargetType="ListBoxItem">
+            <Setter Property="Height" Value="52" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <StackPanel Background="Transparent" Orientation="Horizontal">
+                            <!--  The outer ring in the window colour cuts the line around the current stop  -->
+                            <Ellipse
+                                x:Name="Station"
+                                Width="22"
+                                Height="22"
+                                Fill="{DynamicResource Linie.Background}"
+                                Stroke="{DynamicResource Linie.Rule}"
+                                StrokeThickness="4" />
+                            <TextBlock
+                                x:Name="StopName"
+                                Margin="14,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="15"
+                                Foreground="{DynamicResource Linie.Muted}"
+                                Text="{Binding Title}" />
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="StopName" Property="Foreground" Value="{DynamicResource Linie.Text}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Station" Property="Fill" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                                <Setter TargetName="Station" Property="Stroke" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                                <Setter TargetName="StopName" Property="Foreground" Value="{DynamicResource Linie.Text}" />
+                                <Setter TargetName="StopName" Property="FontWeight" Value="Bold" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </ui:FluentWindow.Resources>
+
+    <Grid Background="{DynamicResource Linie.Background}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
+        <!--  ============================================================ backdrop  -->
+        <!--  A faint route map in the bottom-right corner, fading out towards the content. Purely decorative.  -->
+        <Viewbox
+            Grid.Row="0"
+            Grid.RowSpan="3"
+            Width="760"
+            Height="480"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"
+            IsHitTestVisible="False">
+            <Canvas Width="760" Height="480">
+                <Canvas.OpacityMask>
+                    <LinearGradientBrush StartPoint="1,1" EndPoint="0.15,0.2">
+                        <GradientStop Offset="0" Color="White" />
+                        <GradientStop Offset="1" Color="Transparent" />
+                    </LinearGradientBrush>
+                </Canvas.OpacityMask>
+                <Canvas>
+                    <Canvas.RenderTransform>
+                        <TranslateTransform X="40" Y="90" />
+                    </Canvas.RenderTransform>
+                    <Canvas.Resources>
+                        <Style TargetType="Path">
+                            <Setter Property="StrokeThickness" Value="3" />
+                            <Setter Property="StrokeStartLineCap" Value="Round" />
+                            <Setter Property="StrokeEndLineCap" Value="Round" />
+                            <Setter Property="StrokeLineJoin" Value="Round" />
+                        </Style>
+                        <Style TargetType="Ellipse">
+                            <Setter Property="Width" Value="12" />
+                            <Setter Property="Height" Value="12" />
+                            <Setter Property="StrokeThickness" Value="2.5" />
+                            <Setter Property="Fill" Value="{DynamicResource Linie.Background}" />
+                        </Style>
+                    </Canvas.Resources>
+
+                    <Path Data="M760,210 H620 Q600,210 586,224 L440,370 Q426,384 426,404 V480" Stroke="{DynamicResource Linie.Rule}" />
+                    <Path Data="M280,480 V440 Q280,420 294,406 L400,300 Q414,286 434,286 H760" Stroke="{DynamicResource Linie.Rule}" />
+                    <Path Data="M760,350 H590 Q570,350 556,364 L470,450 Q456,464 456,480" Opacity="0.4" Stroke="#2E6FD8" />
+                    <Path Data="M760,130 H540 Q520,130 506,144 L350,300 Q336,314 316,314 H120" Opacity="0.55" Stroke="{DynamicResource AccentFillColorDefaultBrush}" />
+
+                    <Ellipse Canvas.Left="422" Canvas.Top="216" Opacity="0.55" Stroke="{DynamicResource AccentFillColorDefaultBrush}" />
+                    <Ellipse Canvas.Left="214" Canvas.Top="308" Opacity="0.55" Stroke="{DynamicResource AccentFillColorDefaultBrush}" />
+                    <Ellipse Canvas.Left="507" Canvas.Top="291" Stroke="{DynamicResource Linie.Rule}" />
+                    <Ellipse Canvas.Left="341" Canvas.Top="347" Stroke="{DynamicResource Linie.Rule}" />
+                    <Ellipse Canvas.Left="594" Canvas.Top="280" Stroke="{DynamicResource Linie.Rule}" />
+                    <Ellipse Canvas.Left="507" Canvas.Top="401" Opacity="0.4" Stroke="#2E6FD8" />
+                </Canvas>
+            </Canvas>
+        </Viewbox>
+
+        <!--  ============================================================ title bar  -->
         <ui:TitleBar Title="{Binding WindowTitle}" Grid.Row="0">
             <ui:TitleBar.Icon>
                 <ui:ImageIcon Source="pack://application:,,,/Assets/app.ico" />
             </ui:TitleBar.Icon>
+
+            <!--  Machine switcher, styled like the destination board of a bus: every page shows this machine  -->
+            <ui:TitleBar.TrailingContent>
+                <Border
+                    Margin="0,0,12,0"
+                    Padding="10,0,4,0"
+                    VerticalAlignment="Center"
+                    Background="{DynamicResource Linie.Panel}"
+                    BorderBrush="{DynamicResource Linie.Rule}"
+                    BorderThickness="1"
+                    CornerRadius="6">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Foreground="{DynamicResource Linie.Muted}"
+                            Text="{x:Static loc:Strings.Machines_Switcher}" />
+                        <ComboBox
+                            MinWidth="160"
+                            Padding="6,3"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            FontFamily="{StaticResource CodeFont}"
+                            FontSize="12"
+                            ItemsSource="{Binding Machines}"
+                            SelectedItem="{Binding SelectedMachine}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Converter={StaticResource MachineName}}" TextTrimming="CharacterEllipsis" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                </Border>
+            </ui:TitleBar.TrailingContent>
         </ui:TitleBar>
 
         <!--  Tray icon: double-click or "Open" shows the window; the app keeps running here in the background  -->
@@ -83,46 +214,31 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <DockPanel Grid.Column="0" Margin="8,0,0,12">
-                <!--  Machine switcher: every page shows the machine picked here  -->
-                <ComboBox
-                    Margin="0,0,0,8"
-                    DockPanel.Dock="Top"
-                    ItemsSource="{Binding Machines}"
-                    SelectedItem="{Binding SelectedMachine}"
-                    Visibility="{Binding HasRemoteMachines, Converter={StaticResource BoolToVisibility}}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Converter={StaticResource MachineName}}" TextTrimming="CharacterEllipsis" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
-
-                <!--  Side menu: selecting an item switches the page shown on the right  -->
+            <!--  ============================================================ route-map menu  -->
+            <!--  The line runs from the first station to the last; the grid is only as tall as the list.  -->
+            <Grid
+                Grid.Column="0"
+                Margin="28,16,0,0"
+                VerticalAlignment="Top">
+                <Rectangle
+                    Width="4"
+                    Margin="9,26,0,26"
+                    HorizontalAlignment="Left"
+                    Fill="{DynamicResource Linie.Rule}"
+                    RadiusX="2"
+                    RadiusY="2" />
                 <ListBox
                     Background="Transparent"
                     BorderThickness="0"
+                    ItemContainerStyle="{StaticResource RouteStopStyle}"
                     ItemsSource="{Binding Pages}"
-                    SelectedItem="{Binding CurrentPage}">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:PageViewModel}">
-                            <StackPanel Margin="4,6" Orientation="Horizontal">
-                                <ui:SymbolIcon FontSize="20" Symbol="{Binding Icon}" />
-                                <TextBlock
-                                    Margin="12,0,0,0"
-                                    VerticalAlignment="Center"
-                                    FontSize="14"
-                                    Text="{Binding Title}" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-            </DockPanel>
+                    SelectedItem="{Binding CurrentPage}" />
+            </Grid>
 
             <!--  The page view is picked by the DataTemplates in App.xaml  -->
             <ContentControl
                 Grid.Column="1"
-                Margin="16,0,16,16"
+                Margin="8,0,28,16"
                 Content="{Binding CurrentPage}"
                 Focusable="False" />
 

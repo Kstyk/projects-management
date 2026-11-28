@@ -27,17 +27,13 @@
                 Content="{x:Static loc:Strings.Common_Refresh}"
                 DockPanel.Dock="Right"
                 Icon="{ui:SymbolIcon ArrowSync24}" />
-            <TextBlock
-                VerticalAlignment="Center"
-                FontSize="24"
-                FontWeight="SemiBold"
-                Text="{x:Static loc:Strings.Page_Sessions}" />
+            <TextBlock Style="{StaticResource PageTitle}" Text="{x:Static loc:Strings.Page_Sessions}" />
         </DockPanel>
 
         <TextBlock
             Grid.Row="1"
             Margin="0,0,0,12"
-            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Foreground="{DynamicResource Linie.Muted}"
             Text="{x:Static loc:Strings.Sessions_AdministratorHint}"
             TextWrapping="Wrap"
             Visibility="{Binding ShowAdministratorHint, Converter={StaticResource BoolToVisibility}}" />
@@ -52,6 +48,9 @@
             <!--  ============================================================ sessions  -->
             <ListBox
                 Grid.Column="0"
+                Background="Transparent"
+                BorderThickness="0"
+                ItemContainerStyle="{StaticResource LinieRow}"
                 ItemsSource="{Binding Sessions}"
                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                 SelectedItem="{Binding SelectedSession}">
@@ -61,7 +60,7 @@
                             <TextBlock FontWeight="SemiBold" Text="{Binding UserLabel}" />
                             <TextBlock
                                 FontSize="12"
-                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                Foreground="{DynamicResource Linie.Muted}"
                                 Text="{Binding Details}"
                                 TextWrapping="Wrap" />
                             <StackPanel
@@ -70,25 +69,21 @@
                                 Visibility="{Binding CanAct, Converter={StaticResource BoolToVisibility}}">
                                 <ui:Button
                                     Margin="0,0,6,0"
-                                    Padding="8,4"
                                     Command="{Binding DataContext.SendMessageCommand, ElementName=Root}"
                                     CommandParameter="{Binding}"
-                                    Icon="{ui:SymbolIcon Chat24}"
-                                    ToolTip="{x:Static loc:Strings.Sessions_MessageTitle}" />
+                                    Content="{x:Static loc:Strings.Sessions_MessageShort}"
+                                    Style="{StaticResource QuietButton}" />
                                 <ui:Button
                                     Margin="0,0,6,0"
-                                    Padding="8,4"
                                     Command="{Binding DataContext.DisconnectCommand, ElementName=Root}"
                                     CommandParameter="{Binding}"
-                                    Icon="{ui:SymbolIcon PlugDisconnected24}"
-                                    ToolTip="{x:Static loc:Strings.Sessions_Disconnect}" />
+                                    Content="{x:Static loc:Strings.Sessions_Disconnect}"
+                                    Style="{StaticResource QuietButton}" />
                                 <ui:Button
-                                    Padding="8,4"
-                                    Appearance="Danger"
                                     Command="{Binding DataContext.LogOffCommand, ElementName=Root}"
                                     CommandParameter="{Binding}"
-                                    Icon="{ui:SymbolIcon SignOut24}"
-                                    ToolTip="{x:Static loc:Strings.Sessions_LogOff}" />
+                                    Content="{x:Static loc:Strings.Sessions_LogOff}"
+                                    Style="{StaticResource DangerTextButton}" />
                             </StackPanel>
                         </StackPanel>
                     </DataTemplate>
@@ -107,7 +102,7 @@
                         Margin="12,0,0,0"
                         VerticalAlignment="Center"
                         DockPanel.Dock="Right"
-                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Foreground="{DynamicResource Linie.Muted}"
                         Text="{Binding ProcessSummary}" />
                     <ui:TextBox
                         Icon="{ui:SymbolIcon Search24}"
@@ -117,28 +112,26 @@
 
                 <DataGrid
                     Grid.Row="1"
-                    AutoGenerateColumns="False"
-                    CanUserAddRows="False"
-                    CanUserDeleteRows="False"
-                    GridLinesVisibility="None"
-                    HeadersVisibility="Column"
-                    IsReadOnly="True"
                     ItemsSource="{Binding VisibleProcesses}"
-                    SelectionMode="Single">
+                    Style="{StaticResource LinieGrid}">
                     <DataGrid.Columns>
                         <DataGridTextColumn
+                            ElementStyle="{StaticResource CellText}"
                             Width="2*"
                             Binding="{Binding Name}"
                             Header="{x:Static loc:Strings.Common_Process}" />
                         <DataGridTextColumn
+                            ElementStyle="{StaticResource CellText}"
                             Width="70"
                             Binding="{Binding ProcessId}"
                             Header="{x:Static loc:Strings.Common_Pid}" />
                         <DataGridTextColumn
+                            ElementStyle="{StaticResource CellText}"
                             Width="2*"
                             Binding="{Binding UserName}"
                             Header="{x:Static loc:Strings.Sessions_ColumnUser}" />
                         <DataGridTextColumn
+                            ElementStyle="{StaticResource CellText}"
                             Width="110"
                             Binding="{Binding WorkingSetBytes, Converter={StaticResource FileSize}}"
                             Header="{x:Static loc:Strings.Sessions_ColumnMemory}"
@@ -147,12 +140,10 @@
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate DataType="{x:Type sessions:SessionProcess}">
                                     <ui:Button
-                                        Padding="6"
-                                        Appearance="Danger"
                                         Command="{Binding DataContext.KillProcessCommand, ElementName=Root}"
                                         CommandParameter="{Binding}"
-                                        Icon="{ui:SymbolIcon DismissCircle24}"
-                                        ToolTip="{x:Static loc:Strings.Windows_Kill}" />
+                                        Content="{x:Static loc:Strings.Common_Kill}"
+                                        Style="{StaticResource DangerTextButton}" />
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>

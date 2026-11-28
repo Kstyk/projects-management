@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.Ports;
+using ProjectsManagement.Core.Projects;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Desktop.Localization;
 using ProjectsManagement.Desktop.Services;
@@ -17,6 +18,7 @@ public partial class PortsViewModel : PageViewModel
     private readonly MachineContext _machines;
     private readonly DispatcherTimer _autoRefreshTimer = new() { Interval = TimeSpan.FromSeconds(3) };
     private IReadOnlyList<PortEntry> _allPorts = [];
+    private Dictionary<int, Project> _projectsById = [];
     private bool _isRefreshing;
 
     public PortsViewModel(MachineContext machines, DialogService dialogs, Notifier notifier)
@@ -34,7 +36,7 @@ public partial class PortsViewModel : PageViewModel
     public override MachineCapabilities RequiredCapability => MachineCapabilities.Ports;
 
     [ObservableProperty]
-    public partial IReadOnlyList<PortEntry> VisiblePorts { get; set; } = [];
+    public partial IReadOnlyList<PortRow> VisiblePorts { get; set; } = [];
 
     [ObservableProperty]
     public partial string SearchText { get; set; } = "";
@@ -75,7 +77,11 @@ public partial class PortsViewModel : PageViewModel
         _isRefreshing = true;
         try
         {
-            _allPorts = await _machines.Current.GetPortsAsync();
+            var machine = _machines.Current;
+            _allPorts = await machine.GetPortsAsync();
+            _projectsById = machine.Supports(MachineCapabilities.Projects)
+                ? (await machine.GetProjectsAsync()).ToDictionary(project => project.Id)
+                : [];
             ApplyFilter();
         }
         catch (Exception ex)
@@ -89,8 +95,9 @@ public partial class PortsViewModel : PageViewModel
     }
 
     [RelayCommand]
-    private async Task KillProcessAsync(PortEntry port)
+    private async Task KillProcessAsync(PortRow row)
     {
+        var port = row.Port;
         var confirmed = await _dialogs.ConfirmAsync(
             Strings.Common_KillProcessTitle,
             Strings.FormatPorts_KillMessage(port.ProcessName, port.ProcessId, port.LocalPort),
@@ -116,8 +123,8 @@ public partial class PortsViewModel : PageViewModel
     }
 
     [RelayCommand]
-    private void OpenInBrowser(PortEntry port) =>
-        _notifier.Try(() => ShellLauncher.OpenUrl($"http://{_machines.Current.HostAddress}:{port.LocalPort}"));
+    private void OpenInBrowser(PortRow row) =>
+        _notifier.Try(() => ShellLauncher.OpenUrl($"http://{_machines.Current.HostAddress}:{row.Port.LocalPort}"));
 
     private void ApplyFilter()
     {
@@ -125,12 +132,20 @@ public partial class PortsViewModel : PageViewModel
 
         VisiblePorts = _allPorts
             .Where(port => !ListeningOnly || port.IsListening)
-            .Where(port => search.Length == 0
-                || port.LocalPort.ToString().StartsWith(search, StringComparison.Ordinal)
-                || port.ProcessId.ToString() == search
-                || port.ProcessName.Contains(search, StringComparison.OrdinalIgnoreCase))
+            .Select(port => new PortRow(port, port.ProjectId is { } id ? _projectsById.GetValueOrDefault(id) : null))
+            .Where(row => search.Length == 0
+                || row.Port.LocalPort.ToString().StartsWith(search, StringComparison.Ordinal)
+                || row.Port.ProcessId.ToString() == search
+                || row.Port.ProcessName.Contains(search, StringComparison.OrdinalIgnoreCase)
+                || (row.Project is { } project
+                    && (project.LineCode.Equals(search, StringComparison.OrdinalIgnoreCase)
+                        || project.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase))))
+            .OrderBy(row => row.Project is null) // your own projects first; stable, so ports stay in order
             .ToList();
 
         Summary = Strings.FormatPorts_Summary(VisiblePorts.Count, _allPorts.Count);
     }
 }
+
+/// <summary>A port with the project its process belongs to (if any), for the table.</summary>
+public sealed record PortRow(PortEntry Port, Project? Project);

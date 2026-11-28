@@ -16,6 +16,7 @@ public partial class SettingsViewModel(
     ProjectTransferService transfer,
     UpdateService updates,
     DialogService dialogs,
+    AppThemeService theme,
     Notifier notifier) : PageViewModel
 {
     public override string Title => Strings.Page_Settings;
@@ -31,6 +32,16 @@ public partial class SettingsViewModel(
     public bool IsInstalled => updates.IsInstalled;
 
     public IReadOnlyList<LanguageOption> AvailableLanguages => Languages.All;
+
+    public IReadOnlyList<ThemeOption> ThemeOptions { get; } =
+    [
+        new(ThemePreference.System, Strings.Theme_System),
+        new(ThemePreference.Dark, Strings.Theme_Dark),
+        new(ThemePreference.Light, Strings.Theme_Light),
+    ];
+
+    [ObservableProperty]
+    public partial ThemeOption? SelectedTheme { get; set; }
 
     [ObservableProperty]
     public partial LanguageOption? SelectedLanguage { get; set; }
@@ -63,11 +74,24 @@ public partial class SettingsViewModel(
         CheckForUpdatesOnStartup = settings.Current.CheckForUpdatesOnStartup;
         RunInBackground = settings.Current.RunInBackground;
         StartWithWindows = StartupRegistration.IsEnabled;
+        SelectedTheme = ThemeOptions.First(option => option.Preference == settings.Current.Theme);
         SelectedLanguage = Languages.All.FirstOrDefault(language => language.CultureName == settings.Current.Language)
             ?? Languages.All[0];
 
         RefreshDetectedTools();
         return Task.CompletedTask;
+    }
+
+    /// <summary>The theme changes and is saved right away: unlike the language, it needs no restart.</summary>
+    partial void OnSelectedThemeChanged(ThemeOption? value)
+    {
+        if (value is null || value.Preference == settings.Current.Theme)
+        {
+            return;
+        }
+
+        theme.Apply(value.Preference);
+        _ = notifier.TryAsync(() => settings.SaveAsync(settings.Current with { Theme = value.Preference }));
     }
 
     // Starting hidden with Windows only makes sense if closing the window keeps the app running.
@@ -245,3 +269,6 @@ public sealed record DetectedTool(string Name, string? Path)
 
     public string Location => IsFound ? Path! : Strings.Common_NotFound;
 }
+
+/// <summary>An entry of the theme picker.</summary>
+public sealed record ThemeOption(ThemePreference Preference, string Label);

@@ -20,28 +20,18 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <DockPanel Grid.Row="0" Margin="0,0,0,12">
-            <TextBlock
-                Margin="12,0,0,0"
-                VerticalAlignment="Center"
-                DockPanel.Dock="Right"
-                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                Text="{Binding Summary}" />
-            <TextBlock
-                VerticalAlignment="Center"
-                FontSize="24"
-                FontWeight="SemiBold"
-                Text="{x:Static loc:Strings.Windows_Title}" />
-        </DockPanel>
+        <StackPanel Grid.Row="0">
+            <TextBlock Style="{StaticResource PageTitle}" Text="{x:Static loc:Strings.Windows_Title}" />
+            <TextBlock Style="{StaticResource Lede}" Text="{Binding Summary}" />
+        </StackPanel>
 
         <!--  Toolbar: search, desktop filter, refresh  -->
-        <DockPanel Grid.Row="1" Margin="0,0,0,12">
+        <DockPanel Grid.Row="1" Margin="0,0,0,14">
             <ui:Button
                 Margin="12,0,0,0"
                 Command="{Binding RefreshCommand}"
                 Content="{x:Static loc:Strings.Common_Refresh}"
-                DockPanel.Dock="Right"
-                Icon="{ui:SymbolIcon ArrowSync24}" />
+                DockPanel.Dock="Right" />
             <ComboBox
                 Width="200"
                 Margin="12,0,0,0"
@@ -58,14 +48,8 @@
 
         <DataGrid
             Grid.Row="2"
-            AutoGenerateColumns="False"
-            CanUserAddRows="False"
-            CanUserDeleteRows="False"
-            GridLinesVisibility="None"
-            HeadersVisibility="Column"
-            IsReadOnly="True"
             ItemsSource="{Binding VisibleWindows}"
-            SelectionMode="Single">
+            Style="{StaticResource LinieGrid}">
             <DataGrid.Columns>
                 <DataGridTemplateColumn
                     Width="4*"
@@ -74,9 +58,8 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
                             <TextBlock
-                                VerticalAlignment="Center"
+                                Style="{StaticResource CellText}"
                                 Text="{Binding Window.Title}"
-                                TextTrimming="CharacterEllipsis"
                                 ToolTip="{Binding Window.Title}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
@@ -88,17 +71,22 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
                             <TextBlock
-                                VerticalAlignment="Center"
+                                Style="{StaticResource CellText}"
                                 Text="{Binding Window.ProcessName}"
-                                TextTrimming="CharacterEllipsis"
                                 ToolTip="{Binding Window.ProcessPath, TargetNullValue={x:Static loc:Strings.Windows_PathUnavailable}}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTextColumn
-                    Width="70"
-                    Binding="{Binding Window.ProcessId}"
-                    Header="{x:Static loc:Strings.Common_Pid}" />
+                <DataGridTemplateColumn
+                    Width="80"
+                    Header="{x:Static loc:Strings.Common_Pid}"
+                    SortMemberPath="Window.ProcessId">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
+                            <TextBlock Style="{StaticResource CellCode}" Text="{Binding Window.ProcessId}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
 
                 <!--  Picking another desktop here moves the window there  -->
                 <DataGridTemplateColumn
@@ -118,45 +106,41 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
 
-                <DataGridTemplateColumn Width="Auto">
+                <!--  Main actions as text; the rarely used ones as small icons with a tooltip  -->
+                <DataGridTemplateColumn Width="300">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
-                            <StackPanel Orientation="Horizontal">
+                            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
                                 <ui:Button
-                                    Margin="0,0,6,0"
-                                    Padding="6"
                                     Command="{Binding DataContext.GoToDesktopCommand, ElementName=Root}"
                                     CommandParameter="{Binding}"
                                     Icon="{ui:SymbolIcon DesktopArrowRight24}"
+                                    Style="{StaticResource QuietButton}"
                                     ToolTip="{x:Static loc:Strings.Windows_GoToDesktop}"
                                     Visibility="{Binding IsOnOtherDesktop, Converter={StaticResource BoolToVisibilityKeepSpace}}" />
                                 <ui:Button
-                                    Margin="0,0,6,0"
-                                    Padding="6"
-                                    Command="{Binding DataContext.FocusCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Icon="{ui:SymbolIcon Open24}"
-                                    ToolTip="{x:Static loc:Strings.Windows_Focus}" />
-                                <ui:Button
-                                    Margin="0,0,6,0"
-                                    Padding="6"
                                     Command="{Binding DataContext.MinimizeCommand, ElementName=Root}"
                                     CommandParameter="{Binding}"
                                     Icon="{ui:SymbolIcon ArrowMinimize24}"
+                                    Style="{StaticResource QuietButton}"
                                     ToolTip="{x:Static loc:Strings.Windows_Minimize}" />
                                 <ui:Button
-                                    Margin="0,0,6,0"
-                                    Padding="6"
+                                    Command="{Binding DataContext.FocusCommand, ElementName=Root}"
+                                    CommandParameter="{Binding}"
+                                    Content="{x:Static loc:Strings.Windows_Show}"
+                                    Style="{StaticResource QuietButton}"
+                                    ToolTip="{x:Static loc:Strings.Windows_Focus}" />
+                                <ui:Button
                                     Command="{Binding DataContext.CloseWindowCommand, ElementName=Root}"
                                     CommandParameter="{Binding}"
-                                    Icon="{ui:SymbolIcon Dismiss24}"
+                                    Content="{x:Static loc:Strings.Windows_CloseShort}"
+                                    Style="{StaticResource QuietButton}"
                                     ToolTip="{x:Static loc:Strings.Windows_Close}" />
                                 <ui:Button
-                                    Padding="6"
-                                    Appearance="Danger"
                                     Command="{Binding DataContext.KillProcessCommand, ElementName=Root}"
                                     CommandParameter="{Binding}"
-                                    Icon="{ui:SymbolIcon DismissCircle24}"
+                                    Content="{x:Static loc:Strings.Common_Kill}"
+                                    Style="{StaticResource DangerTextButton}"
                                     ToolTip="{x:Static loc:Strings.Windows_Kill}" />
                             </StackPanel>
                         </DataTemplate>

@@ -50,6 +50,7 @@ public partial class App : Application
 
             // Before any window exists: views read their texts once, when they are created.
             Languages.Apply(_services.GetRequiredService<SettingsStore>().Current.Language);
+            _services.GetRequiredService<AppThemeService>().Apply(_services.GetRequiredService<SettingsStore>().Current.Theme);
 
             var mainWindow = _services.GetRequiredService<MainWindow>();
             MainWindow = mainWindow;
@@ -138,6 +139,7 @@ public partial class App : Application
         services.AddSingleton<ISnackbarService, SnackbarService>();
         services.AddSingleton<Notifier>();
         services.AddSingleton<DialogService>();
+        services.AddSingleton<AppThemeService>();
 
         // Pages and window
         services.AddSingleton<ProjectsViewModel>();

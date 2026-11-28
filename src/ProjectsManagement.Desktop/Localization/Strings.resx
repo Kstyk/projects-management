@@ -105,6 +105,15 @@
 
 The folder on disk is not touched.</value></data>
   <data name="Projects_RemoveButton" xml:space="preserve"><value>Remove</value></data>
+  <data name="Projects_RemoveManyMessage" xml:space="preserve"><value>Remove the selected projects ({0}) from the list?
+
+{1}
+
+The folders on disk are not touched.</value></data>
+  <data name="Projects_SelectedCount" xml:space="preserve"><value>Selected: {0}</value></data>
+  <data name="Projects_RemoveSelected" xml:space="preserve"><value>Remove selected from list</value></data>
+  <data name="Projects_ClearSelection" xml:space="preserve"><value>Clear</value></data>
+  <data name="Projects_MultiSelectHint" xml:space="preserve"><value>Ctrl+click or Shift+click selects several projects</value></data>
   <data name="Commands_DeleteTitle" xml:space="preserve"><value>Delete command</value></data>
   <data name="Commands_DeleteMessage" xml:space="preserve"><value>Delete "{0}"?</value></data>
 
@@ -112,9 +121,12 @@ The folder on disk is not touched.</value></data>
   <data name="Ports_Summary" xml:space="preserve"><value>{0} of {1} sockets</value></data>
   <data name="Ports_ListeningOnly" xml:space="preserve"><value>Listening only</value></data>
   <data name="Ports_AutoRefresh" xml:space="preserve"><value>Auto-refresh</value></data>
-  <data name="Ports_SearchPlaceholder" xml:space="preserve"><value>Port, PID or process name</value></data>
+  <data name="Ports_SearchPlaceholder" xml:space="preserve"><value>Port, PID, process or project</value></data>
   <data name="Ports_ColumnProtocol" xml:space="preserve"><value>Protocol</value></data>
   <data name="Ports_ColumnPort" xml:space="preserve"><value>Port</value></data>
+  <data name="Ports_ColumnProject" xml:space="preserve"><value>Project</value></data>
+  <data name="Projects_RunningTooltip" xml:space="preserve"><value>Running: its processes listen on these ports</value></data>
+  <data name="Projects_RunningOnPorts" xml:space="preserve"><value>Running on port</value></data>
   <data name="Ports_ColumnLocal" xml:space="preserve"><value>Local address</value></data>
   <data name="Ports_ColumnRemote" xml:space="preserve"><value>Remote address</value></data>
   <data name="Ports_ColumnState" xml:space="preserve"><value>State</value></data>
@@ -246,6 +258,28 @@ All windows of this program close immediately and unsaved work is lost. Use "Clo
   <data name="Duration_HoursMinutes" xml:space="preserve"><value>{0} h {1} min</value></data>
   <data name="Duration_DaysHours" xml:space="preserve"><value>{0} d {1} h</value></data>
   <data name="Error_AccessDenied" xml:space="preserve"><value>Access denied. This needs administrator rights on that computer.</value></data>
+
+  <data name="Settings_ThemeSection" xml:space="preserve"><value>Theme</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Light</value></data>
+
+  <data name="Machines_Switcher" xml:space="preserve"><value>Computer</value></data>
+
+  <data name="Projects_Summary" xml:space="preserve"><value>{0} projects</value></data>
+  <data name="Projects_SearchShort" xml:space="preserve"><value>Search projects or tags</value></data>
+  <data name="Projects_OtherShell" xml:space="preserve"><value>Other shell</value></data>
+  <data name="Projects_Favorite" xml:space="preserve"><value>Favorite</value></data>
+  <data name="ProjectEditor_Line" xml:space="preserve"><value>Line</value></data>
+  <data name="ProjectEditor_LineHint" xml:space="preserve"><value>A short code and a colour, shown next to the project everywhere. Leave the code empty to generate it from the name.</value></data>
+  <data name="Validation_LineCode" xml:space="preserve"><value>The line code has up to 4 letters or digits.</value></data>
+
+  <data name="Ports_OpenShort" xml:space="preserve"><value>Open</value></data>
+
+  <data name="Windows_Show" xml:space="preserve"><value>Show</value></data>
+  <data name="Windows_CloseShort" xml:space="preserve"><value>Close</value></data>
+
+  <data name="Sessions_MessageShort" xml:space="preserve"><value>Message</value></data>
 
   <!-- Background and tray -->
   <data name="Tray_Open" xml:space="preserve"><value>Open</value></data>

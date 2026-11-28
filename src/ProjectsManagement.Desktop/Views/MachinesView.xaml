@@ -21,7 +21,7 @@
             <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
         <Style x:Key="Hint" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource Linie.Muted}" />
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
@@ -34,36 +34,37 @@
     </UserControl.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+        <StackPanel
+            MaxWidth="820"
+            HorizontalAlignment="Left"
+            Background="{DynamicResource Linie.Background}">
             <TextBlock
-                Margin="0,0,0,16"
-                FontSize="24"
-                FontWeight="SemiBold"
+                Margin="0,0,0,20"
+                Style="{StaticResource PageTitle}"
                 Text="{x:Static loc:Strings.Page_Machines}" />
 
             <!--  ============================================================ other computers  -->
-            <ui:Card Margin="0,0,0,12" Padding="16">
+            <Border Style="{StaticResource LinieSection}">
                 <StackPanel>
-                    <DockPanel>
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                            <ui:Button
-                                Margin="0,0,6,0"
-                                Command="{Binding AddServerCommand}"
-                                Content="{x:Static loc:Strings.Machines_AddServer}"
-                                Icon="{ui:SymbolIcon Server24}"
-                                ToolTip="{x:Static loc:Strings.Machines_AddServerHint}" />
-                            <ui:Button
-                                Appearance="Primary"
-                                Command="{Binding AddMachineCommand}"
-                                Content="{x:Static loc:Strings.Machines_Add}"
-                                Icon="{ui:SymbolIcon Add24}" />
-                        </StackPanel>
-                        <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Machines_OtherSection}" />
-                    </DockPanel>
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Machines_OtherSection}" />
                     <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Machines_OtherHint}" />
+                    <!--  Below the description, so the buttons never cover it in a narrow window  -->
+                    <StackPanel Margin="0,4,0,14" Orientation="Horizontal">
+                        <ui:Button
+                            Appearance="Primary"
+                            Command="{Binding AddMachineCommand}"
+                            Content="{x:Static loc:Strings.Machines_Add}"
+                            Icon="{ui:SymbolIcon Add24}" />
+                        <ui:Button
+                            Margin="8,0,0,0"
+                            Command="{Binding AddServerCommand}"
+                            Content="{x:Static loc:Strings.Machines_AddServer}"
+                            Icon="{ui:SymbolIcon Server24}"
+                            ToolTip="{x:Static loc:Strings.Machines_AddServerHint}" />
+                    </StackPanel>
 
                     <TextBlock
-                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Foreground="{DynamicResource Linie.Muted}"
                         Text="{x:Static loc:Strings.Machines_None}"
                         Visibility="{Binding HasNoRemoteMachines, Converter={StaticResource BoolToVisibility}}" />
 
@@ -88,11 +89,11 @@
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock FontWeight="SemiBold">
                                                 <Run Text="{Binding Machine.DisplayName, Mode=OneWay}" />
-                                                <Run Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Kind, Mode=OneWay, StringFormat='  ·  {0}'}" />
+                                                <Run Foreground="{DynamicResource Linie.Muted}" Text="{Binding Kind, Mode=OneWay, StringFormat='  ·  {0}'}" />
                                             </TextBlock>
                                             <TextBlock
-                                                FontFamily="{StaticResource MonospaceFont}"
-                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                FontFamily="{StaticResource CodeFont}"
+                                                Foreground="{DynamicResource Linie.Muted}"
                                                 Text="{Binding Address}" />
                                         </StackPanel>
                                     </DockPanel>
@@ -101,10 +102,10 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </StackPanel>
-            </ui:Card>
+            </Border>
 
             <!--  ============================================================ this computer as agent  -->
-            <ui:Card Margin="0,0,0,12" Padding="16">
+            <Border Style="{StaticResource LinieSection}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Machines_AgentSection}" />
                     <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Machines_AgentHint}" />
@@ -142,7 +143,7 @@
                                 <DataTemplate>
                                     <TextBlock
                                         Margin="12,0,0,2"
-                                        FontFamily="{StaticResource MonospaceFont}"
+                                        FontFamily="{StaticResource CodeFont}"
                                         Text="{Binding}" />
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -171,11 +172,11 @@
                             Visibility="{Binding PairingCode, Converter={StaticResource NotNullToVisibility}}">
                             <StackPanel>
                                 <TextBlock
-                                    FontFamily="{StaticResource MonospaceFont}"
+                                    FontFamily="{StaticResource CodeFont}"
                                     FontSize="36"
                                     FontWeight="SemiBold"
                                     Text="{Binding PairingCode}" />
-                                <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding PairingCodeHint}" />
+                                <TextBlock Foreground="{DynamicResource Linie.Muted}" Text="{Binding PairingCodeHint}" />
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -186,7 +187,7 @@
                         FontWeight="SemiBold"
                         Text="{x:Static loc:Strings.Machines_PairedDevices}" />
                     <TextBlock
-                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                        Foreground="{DynamicResource Linie.Muted}"
                         Text="{x:Static loc:Strings.Machines_NoDevices}"
                         Visibility="{Binding HasNoPairedDevices, Converter={StaticResource BoolToVisibility}}" />
                     <ItemsControl ItemsSource="{Binding PairedDevices}">
@@ -202,7 +203,7 @@
                                             DockPanel.Dock="Right" />
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock FontWeight="SemiBold" Text="{Binding Name}" />
-                                            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Details}" />
+                                            <TextBlock Foreground="{DynamicResource Linie.Muted}" Text="{Binding Details}" />
                                         </StackPanel>
                                     </DockPanel>
                                 </Border>
@@ -210,7 +211,7 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </StackPanel>
-            </ui:Card>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

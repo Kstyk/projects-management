@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
+using System.Windows.Media;
 using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Desktop.Localization;
@@ -79,5 +80,61 @@ public sealed class FileSizeConverter : IValueConverter
     }
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+/// <summary>"#1F8A70" → a brush. Brushes are cached and frozen, there are only a few colours.</summary>
+public sealed class HexToBrushConverter : IValueConverter
+{
+    private static readonly Dictionary<string, SolidColorBrush> Cache = [];
+
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value is not string hex)
+        {
+            return Brushes.Transparent;
+        }
+
+        if (!Cache.TryGetValue(hex, out var brush))
+        {
+            brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
+            brush.Freeze();
+            Cache[hex] = brush;
+        }
+
+        return brush;
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+/// <summary>Section labels are written in normal case in the translations and shown in capitals.</summary>
+public sealed class UpperCaseConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value?.ToString()?.ToUpper(culture) ?? "";
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+/// <summary>
+/// Looks up the listening ports of a project: values are the project id and
+/// <c>ProjectsViewModel.ListeningPorts</c>; the result is e.g. "3000 · 5173", or "" when nothing runs.
+/// With <c>ConverterParameter=Visibility</c> it answers whether anything runs instead.
+/// </summary>
+public sealed class ProjectPortsConverter : IMultiValueConverter
+{
+    public object Convert(object?[] values, Type targetType, object? parameter, CultureInfo culture)
+    {
+        var text = values is [int projectId, IReadOnlyDictionary<int, string> ports] && ports.TryGetValue(projectId, out var found) ? found : "";
+
+        return parameter is "Visibility"
+            ? text.Length > 0 ? Visibility.Visible : Visibility.Collapsed
+            : text;
+    }
+
+    public object[] ConvertBack(object? value, Type[] targetTypes, object? parameter, CultureInfo culture) =>
         throw new NotSupportedException();
 }

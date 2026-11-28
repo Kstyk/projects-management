@@ -15,6 +15,9 @@
     <ApplicationDefinition Remove="App.xaml" />
     <Page Include="App.xaml" />
     <Resource Include="Assets\app.ico" />
+    <!-- Overpass (UI) and Martian Mono (code, numbers). Licenses are next to the files. -->
+    <Resource Include="Assets\Fonts\*.otf" />
+    <Resource Include="Assets\Fonts\*.ttf" />
   </ItemGroup>
 
   <ItemGroup>

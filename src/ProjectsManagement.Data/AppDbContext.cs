@@ -49,6 +49,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<Project>(project =>
         {
             project.Property(p => p.Name).HasMaxLength(200);
+            project.Property(p => p.Code).HasMaxLength(ProjectLine.MaxCodeLength);
             project.Property(p => p.Path).HasMaxLength(1024);
 
             // Windows paths are case-insensitive, so the uniqueness check must be too.
