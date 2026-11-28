@@ -6,6 +6,7 @@ using ProjectsManagement.Core.Projects;
 using ProjectsManagement.Core.Sessions;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Data;
+using ProjectsManagement.Desktop.Services;
 using ProjectsManagement.Remote;
 using ProjectsManagement.Remote.Servers;
 
@@ -47,6 +48,7 @@ public static class Describe
         System.Text.Json.JsonException or System.IO.InvalidDataException => Strings.Settings_ImportInvalidFile,
         MachineUnreachableException unreachable => Strings.FormatError_MachineUnreachable(unreachable.MachineName),
         MachineAccessRevokedException revoked => Strings.FormatError_MachineRevoked(revoked.MachineName),
+        ServerNotTrustedException notTrusted => Strings.FormatError_ServerNotTrusted(notTrusted.ServerName, WinRmTrustedHosts.ManualCommand(notTrusted.HostName)),
         ServerUnreachableException server => Strings.FormatError_ServerUnreachable(server.ServerName, server.Protocol, server.InnerException?.Message),
         PairingRejectedException => Strings.Error_PairingRejected,
         ProjectNotFoundException => Strings.Error_ProjectNotFound,

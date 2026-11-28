@@ -127,7 +127,20 @@ public partial class MachinesViewModel : PageViewModel
 
         await _notifier.TryAsync(async () =>
         {
-            var server = await _machines.AddServerAsync(form.HostName.Trim(), form.Protocol, form.Credential);
+            IMachine server;
+            try
+            {
+                server = await _machines.AddServerAsync(form.HostName.Trim(), form.Protocol, form.Credential);
+            }
+            catch (ServerNotTrustedException notTrusted)
+            {
+                if (!await TrustServerAsync(notTrusted))
+                {
+                    return;
+                }
+
+                server = await _machines.AddServerAsync(form.HostName.Trim(), form.Protocol, form.Credential);
+            }
 
             RefreshRemoteMachines();
             _notifier.Success(Strings.FormatMachines_ServerAdded(server.DisplayName));
@@ -139,9 +152,47 @@ public partial class MachinesViewModel : PageViewModel
     {
         await _notifier.TryAsync(async () =>
         {
-            await _machines.SelectAsync(machine);
+            try
+            {
+                await _machines.SelectAsync(machine);
+            }
+            catch (ServerNotTrustedException notTrusted)
+            {
+                if (!await TrustServerAsync(notTrusted))
+                {
+                    return;
+                }
+
+                await _machines.SelectAsync(machine);
+            }
+
             _notifier.Success(Strings.FormatMachines_Switched(machine.DisplayName));
         });
+    }
+
+    /// <summary>
+    /// Offers to add the server to WinRM TrustedHosts, which Windows needs before it connects with a
+    /// password to a server outside a domain. Returns <c>true</c> when it was added and is worth retrying.
+    /// </summary>
+    private async Task<bool> TrustServerAsync(ServerNotTrustedException notTrusted)
+    {
+        var confirmed = await _dialogs.ConfirmAsync(
+            Strings.Servers_NotTrustedTitle,
+            Strings.FormatServers_NotTrustedMessage(notTrusted.HostName),
+            Strings.Servers_TrustButton);
+
+        if (!confirmed)
+        {
+            return false;
+        }
+
+        if (!WinRmTrustedHosts.Add(notTrusted.HostName))
+        {
+            _notifier.Error(Strings.FormatServers_TrustFailed(WinRmTrustedHosts.ManualCommand(notTrusted.HostName)));
+            return false;
+        }
+
+        return true;
     }
 
     [RelayCommand]

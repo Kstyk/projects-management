@@ -230,6 +230,15 @@ Wszystkie okna tego programu zamkną się natychmiast, a niezapisana praca przep
   <data name="AddServer_SetupHint" xml:space="preserve"><value>WinRM wymaga jednorazowego uruchomienia „winrm quickconfig” na serwerze jako administrator. Sesje wymagają też, by serwer zezwalał na zdalne wywołania usług terminalowych. Hasło jest zapisywane w postaci zaszyfrowanej dla Twojego konta Windows.</value></data>
   <data name="AddServer_Connect" xml:space="preserve"><value>Połącz</value></data>
   <data name="Validation_LoginRequired" xml:space="preserve"><value>Podaj nazwę użytkownika i hasło.</value></data>
+  <data name="Servers_NotTrustedTitle" xml:space="preserve"><value>Dodać serwer do zaufanych?</value></data>
+  <data name="Servers_NotTrustedMessage" xml:space="preserve"><value>{0} jest poza domeną Windows (np. podany adresem IP), a do takich serwerów Windows łączy się z hasłem tylko wtedy, gdy są na liście zaufanych tego komputera (WinRM TrustedHosts).
+
+Dodać {0} do tej listy? Windows poprosi o uprawnienia administratora.
+
+Dodawaj tylko serwery, które znasz: Windows nie sprawdza tożsamości serwerów z tej listy.</value></data>
+  <data name="Servers_TrustButton" xml:space="preserve"><value>Dodaj do zaufanych</value></data>
+  <data name="Servers_TrustFailed" xml:space="preserve"><value>Serwer nie został dodany do zaufanych. Możesz dodać go sam w PowerShellu uruchomionym jako administrator: {0}</value></data>
+  <data name="Error_ServerNotTrusted" xml:space="preserve"><value>{0} nie jest na liście zaufanych serwerów tego komputera (WinRM TrustedHosts). Dodaj go ponownie w Komputery → Dodaj serwer albo w PowerShellu uruchomionym jako administrator: {1}</value></data>
   <data name="Error_ServerUnreachable" xml:space="preserve"><value>{0} nie odpowiada przez {1}. Sprawdź nazwę, czy {1} jest skonfigurowane na serwerze i czy zapora je przepuszcza. Szczegóły: {2}</value></data>
 
   <!-- Sessions page -->

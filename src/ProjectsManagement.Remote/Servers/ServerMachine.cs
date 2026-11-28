@@ -25,6 +25,19 @@ public sealed class ServerUnreachableException(string serverName, ServerProtocol
 }
 
 /// <summary>
+/// WinRM refused to connect because the server is reached outside a domain (e.g. by IP address)
+/// and is not on this computer's TrustedHosts list, so its identity cannot be checked.
+/// </summary>
+public sealed class ServerNotTrustedException(string serverName, string hostName, Exception inner)
+    : Exception($"{serverName} is not in the WinRM TrustedHosts list of this computer.", inner)
+{
+    public string ServerName => serverName;
+
+    /// <summary>The name or address to add to TrustedHosts.</summary>
+    public string HostName => hostName;
+}
+
+/// <summary>
 /// A Windows server managed without installing anything on it:
 /// ports and processes through CIM (WinRM or DCOM), sessions through Terminal Services.
 /// Windows, desktops and projects need the agent and are not available here.
@@ -147,6 +160,12 @@ public sealed class ServerMachine(int id, string name, string hostName, ServerPr
 
     // ------------------------------------------------------------------ helpers
 
+    /// <summary>WinRM's ERROR_WSMAN_SERVER_NOT_TRUSTED (0x803380E4); the message itself is translated, the code is not.</summary>
+    private const uint ServerNotTrustedErrorCode = 0x803380E4;
+
+    private static uint? ErrorCode(CimException exception) =>
+        exception.ErrorData?.CimInstanceProperties["error_Code"]?.Value is uint code ? code : null;
+
     private static NotSupportedException NeedsAgent() => new("This needs the Projects Management agent on the server.");
 
     private List<CimInstance> Query(string cimNamespace, string query) =>
@@ -163,6 +182,10 @@ public sealed class ServerMachine(int id, string name, string hostName, ServerPr
         catch (CimException ex) when (ex.NativeErrorCode == NativeErrorCode.AccessDenied)
         {
             throw new Win32Exception(5);
+        }
+        catch (CimException ex) when (ErrorCode(ex) == ServerNotTrustedErrorCode)
+        {
+            throw new ServerNotTrustedException(name, hostName, ex);
         }
         catch (CimException ex)
         {
