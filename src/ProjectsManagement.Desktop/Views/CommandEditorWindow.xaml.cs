@@ -1,0 +1,31 @@
+using System.Windows;
+using ProjectsManagement.Desktop.ViewModels;
+
+namespace ProjectsManagement.Desktop.Views;
+
+public partial class CommandEditorWindow
+{
+    private readonly CommandEditorViewModel _editor;
+
+    public CommandEditorWindow(CommandEditorViewModel editor)
+    {
+        _editor = editor;
+        DataContext = editor;
+
+        InitializeComponent();
+        Loaded += (_, _) => NameBox.Focus();
+    }
+
+    private void OnSaveClick(object sender, RoutedEventArgs e)
+    {
+        var error = _editor.Validate();
+        if (error is not null)
+        {
+            ErrorText.Text = error;
+            ErrorText.Visibility = Visibility.Visible;
+            return;
+        }
+
+        DialogResult = true;
+    }
+}

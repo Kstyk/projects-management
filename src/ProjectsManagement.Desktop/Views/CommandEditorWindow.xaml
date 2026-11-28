@@ -1,0 +1,80 @@
+<ui:FluentWindow
+    x:Class="ProjectsManagement.Desktop.Views.CommandEditorWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:loc="clr-namespace:ProjectsManagement.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:viewModels="clr-namespace:ProjectsManagement.Desktop.ViewModels"
+    Title="{Binding DialogTitle}"
+    Width="560"
+    d:DataContext="{d:DesignInstance Type=viewModels:CommandEditorViewModel}"
+    ExtendsContentIntoTitleBar="True"
+    ResizeMode="NoResize"
+    ShowInTaskbar="False"
+    SizeToContent="Height"
+    WindowBackdropType="Mica"
+    WindowStartupLocation="CenterOwner"
+    mc:Ignorable="d">
+
+    <StackPanel>
+        <ui:TitleBar
+            Title="{Binding DialogTitle}"
+            ShowMaximize="False"
+            ShowMinimize="False" />
+
+        <StackPanel Margin="24,8,24,24">
+            <TextBlock Margin="0,0,0,6" Text="{x:Static loc:Strings.Common_Name}" />
+            <ui:TextBox
+                x:Name="NameBox"
+                Margin="0,0,0,12"
+                PlaceholderText="{x:Static loc:Strings.CommandEditor_NamePlaceholder}"
+                Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Margin="0,0,0,6" Text="{x:Static loc:Strings.CommandEditor_Command}" />
+            <ui:TextBox
+                Margin="0,0,0,12"
+                FontFamily="{StaticResource MonospaceFont}"
+                PlaceholderText="{x:Static loc:Strings.CommandEditor_CommandPlaceholder}"
+                Text="{Binding CommandText, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Margin="0,0,0,6" Text="{x:Static loc:Strings.CommandEditor_RunIn}" />
+            <ComboBox
+                Margin="0,0,0,12"
+                ItemsSource="{Binding Shells}"
+                SelectedItem="{Binding Shell}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource ShellName}}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <TextBlock Margin="0,0,0,6" Text="{x:Static loc:Strings.CommandEditor_WorkingFolder}" />
+            <ui:TextBox
+                Margin="0,0,0,16"
+                PlaceholderText="{x:Static loc:Strings.CommandEditor_WorkingFolderPlaceholder}"
+                Text="{Binding WorkingDirectory, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock
+                x:Name="ErrorText"
+                Margin="0,0,0,12"
+                Foreground="OrangeRed"
+                TextWrapping="Wrap"
+                Visibility="Collapsed" />
+
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                <ui:Button
+                    Margin="0,0,8,0"
+                    Content="{x:Static loc:Strings.Common_Cancel}"
+                    IsCancel="True" />
+                <ui:Button
+                    Appearance="Primary"
+                    Click="OnSaveClick"
+                    Content="{x:Static loc:Strings.Common_Save}"
+                    IsDefault="True" />
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</ui:FluentWindow>

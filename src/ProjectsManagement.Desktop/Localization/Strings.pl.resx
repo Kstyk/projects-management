@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Polish UI texts. Keys must match Strings.resx. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- Common -->
+  <data name="Common_Cancel" xml:space="preserve"><value>Anuluj</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Zapisz</value></data>
+  <data name="Common_Browse" xml:space="preserve"><value>Przeglądaj</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Odśwież</value></data>
+  <data name="Common_Kill" xml:space="preserve"><value>Zabij</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Usuń</value></data>
+  <data name="Common_Edit" xml:space="preserve"><value>Edytuj</value></data>
+  <data name="Common_Run" xml:space="preserve"><value>Uruchom</value></data>
+  <data name="Common_Name" xml:space="preserve"><value>Nazwa</value></data>
+  <data name="Common_Folder" xml:space="preserve"><value>Folder</value></data>
+  <data name="Common_Process" xml:space="preserve"><value>Proces</value></data>
+  <data name="Common_Pid" xml:space="preserve"><value>PID</value></data>
+  <data name="Common_NotFound" xml:space="preserve"><value>Nie znaleziono</value></data>
+  <data name="Common_KillProcessTitle" xml:space="preserve"><value>Zabij proces</value></data>
+
+  <!-- App and main window -->
+  <data name="App_StartupFailed" xml:space="preserve"><value>Nie udało się uruchomić Projects Management.
+
+{0}</value></data>
+  <data name="App_UnexpectedError" xml:space="preserve"><value>Coś poszło nie tak:
+
+{0}</value></data>
+  <data name="App_AdministratorTitle" xml:space="preserve"><value>{0} (Administrator)</value></data>
+  <data name="Page_Projects" xml:space="preserve"><value>Projekty</value></data>
+  <data name="Page_Ports" xml:space="preserve"><value>Porty</value></data>
+  <data name="Page_Windows" xml:space="preserve"><value>Okna</value></data>
+  <data name="Page_Settings" xml:space="preserve"><value>Ustawienia</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Dostępna jest wersja {0}.</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Pobieranie wersji {0}... {1}%</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Aktualizacja nie powiodła się: {0}</value></data>
+  <data name="Update_InstallButton" xml:space="preserve"><value>Aktualizuj i uruchom ponownie</value></data>
+  <data name="Update_Later" xml:space="preserve"><value>Później</value></data>
+
+  <!-- Notifications -->
+  <data name="Notify_Done" xml:space="preserve"><value>Gotowe</value></data>
+  <data name="Notify_Info" xml:space="preserve"><value>Informacja</value></data>
+  <data name="Notify_Error" xml:space="preserve"><value>Błąd</value></data>
+
+  <!-- Errors -->
+  <data name="Error_ToolNotFound" xml:space="preserve"><value>Nie znaleziono programu {0} na tym komputerze. Jego lokalizację możesz ustawić w Ustawieniach.</value></data>
+  <data name="Error_FolderNotFound" xml:space="preserve"><value>Folder nie istnieje: {0}</value></data>
+
+  <!-- Killing processes -->
+  <data name="Kill_Killed" xml:space="preserve"><value>Zabito {0} (PID {1}).</value></data>
+  <data name="Kill_NotRunning" xml:space="preserve"><value>Proces {0} już nie działa.</value></data>
+  <data name="Kill_AccessDenied" xml:space="preserve"><value>Brak dostępu do procesu {0}. Uruchom Projects Management jako administrator, aby go zabić.</value></data>
+  <data name="Kill_RefusedSystemProcess" xml:space="preserve"><value>Procesów systemowych nie można zabić.</value></data>
+  <data name="Kill_RefusedSelf" xml:space="preserve"><value>Projects Management nie zabije samego siebie.</value></data>
+  <data name="Kill_Failed" xml:space="preserve"><value>Nie udało się zabić procesu {0}: {1}</value></data>
+
+  <!-- Shell names -->
+  <data name="Shell_Cmd" xml:space="preserve"><value>Wiersz polecenia</value></data>
+  <data name="Shell_WindowsPowerShell" xml:space="preserve"><value>Windows PowerShell</value></data>
+  <data name="Shell_PowerShell" xml:space="preserve"><value>PowerShell 7</value></data>
+  <data name="Shell_GitBash" xml:space="preserve"><value>Git Bash</value></data>
+  <data name="Shell_WindowsTerminal" xml:space="preserve"><value>Windows Terminal</value></data>
+
+  <!-- Projects page -->
+  <data name="Projects_Add" xml:space="preserve"><value>Dodaj</value></data>
+  <data name="Projects_AddTooltip" xml:space="preserve"><value>Dodaj folder projektu</value></data>
+  <data name="Projects_Scan" xml:space="preserve"><value>Skanuj</value></data>
+  <data name="Projects_ScanTooltip" xml:space="preserve"><value>Przeskanuj folder i dodaj wszystkie znalezione w nim projekty</value></data>
+  <data name="Projects_SearchPlaceholder" xml:space="preserve"><value>Szukaj po nazwie, folderze lub tagu</value></data>
+  <data name="Projects_FolderMissing" xml:space="preserve"><value>Nie znaleziono folderu na tym komputerze</value></data>
+  <data name="Projects_EmptyTitle" xml:space="preserve"><value>Brak projektów</value></data>
+  <data name="Projects_EmptyHint" xml:space="preserve"><value>Dodaj pojedynczy folder albo przeskanuj folder z kodem, aby dodać wszystko naraz.</value></data>
+  <data name="Projects_ToggleFavorite" xml:space="preserve"><value>Dodaj do ulubionych / usuń z ulubionych</value></data>
+  <data name="Projects_Edit" xml:space="preserve"><value>Edytuj projekt</value></data>
+  <data name="Projects_Remove" xml:space="preserve"><value>Usuń z listy</value></data>
+  <data name="Projects_OpenSection" xml:space="preserve"><value>Otwórz</value></data>
+  <data name="Projects_Terminal" xml:space="preserve"><value>Terminal</value></data>
+  <data name="Projects_TerminalTooltip" xml:space="preserve"><value>Otwiera domyślną powłokę projektu</value></data>
+  <data name="Projects_Explorer" xml:space="preserve"><value>Eksplorator</value></data>
+  <data name="Projects_VsCode" xml:space="preserve"><value>VS Code</value></data>
+  <data name="Projects_CommandsSection" xml:space="preserve"><value>Komendy</value></data>
+  <data name="Projects_AddCommand" xml:space="preserve"><value>Dodaj komendę</value></data>
+  <data name="Projects_CommandsHint" xml:space="preserve"><value>Zapisz komendy, których często używasz, np. "npm run dev" albo "dotnet watch".</value></data>
+  <data name="Projects_PickFolder" xml:space="preserve"><value>Wybierz folder projektu</value></data>
+  <data name="Projects_AlreadyListed" xml:space="preserve"><value>Ten folder jest już na liście.</value></data>
+  <data name="Projects_PickScanRoot" xml:space="preserve"><value>Wybierz folder do przeskanowania (np. główny folder z kodem)</value></data>
+  <data name="Projects_ScanNothingNew" xml:space="preserve"><value>Nie znaleziono nowych projektów w {0}.</value></data>
+  <data name="Projects_ScanMore" xml:space="preserve"><value>... i {0} więcej</value></data>
+  <data name="Projects_ScanConfirmTitle" xml:space="preserve"><value>Dodaj projekty</value></data>
+  <data name="Projects_ScanConfirmMessage" xml:space="preserve"><value>Znalezione nowe projekty: {0}
+
+{1}</value></data>
+  <data name="Projects_ScanConfirmButton" xml:space="preserve"><value>Dodaj wszystkie</value></data>
+  <data name="Projects_ScanAdded" xml:space="preserve"><value>Dodane projekty: {0}.</value></data>
+  <data name="Projects_PathTaken" xml:space="preserve"><value>Inny projekt używa już tego folderu.</value></data>
+  <data name="Projects_RemoveTitle" xml:space="preserve"><value>Usuń projekt</value></data>
+  <data name="Projects_RemoveMessage" xml:space="preserve"><value>Usunąć „{0}” z listy?
+
+Folder na dysku pozostanie nietknięty.</value></data>
+  <data name="Projects_RemoveButton" xml:space="preserve"><value>Usuń</value></data>
+  <data name="Commands_DeleteTitle" xml:space="preserve"><value>Usuń komendę</value></data>
+  <data name="Commands_DeleteMessage" xml:space="preserve"><value>Usunąć „{0}”?</value></data>
+
+  <!-- Ports page -->
+  <data name="Ports_Summary" xml:space="preserve"><value>Gniazda: {0} z {1}</value></data>
+  <data name="Ports_ListeningOnly" xml:space="preserve"><value>Tylko nasłuchujące</value></data>
+  <data name="Ports_AutoRefresh" xml:space="preserve"><value>Auto-odświeżanie</value></data>
+  <data name="Ports_SearchPlaceholder" xml:space="preserve"><value>Port, PID lub nazwa procesu</value></data>
+  <data name="Ports_ColumnProtocol" xml:space="preserve"><value>Protokół</value></data>
+  <data name="Ports_ColumnPort" xml:space="preserve"><value>Port</value></data>
+  <data name="Ports_ColumnLocal" xml:space="preserve"><value>Adres lokalny</value></data>
+  <data name="Ports_ColumnRemote" xml:space="preserve"><value>Adres zdalny</value></data>
+  <data name="Ports_ColumnState" xml:space="preserve"><value>Stan</value></data>
+  <data name="Ports_PathUnavailable" xml:space="preserve"><value>Ścieżka niedostępna (uruchom jako administrator, aby ją zobaczyć)</value></data>
+  <data name="Ports_OpenInBrowser" xml:space="preserve"><value>Otwórz http://localhost:port w przeglądarce</value></data>
+  <data name="Ports_KillTooltip" xml:space="preserve"><value>Zabij proces, aby zwolnić port</value></data>
+  <data name="Ports_ReadError" xml:space="preserve"><value>Nie udało się odczytać portów: {0}</value></data>
+  <data name="Ports_KillMessage" xml:space="preserve"><value>Zabić {0} (PID {1}), aby zwolnić port {2}?
+
+Procesy potomne również zostaną zabite. Niezapisana praca w tym programie przepadnie.</value></data>
+
+  <!-- Windows page -->
+  <data name="Windows_Title" xml:space="preserve"><value>Otwarte okna</value></data>
+  <data name="Windows_Summary" xml:space="preserve"><value>Okna: {0} z {1}</value></data>
+  <data name="Windows_SearchPlaceholder" xml:space="preserve"><value>Tytuł okna lub nazwa procesu</value></data>
+  <data name="Windows_ColumnTitle" xml:space="preserve"><value>Tytuł</value></data>
+  <data name="Windows_PathUnavailable" xml:space="preserve"><value>Ścieżka niedostępna</value></data>
+  <data name="Windows_Focus" xml:space="preserve"><value>Pokaż na wierzchu</value></data>
+  <data name="Windows_Minimize" xml:space="preserve"><value>Minimalizuj</value></data>
+  <data name="Windows_Close" xml:space="preserve"><value>Zamknij (program może zapytać o zapisanie zmian)</value></data>
+  <data name="Windows_Kill" xml:space="preserve"><value>Zabij proces</value></data>
+  <data name="Windows_ListError" xml:space="preserve"><value>Nie udało się pobrać listy okien: {0}</value></data>
+  <data name="Windows_Gone" xml:space="preserve"><value>To okno już nie istnieje.</value></data>
+  <data name="Windows_KillMessage" xml:space="preserve"><value>Zabić {0} (PID {1})?
+
+Wszystkie okna tego programu zamkną się natychmiast, a niezapisana praca przepadnie. Użyj „Zamknij”, aby program mógł najpierw zapytać.</value></data>
+
+  <!-- Settings page -->
+  <data name="Settings_LanguageSection" xml:space="preserve"><value>Język</value></data>
+  <data name="Settings_LanguageHint" xml:space="preserve"><value>Nowy język zostanie użyty po ponownym uruchomieniu aplikacji.</value></data>
+  <data name="Language_System" xml:space="preserve"><value>Taki jak w Windows</value></data>
+  <data name="Settings_ToolsSection" xml:space="preserve"><value>Powłoki i narzędzia</value></data>
+  <data name="Settings_ToolsHint" xml:space="preserve"><value>Wykrywane automatycznie na tym komputerze. Jeśli Git Bash jest zainstalowany w nietypowym miejscu, wskaż jego folder poniżej.</value></data>
+  <data name="Settings_GitFolderLabel" xml:space="preserve"><value>Folder Git for Windows (zostaw puste, aby wykryć automatycznie)</value></data>
+  <data name="Settings_PickGitFolder" xml:space="preserve"><value>Wybierz folder Git for Windows (zawiera git-bash.exe)</value></data>
+  <data name="Settings_UpdatesSection" xml:space="preserve"><value>Aktualizacje</value></data>
+  <data name="Settings_InstalledVersion" xml:space="preserve"><value>Zainstalowana wersja:</value></data>
+  <data name="Settings_DevelopmentBuild" xml:space="preserve"><value>Wersja deweloperska: aktualizacje są wyłączone.</value></data>
+  <data name="Settings_CheckOnStartup" xml:space="preserve"><value>Sprawdzaj aktualizacje przy uruchomieniu</value></data>
+  <data name="Settings_CheckNow" xml:space="preserve"><value>Sprawdź aktualizacje teraz</value></data>
+  <data name="Settings_SaveButton" xml:space="preserve"><value>Zapisz ustawienia</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Ustawienia zapisane.</value></data>
+  <data name="Settings_DataSection" xml:space="preserve"><value>Twoje dane</value></data>
+  <data name="Settings_DataHint" xml:space="preserve"><value>Każdy komputer ma własną listę. Aby przenieść projekty na inny komputer, wyeksportuj je tutaj i zaimportuj plik tam. Projekty, które już są na liście, zostaną pominięte.</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Eksportuj do JSON</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Importuj z JSON</value></data>
+  <data name="Settings_OpenDataFolder" xml:space="preserve"><value>Otwórz folder danych</value></data>
+  <data name="Settings_ExportTitle" xml:space="preserve"><value>Eksportuj projekty</value></data>
+  <data name="Settings_ImportTitle" xml:space="preserve"><value>Importuj projekty</value></data>
+  <data name="Settings_JsonFilter" xml:space="preserve"><value>Eksport Projects Management (*.json)|*.json</value></data>
+  <data name="Settings_Exported" xml:space="preserve"><value>Wyeksportowano do {0}</value></data>
+  <data name="Settings_Imported" xml:space="preserve"><value>Zaimportowane projekty: {0}.</value></data>
+  <data name="Settings_ImportedWithSkipped" xml:space="preserve"><value>Zaimportowane projekty: {0}. Pominięte (już na liście): {1}.</value></data>
+  <data name="Settings_ImportNewerFormat" xml:space="preserve"><value>Ten plik pochodzi z nowszej wersji Projects Management. Najpierw zaktualizuj aplikację.</value></data>
+  <data name="Settings_ImportInvalidFile" xml:space="preserve"><value>To nie jest prawidłowy plik eksportu Projects Management.</value></data>
+  <data name="Settings_UpdatesOnlyInstalled" xml:space="preserve"><value>Aktualizacje są dostępne tylko w zainstalowanej wersji.</value></data>
+  <data name="Settings_UpToDate" xml:space="preserve"><value>Masz najnowszą wersję.</value></data>
+  <data name="Settings_UpdateAvailableTitle" xml:space="preserve"><value>Dostępna aktualizacja</value></data>
+  <data name="Settings_UpdateAvailableMessage" xml:space="preserve"><value>Dostępna jest wersja {0}. Zainstalować ją teraz? Aplikacja uruchomi się ponownie.</value></data>
+  <data name="Settings_UpdateCheckFailed" xml:space="preserve"><value>Nie udało się sprawdzić aktualizacji: {0}</value></data>
+  <data name="Settings_AdminSection" xml:space="preserve"><value>Tryb administratora</value></data>
+  <data name="Settings_AdminHint" xml:space="preserve"><value>Niektóre procesy (usługi, programy uruchomione przez innego użytkownika) można zabić tylko z uprawnieniami administratora.</value></data>
+  <data name="Settings_RestartAsAdmin" xml:space="preserve"><value>Uruchom ponownie jako administrator</value></data>
+  <data name="Settings_RestartCancelled" xml:space="preserve"><value>Anulowano ponowne uruchomienie.</value></data>
+  <data name="Settings_RestartRequiredTitle" xml:space="preserve"><value>Wymagane ponowne uruchomienie</value></data>
+  <data name="Settings_RestartForLanguage" xml:space="preserve"><value>Uruchomić aplikację ponownie teraz, aby zmienić język?</value></data>
+  <data name="Settings_RestartNow" xml:space="preserve"><value>Uruchom ponownie</value></data>
+
+  <!-- Editors -->
+  <data name="ProjectEditor_AddTitle" xml:space="preserve"><value>Dodaj projekt</value></data>
+  <data name="ProjectEditor_EditTitle" xml:space="preserve"><value>Edytuj projekt</value></data>
+  <data name="ProjectEditor_Tags" xml:space="preserve"><value>Tagi (oddzielone przecinkami)</value></data>
+  <data name="ProjectEditor_TagsPlaceholder" xml:space="preserve"><value>np. praca, react, api</value></data>
+  <data name="ProjectEditor_DefaultTerminal" xml:space="preserve"><value>Domyślny terminal</value></data>
+  <data name="ProjectEditor_Notes" xml:space="preserve"><value>Notatki</value></data>
+  <data name="ProjectEditor_Favorite" xml:space="preserve"><value>Ulubiony (wyświetlany na górze listy)</value></data>
+  <data name="CommandEditor_AddTitle" xml:space="preserve"><value>Dodaj komendę</value></data>
+  <data name="CommandEditor_EditTitle" xml:space="preserve"><value>Edytuj komendę</value></data>
+  <data name="CommandEditor_NamePlaceholder" xml:space="preserve"><value>np. Serwer deweloperski</value></data>
+  <data name="CommandEditor_Command" xml:space="preserve"><value>Komenda</value></data>
+  <data name="CommandEditor_CommandPlaceholder" xml:space="preserve"><value>np. npm run dev</value></data>
+  <data name="CommandEditor_RunIn" xml:space="preserve"><value>Uruchom w</value></data>
+  <data name="CommandEditor_WorkingFolder" xml:space="preserve"><value>Folder roboczy (opcjonalny, względem folderu projektu)</value></data>
+  <data name="CommandEditor_WorkingFolderPlaceholder" xml:space="preserve"><value>np. frontend</value></data>
+  <data name="Validation_NameRequired" xml:space="preserve"><value>Nazwa jest wymagana.</value></data>
+  <data name="Validation_FolderRequired" xml:space="preserve"><value>Folder jest wymagany.</value></data>
+  <data name="Validation_FolderMissing" xml:space="preserve"><value>Folder nie istnieje.</value></data>
+  <data name="Validation_CommandRequired" xml:space="preserve"><value>Komenda jest wymagana.</value></data>
+  <data name="Validation_WorkingFolderRelative" xml:space="preserve"><value>Folder roboczy musi być podany względem folderu projektu, np. „frontend”.</value></data>
+</root>

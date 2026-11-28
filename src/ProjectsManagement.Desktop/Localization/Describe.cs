@@ -1,0 +1,43 @@
+using ProjectsManagement.Core.Processes;
+using ProjectsManagement.Core.Shells;
+using ProjectsManagement.Data;
+
+namespace ProjectsManagement.Desktop.Localization;
+
+/// <summary>
+/// Turns results and errors from the Core and Data projects into user-facing text.
+/// Those projects return data, not sentences, so all wording lives in Strings.resx.
+/// </summary>
+public static class Describe
+{
+    public static string Shell(ShellKind shell) => shell switch
+    {
+        ShellKind.Cmd => Strings.Shell_Cmd,
+        ShellKind.WindowsPowerShell => Strings.Shell_WindowsPowerShell,
+        ShellKind.PowerShell => Strings.Shell_PowerShell,
+        ShellKind.GitBash => Strings.Shell_GitBash,
+        ShellKind.WindowsTerminal => Strings.Shell_WindowsTerminal,
+        _ => shell.ToString(),
+    };
+
+    public static string KillResult(KillResult result) => result.Outcome switch
+    {
+        KillOutcome.Killed => Strings.FormatKill_Killed(result.ProcessName, result.ProcessId),
+        KillOutcome.NotRunning => Strings.FormatKill_NotRunning(result.ProcessId),
+        KillOutcome.AccessDenied => Strings.FormatKill_AccessDenied(result.ProcessId),
+        KillOutcome.RefusedSystemProcess => Strings.Kill_RefusedSystemProcess,
+        KillOutcome.RefusedSelf => Strings.Kill_RefusedSelf,
+        _ => Strings.FormatKill_Failed(result.ProcessId, result.ErrorDetail),
+    };
+
+    /// <summary>Message for an exception thrown by a user action. Unknown errors fall back to their own message.</summary>
+    public static string Error(Exception exception) => exception switch
+    {
+        ToolNotFoundException { Shell: { } shell } => Strings.FormatError_ToolNotFound(Shell(shell)),
+        ToolNotFoundException missing => Strings.FormatError_ToolNotFound(missing.ToolName),
+        FolderNotFoundException missing => Strings.FormatError_FolderNotFound(missing.Folder),
+        UnsupportedExportFormatException => Strings.Settings_ImportNewerFormat,
+        System.Text.Json.JsonException or System.IO.InvalidDataException => Strings.Settings_ImportInvalidFile,
+        _ => exception.Message,
+    };
+}

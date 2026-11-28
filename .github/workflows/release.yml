@@ -1,0 +1,50 @@
+# Publishes a new version: push a tag like "v0.2.0" and this workflow builds the installer
+# and uploads it to GitHub Releases. Installed copies pick the update up automatically.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write # needed to create the GitHub Release
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Read version from tag
+        id: version
+        shell: pwsh
+        run: echo "value=$('${{ github.ref_name }}'.TrimStart('v'))" >> $env:GITHUB_OUTPUT
+
+      - name: Test
+        run: dotnet test --configuration Release
+
+      - name: Restore tools
+        run: dotnet tool restore
+
+      # Previous release lets Velopack build a small delta update instead of a full download.
+      - name: Download previous release
+        continue-on-error: true # the very first release has nothing to download
+        run: dotnet vpk download github --repoUrl ${{ github.server_url }}/${{ github.repository }} --token ${{ secrets.GITHUB_TOKEN }} --outputDir artifacts/releases
+
+      - name: Build installer
+        shell: pwsh
+        run: ./build/Publish-Release.ps1 -Version ${{ steps.version.outputs.value }}
+
+      - name: Upload to GitHub Releases
+        run: >
+          dotnet vpk upload github
+          --repoUrl ${{ github.server_url }}/${{ github.repository }}
+          --token ${{ secrets.GITHUB_TOKEN }}
+          --outputDir artifacts/releases
+          --tag ${{ github.ref_name }}
+          --releaseName "Projects Management ${{ steps.version.outputs.value }}"
+          --publish

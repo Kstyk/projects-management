@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>ProjectsManagement</AssemblyName>
+    <RootNamespace>ProjectsManagement.Desktop</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Program.cs owns Main() so Velopack can run before WPF starts. -->
+    <StartupObject>ProjectsManagement.Desktop.Program</StartupObject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Remove="App.xaml" />
+    <Page Include="App.xaml" />
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      UI texts. A source generator turns Strings.resx into the Strings class (Strings.Projects_Add, ...).
+      It runs inside the compiler, so the class is also visible while WPF compiles XAML.
+    -->
+    <EmbeddedResource Update="Localization\Strings.resx" Public="true" EmitFormatMethods="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.CodeAnalysis.ResxSourceGenerator" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Velopack" />
+    <PackageReference Include="WPF-UI" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ProjectsManagement.Core\ProjectsManagement.Core.csproj" />
+    <ProjectReference Include="..\ProjectsManagement.Data\ProjectsManagement.Data.csproj" />
+  </ItemGroup>
+
+</Project>

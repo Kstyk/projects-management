@@ -1,0 +1,172 @@
+<div align="center">
+
+<img src="src/ProjectsManagement.Desktop/Assets/app.ico" width="72" alt="Ikona Projects Management" />
+
+# Projects Management
+
+**Jedno okno na lokalne projekty, zajmowane przez nie porty i otwierane przez nie okna.**
+
+![Platforma](https://img.shields.io/badge/platforma-Windows%2010%20%7C%2011-0078D4)
+![.NET](https://img.shields.io/badge/.NET-10-512BD4)
+![UI](https://img.shields.io/badge/UI-WPF%20%2B%20Fluent-5C2D91)
+![Licencja](https://img.shields.io/badge/licencja-MIT-green)
+
+[English](README.md) · **Polski**
+
+</div>
+
+![Projekty](docs/screenshots/projects-pl.png)
+
+## Po co
+
+Gdy pracujesz nad wieloma projektami, każdy dzień zaczyna się tak samo: znaleźć folder, otworzyć w nim
+terminal, znowu wpisać `npm run dev`, a potem odkryć, że port 3000 wciąż trzyma wczorajszy serwer.
+Projects Management ma to wszystko pod jednym kliknięciem.
+
+## Funkcje
+
+**Projekty**
+- Lista folderów projektów: dodaj pojedynczy folder albo przeskanuj folder z kodem i dodaj wszystko, co znajdzie
+  (rozpoznaje `.git`, `package.json`, `*.sln`, `pyproject.toml`, `Cargo.toml`, `go.mod` i inne)
+- Wyszukiwanie po nazwie, folderze lub tagu, ulubione, notatki
+- Otwieranie projektu w Eksploratorze, VS Code, Wierszu polecenia, Windows PowerShell, PowerShell 7, Git Bash lub Windows Terminal
+- Zapisane komendy, których często używasz (`npm run dev`, `dotnet watch`, ...), każda z własną powłoką i folderem roboczym
+
+**Porty**
+- Każde gniazdo TCP/UDP z procesem, który je trzyma, czyli `netstat -ano`, tylko czytelnie
+- Filtrowanie po porcie, PID lub nazwie procesu, opcjonalne auto-odświeżanie
+- Zabicie procesu, żeby zwolnić port, albo otwarcie `http://localhost:<port>` w przeglądarce
+
+**Okna**
+- Wszystkie otwarte okna aplikacji wraz z procesem
+- Pokazanie na wierzchu, minimalizacja, grzeczne zamknięcie (program może zapytać o zapis) albo zabicie
+
+**Poza tym**
+- Interfejs po polsku i po angielsku
+- Instalator i automatyczne aktualizacje
+- Lokalna baza SQLite na każdym komputerze, eksport/import JSON do przenoszenia listy między komputerami
+- Działa bez uprawnień administratora; jednym kliknięciem uruchomisz go ponownie jako administrator,
+  gdy trzeba zabić proces systemowy
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/ports-pl.png" alt="Porty" /></td>
+    <td><img src="docs/screenshots/windows.png" alt="Otwarte okna" /></td>
+  </tr>
+  <tr>
+    <td align="center">Porty</td>
+    <td align="center">Otwarte okna</td>
+  </tr>
+</table>
+
+## Instalacja
+
+1. Pobierz `ProjectsManagement-win-Setup.exe` z [najnowszego wydania](../../releases/latest).
+2. Uruchom. Aplikacja instaluje się dla bieżącego użytkownika, więc nie wymaga uprawnień administratora,
+   a .NET ma w zestawie, więc nic więcej nie trzeba instalować.
+
+Nowe wersje pobierają się w tle; pojawia się pasek z przyciskiem *Aktualizuj i uruchom ponownie*.
+
+## Stack technologiczny
+
+| Obszar | Technologia |
+|---|---|
+| Środowisko | [.NET 10](https://dotnet.microsoft.com/), C# 14 |
+| Interfejs | WPF z motywem Fluent [WPF-UI](https://github.com/lepoco/wpfui) (Mica, jasny/ciemny jak w Windows) |
+| MVVM | [CommunityToolkit.Mvvm](https://learn.microsoft.com/dotnet/communitytoolkit/mvvm/) (właściwości i komendy generowane w czasie kompilacji) |
+| Wstrzykiwanie zależności | Microsoft.Extensions.DependencyInjection |
+| Baza danych | SQLite przez [Entity Framework Core](https://learn.microsoft.com/ef/core/), z migracjami |
+| Integracja z Windows | Win32 P/Invoke (`LibraryImport`): IP Helper API dla portów, `EnumWindows` i spółka dla okien |
+| Tłumaczenia | Pliki `.resx` + [ResxSourceGenerator](https://github.com/dotnet/roslyn-analyzers) generujący klasę `Strings` |
+| Instalator i aktualizacje | [Velopack](https://velopack.io), wydania na GitHub Releases |
+| Testy | xUnit |
+| CI/CD | GitHub Actions: build i testy przy każdym pushu; tag `v*` buduje instalator i publikuje wydanie |
+
+## Budowanie ze źródeł
+
+Wymagania: Windows 10/11 i [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
+```powershell
+git clone <adres-repozytorium>
+cd projects-management
+dotnet build
+dotnet test
+dotnet run --project src/ProjectsManagement.Desktop
+```
+
+Podczas pracy nad kodem użyj osobnej bazy, żeby nie ruszać swojej prawdziwej listy projektów:
+
+```powershell
+$env:PROJECTS_MANAGEMENT_DATA = "$env:TEMP\pm-dev-data"
+dotnet run --project src/ProjectsManagement.Desktop
+```
+
+Instalator lokalnie (wynik w `artifacts/releases`):
+
+```powershell
+./build/Publish-Release.ps1 -Version 0.2.0
+```
+
+## Wydawanie nowej wersji
+
+1. Upewnij się, że `AppInfo.RepositoryUrl` w `src/ProjectsManagement.Desktop/AppInfo.cs` wskazuje na to repozytorium;
+   tam zainstalowane kopie szukają aktualizacji.
+2. Wypchnij tag z wersją:
+
+   ```powershell
+   git tag v0.2.0
+   git push origin v0.2.0
+   ```
+
+[Workflow wydania](.github/workflows/release.yml) uruchamia testy, buduje instalator i publikuje GitHub Release,
+a zainstalowane kopie same się aktualizują.
+
+## Struktura projektu
+
+```
+src/
+  ProjectsManagement.Core      Integracja z Windows: porty, okna, procesy, powłoki. Bez UI i bez bazy.
+  ProjectsManagement.Data      Baza SQLite (EF Core), ustawienia, eksport/import JSON.
+  ProjectsManagement.Desktop   Aplikacja WPF: widoki, view modele, tłumaczenia, aktualizacje.
+tests/
+  ProjectsManagement.Core.Tests
+build/
+  Publish-Release.ps1          Buduje instalator i paczki aktualizacji.
+docs/
+  ROADMAP.md, screenshots/
+```
+
+Zasady, które warto znać przed zmianami:
+
+- **Core i Data zwracają dane, nie zdania.** `ProcessKiller.Kill` zwraca `KillResult`;
+  dopiero projekt Desktop zamienia go na tekst w języku użytkownika (`Localization/Describe.cs`).
+- **Wszystkie deklaracje Win32 są w jednym pliku**: `Core/Interop/NativeMethods.cs`.
+- **View modele nie otwierają okien same**; robią to przez `DialogService`.
+- **Zmiany schematu bazy to migracje EF Core**, stosowane automatycznie przy starcie:
+
+  ```powershell
+  dotnet ef migrations add <Nazwa> --project src/ProjectsManagement.Data -o Migrations
+  ```
+
+## Dodanie języka
+
+1. Skopiuj `src/ProjectsManagement.Desktop/Localization/Strings.pl.resx` jako `Strings.<kultura>.resx` i przetłumacz wartości.
+2. Dodaj język do `Languages.All` w `Localization/Languages.cs`.
+3. Dodaj kulturę do `SatelliteResourceLanguages` w `Directory.Build.props`.
+
+`LocalizationTests` nie przejdzie, jeśli w tłumaczeniu brakuje tekstu albo różnią się znaczniki `{0}`.
+
+## Plany
+
+Dalej w kolejce: ikona w zasobniku z globalnym skrótem klawiszowym, status Git dla projektów,
+śledzenie procesów uruchomionych z aplikacji i sterowanie z telefonu w sieci lokalnej.
+Szczegóły w [docs/ROADMAP.md](docs/ROADMAP.md) (po angielsku).
+
+## Współtworzenie
+
+Zgłoszenia i pull requesty są mile widziane. Przed otwarciem PR uruchom `dotnet test`, a każdy nowy
+tekst interfejsu dodaj do obu plików: `Strings.resx` i `Strings.pl.resx`.
+
+## Licencja
+
+[MIT](LICENSE)

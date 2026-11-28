@@ -1,0 +1,61 @@
+using System.Windows;
+using Microsoft.Win32;
+using ProjectsManagement.Desktop.ViewModels;
+using ProjectsManagement.Desktop.Views;
+using Wpf.Ui.Controls;
+using FluentMessageBox = Wpf.Ui.Controls.MessageBox;
+
+namespace ProjectsManagement.Desktop.Services;
+
+/// <summary>
+/// Everything that opens a modal window. View models call this instead of creating windows,
+/// which keeps them free of UI code.
+/// </summary>
+public sealed class DialogService
+{
+    public async Task<bool> ConfirmAsync(string title, string message, string confirmText, bool isDestructive = false)
+    {
+        var dialog = new FluentMessageBox
+        {
+            Owner = Application.Current.MainWindow,
+            Title = title,
+            Content = message,
+            PrimaryButtonText = confirmText,
+            PrimaryButtonAppearance = isDestructive ? ControlAppearance.Danger : ControlAppearance.Primary,
+            CloseButtonText = "Cancel",
+        };
+
+        return await dialog.ShowDialogAsync() == Wpf.Ui.Controls.MessageBoxResult.Primary;
+    }
+
+    public string? PickFolder(string title, string? initialFolder = null)
+    {
+        var dialog = new OpenFolderDialog
+        {
+            Title = title,
+            InitialDirectory = initialFolder ?? "",
+        };
+
+        return dialog.ShowDialog(Application.Current.MainWindow) == true ? dialog.FolderName : null;
+    }
+
+    public string? PickFileToOpen(string title, string filter)
+    {
+        var dialog = new OpenFileDialog { Title = title, Filter = filter };
+        return dialog.ShowDialog(Application.Current.MainWindow) == true ? dialog.FileName : null;
+    }
+
+    public string? PickFileToSave(string title, string filter, string defaultFileName)
+    {
+        var dialog = new SaveFileDialog { Title = title, Filter = filter, FileName = defaultFileName };
+        return dialog.ShowDialog(Application.Current.MainWindow) == true ? dialog.FileName : null;
+    }
+
+    /// <returns><c>true</c> when the user clicked Save.</returns>
+    public bool EditProject(ProjectEditorViewModel editor) =>
+        new ProjectEditorWindow(editor, this) { Owner = Application.Current.MainWindow }.ShowDialog() == true;
+
+    /// <returns><c>true</c> when the user clicked Save.</returns>
+    public bool EditCommand(CommandEditorViewModel editor) =>
+        new CommandEditorWindow(editor) { Owner = Application.Current.MainWindow }.ShowDialog() == true;
+}

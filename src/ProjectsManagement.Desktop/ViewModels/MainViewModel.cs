@@ -1,0 +1,117 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using ProjectsManagement.Data;
+using ProjectsManagement.Desktop.Localization;
+using ProjectsManagement.Desktop.Services;
+using Velopack;
+
+namespace ProjectsManagement.Desktop.ViewModels;
+
+public partial class MainViewModel : ObservableObject
+{
+    private readonly UpdateService _updates;
+    private readonly SettingsStore _settings;
+    private readonly Notifier _notifier;
+    private UpdateInfo? _availableUpdate;
+
+    public MainViewModel(
+        ProjectsViewModel projects,
+        PortsViewModel ports,
+        OpenWindowsViewModel openWindows,
+        SettingsViewModel settings,
+        UpdateService updates,
+        SettingsStore settingsStore,
+        Notifier notifier)
+    {
+        _updates = updates;
+        _settings = settingsStore;
+        _notifier = notifier;
+
+        Pages = [projects, ports, openWindows, settings];
+        CurrentPage = projects;
+    }
+
+    public IReadOnlyList<PageViewModel> Pages { get; }
+
+    [ObservableProperty]
+    public partial PageViewModel CurrentPage { get; set; }
+
+    [ObservableProperty]
+    public partial string? UpdateMessage { get; set; }
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(InstallUpdateCommand))]
+    public partial bool IsInstallingUpdate { get; set; }
+
+    public bool IsUpdateAvailable => UpdateMessage is not null;
+
+    public string WindowTitle => Elevation.IsAdministrator ? Strings.FormatApp_AdministratorTitle(AppInfo.Name) : AppInfo.Name;
+
+    /// <summary>Called once, after the main window is shown.</summary>
+    public async Task InitializeAsync()
+    {
+        await CurrentPage.OnActivatedAsync();
+
+        if (_settings.Current.CheckForUpdatesOnStartup)
+        {
+            await CheckForUpdateQuietlyAsync();
+        }
+    }
+
+    partial void OnCurrentPageChanged(PageViewModel oldValue, PageViewModel newValue)
+    {
+        // The first assignment happens in the constructor; InitializeAsync activates that page.
+        if (oldValue is null)
+        {
+            return;
+        }
+
+        oldValue.OnDeactivated();
+        _ = newValue.OnActivatedAsync();
+    }
+
+    partial void OnUpdateMessageChanged(string? value) => OnPropertyChanged(nameof(IsUpdateAvailable));
+
+    [RelayCommand(CanExecute = nameof(CanInstallUpdate))]
+    private async Task InstallUpdateAsync()
+    {
+        if (_availableUpdate is null)
+        {
+            return;
+        }
+
+        IsInstallingUpdate = true;
+        try
+        {
+            await _updates.InstallAndRestartAsync(
+                _availableUpdate,
+                progress => UpdateMessage = Strings.FormatUpdate_Downloading(_availableUpdate.TargetFullRelease.Version, progress));
+        }
+        catch (Exception ex)
+        {
+            _notifier.Error(Strings.FormatUpdate_Failed(ex.Message));
+            IsInstallingUpdate = false;
+        }
+    }
+
+    private bool CanInstallUpdate() => !IsInstallingUpdate;
+
+    [RelayCommand]
+    private void DismissUpdate() => UpdateMessage = null;
+
+    private async Task CheckForUpdateQuietlyAsync()
+    {
+        try
+        {
+            _availableUpdate = await _updates.CheckForUpdateAsync();
+            if (_availableUpdate is not null)
+            {
+                UpdateMessage = Strings.FormatUpdate_Available(_availableUpdate.TargetFullRelease.Version);
+            }
+        }
+        catch
+        {
+            // No internet or GitHub unavailable: not worth bothering the user at startup.
+        }
+    }
+}
