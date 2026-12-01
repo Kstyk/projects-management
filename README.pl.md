@@ -30,7 +30,8 @@ Projects Management ma to wszystko pod jednym kliknięciem.
   (rozpoznaje `.git`, `package.json`, `*.sln`, `pyproject.toml`, `Cargo.toml`, `go.mod` i inne)
 - Wyszukiwanie po nazwie, folderze lub tagu, ulubione, notatki
 - Otwieranie projektu w Eksploratorze, VS Code, Wierszu polecenia, Windows PowerShell, PowerShell 7, Git Bash lub Windows Terminal
-- Zapisane komendy, których często używasz (`npm run dev`, `dotnet watch`, ...), każda z własną powłoką i folderem roboczym
+- Zapisane komendy, których często używasz (`npm run dev`, `dotnet watch`, ...), każda z własną powłoką i folderem roboczym;
+  komenda może mieć kilka linii i wtedy działa jak skrypt (.cmd, .ps1 lub .sh, zależnie od powłoki)
 - Wbudowany terminal: powłoki i zapisane komendy działają w kartach na dole okna (PowerShell, cmd, Git Bash),
   z kolorami, linkami i kopiowaniem; Zatrzymaj kończy komendę i wszystko, co uruchomiła. Albo otwórz je w osobnym oknie
 - Każdy projekt ma kod i kolor linii jak w metrze (`SHP`, `API`), widoczne wszędzie, gdzie się pojawia

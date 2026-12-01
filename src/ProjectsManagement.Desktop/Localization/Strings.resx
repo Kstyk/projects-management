@@ -135,6 +135,7 @@ The folders on disk are not touched.</value></data>
   <data name="Terminal_Close" xml:space="preserve"><value>Close the terminal (stops what runs in it)</value></data>
   <data name="Projects_TerminalWindow" xml:space="preserve"><value>Open a terminal in a separate window</value></data>
   <data name="Commands_RunInWindow" xml:space="preserve"><value>Run in a separate window</value></data>
+  <data name="CommandEditor_ScriptHint" xml:space="preserve"><value>Several lines run one after another, like a .bat file, written for the shell chosen below: a .cmd script for Command Prompt and Windows Terminal, .ps1 for PowerShell, .sh for Git Bash.</value></data>
   <data name="Common_Project" xml:space="preserve"><value>Project</value></data>
   <data name="Sessions_SearchPlaceholder" xml:space="preserve"><value>Process, PID or project</value></data>
   <data name="Projects_RunningTooltip" xml:space="preserve"><value>Running: its processes listen on these ports</value></data>
@@ -363,7 +364,7 @@ Add only servers you know: Windows does not verify the identity of servers on th
   <data name="CommandEditor_EditTitle" xml:space="preserve"><value>Edit command</value></data>
   <data name="CommandEditor_NamePlaceholder" xml:space="preserve"><value>e.g. Dev server</value></data>
   <data name="CommandEditor_Command" xml:space="preserve"><value>Command</value></data>
-  <data name="CommandEditor_CommandPlaceholder" xml:space="preserve"><value>e.g. npm run dev</value></data>
+  <data name="CommandEditor_CommandPlaceholder" xml:space="preserve"><value>e.g. npm run dev — or several lines</value></data>
   <data name="CommandEditor_RunIn" xml:space="preserve"><value>Run in</value></data>
   <data name="CommandEditor_WorkingFolder" xml:space="preserve"><value>Working folder (optional, relative to the project)</value></data>
   <data name="CommandEditor_WorkingFolderPlaceholder" xml:space="preserve"><value>e.g. frontend</value></data>

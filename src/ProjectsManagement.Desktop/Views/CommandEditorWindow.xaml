@@ -34,11 +34,26 @@
                 Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
 
             <TextBlock Margin="0,0,0,6" Text="{x:Static loc:Strings.CommandEditor_Command}" />
+            <!--  Several lines run as a script (.cmd, .ps1 or .sh, depending on the shell)  -->
             <ui:TextBox
-                Margin="0,0,0,12"
+                MinHeight="96"
+                MaxHeight="260"
+                Margin="0,0,0,4"
+                VerticalContentAlignment="Top"
+                AcceptsReturn="True"
+                AcceptsTab="True"
                 FontFamily="{StaticResource CodeFont}"
+                HorizontalScrollBarVisibility="Auto"
                 PlaceholderText="{x:Static loc:Strings.CommandEditor_CommandPlaceholder}"
-                Text="{Binding CommandText, UpdateSourceTrigger=PropertyChanged}" />
+                Text="{Binding CommandText, UpdateSourceTrigger=PropertyChanged}"
+                TextWrapping="NoWrap"
+                VerticalScrollBarVisibility="Auto" />
+            <TextBlock
+                Margin="0,0,0,12"
+                FontSize="12"
+                Foreground="{DynamicResource Linie.Muted}"
+                Text="{x:Static loc:Strings.CommandEditor_ScriptHint}"
+                TextWrapping="Wrap" />
 
             <TextBlock Margin="0,0,0,6" Text="{x:Static loc:Strings.CommandEditor_RunIn}" />
             <ComboBox

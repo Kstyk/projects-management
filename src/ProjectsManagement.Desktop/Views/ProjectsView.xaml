@@ -449,13 +449,17 @@
                                                     FontWeight="Bold"
                                                     Text="{Binding Name}"
                                                     TextTrimming="CharacterEllipsis" />
+                                                <!--  First line only; "+3" says there are more (the whole script is in the tooltip)  -->
                                                 <TextBlock
                                                     Grid.Column="1"
                                                     Margin="0,0,12,0"
                                                     VerticalAlignment="Center"
                                                     Style="{StaticResource Code}"
-                                                    Text="{Binding CommandText}"
-                                                    ToolTip="{Binding CommandText}" />
+                                                    TextTrimming="CharacterEllipsis"
+                                                    ToolTip="{Binding CommandText}">
+                                                    <Run Text="{Binding FirstLine, Mode=OneWay}" />
+                                                    <Run Foreground="{DynamicResource Linie.Muted}" Text="{Binding MoreLinesLabel, Mode=OneWay}" />
+                                                </TextBlock>
                                                 <TextBlock
                                                     Grid.Column="2"
                                                     MinWidth="130"

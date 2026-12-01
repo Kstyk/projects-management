@@ -24,7 +24,12 @@ public sealed class ShellLauncher(ShellLocator locator)
 {
     public void OpenTerminal(ShellKind shell, string folder) => Start(shell, folder, command: null);
 
-    public void RunCommand(ShellKind shell, string folder, string command) => Start(shell, folder, command);
+    /// <summary>Runs a saved command; several lines run as a script in the shell's own format (see <see cref="CommandScript"/>).</summary>
+    public void RunCommand(ShellKind shell, string folder, string command)
+    {
+        EnsureFolderExists(folder);
+        Start(shell, folder, CommandScript.ToShellCommand(shell, command));
+    }
 
     public void OpenInExplorer(string folder)
     {

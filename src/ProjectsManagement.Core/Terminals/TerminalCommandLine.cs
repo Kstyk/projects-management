@@ -14,10 +14,12 @@ namespace ProjectsManagement.Core.Terminals;
 public static class TerminalCommandLine
 {
     /// <summary>
-    /// Shells the built-in terminal can host. Windows Terminal is a terminal itself, so its place is taken by PowerShell.
+    /// Shells the built-in terminal can host. Windows Terminal is a terminal itself: a plain terminal opens
+    /// PowerShell in its place, and saved commands run in cmd, exactly as Windows Terminal runs them in a window.
     /// </summary>
-    public static ShellKind EmbeddedShellFor(ShellKind shell, ShellLocator locator) => shell switch
+    public static ShellKind EmbeddedShellFor(ShellKind shell, ShellLocator locator, bool runsCommand = false) => shell switch
     {
+        ShellKind.WindowsTerminal when runsCommand => ShellKind.Cmd,
         ShellKind.WindowsTerminal => locator.IsAvailable(ShellKind.PowerShell) ? ShellKind.PowerShell : ShellKind.WindowsPowerShell,
         _ => shell,
     };

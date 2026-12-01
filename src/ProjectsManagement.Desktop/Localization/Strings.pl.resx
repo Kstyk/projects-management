@@ -131,6 +131,7 @@ Foldery na dysku pozostaną nietknięte.</value></data>
   <data name="Terminal_Close" xml:space="preserve"><value>Zamknij terminal (zatrzymuje to, co w nim działa)</value></data>
   <data name="Projects_TerminalWindow" xml:space="preserve"><value>Otwórz terminal w osobnym oknie</value></data>
   <data name="Commands_RunInWindow" xml:space="preserve"><value>Uruchom w osobnym oknie</value></data>
+  <data name="CommandEditor_ScriptHint" xml:space="preserve"><value>Kilka linii wykona się po kolei, jak plik .bat, w składni powłoki wybranej niżej: skrypt .cmd dla Wiersza polecenia i Windows Terminal, .ps1 dla PowerShella, .sh dla Git Bash.</value></data>
   <data name="Common_Project" xml:space="preserve"><value>Projekt</value></data>
   <data name="Sessions_SearchPlaceholder" xml:space="preserve"><value>Proces, PID lub projekt</value></data>
   <data name="Projects_RunningTooltip" xml:space="preserve"><value>Działa: jego procesy nasłuchują na tych portach</value></data>
@@ -359,7 +360,7 @@ Dodawaj tylko serwery, które znasz: Windows nie sprawdza tożsamości serwerów
   <data name="CommandEditor_EditTitle" xml:space="preserve"><value>Edytuj komendę</value></data>
   <data name="CommandEditor_NamePlaceholder" xml:space="preserve"><value>np. Serwer deweloperski</value></data>
   <data name="CommandEditor_Command" xml:space="preserve"><value>Komenda</value></data>
-  <data name="CommandEditor_CommandPlaceholder" xml:space="preserve"><value>np. npm run dev</value></data>
+  <data name="CommandEditor_CommandPlaceholder" xml:space="preserve"><value>np. npm run dev — albo kilka linii</value></data>
   <data name="CommandEditor_RunIn" xml:space="preserve"><value>Uruchom w</value></data>
   <data name="CommandEditor_WorkingFolder" xml:space="preserve"><value>Folder roboczy (opcjonalny, względem folderu projektu)</value></data>
   <data name="CommandEditor_WorkingFolderPlaceholder" xml:space="preserve"><value>np. frontend</value></data>

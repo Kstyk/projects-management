@@ -30,7 +30,8 @@ Projects Management keeps all of that one click away.
   (detects `.git`, `package.json`, `*.sln`, `pyproject.toml`, `Cargo.toml`, `go.mod` and more)
 - Search by name, folder or tag; mark favorites; add notes
 - Open a project in Explorer, VS Code, Command Prompt, Windows PowerShell, PowerShell 7, Git Bash or Windows Terminal
-- Save commands you run often (`npm run dev`, `dotnet watch`, ...), each with its own shell and working folder
+- Save commands you run often (`npm run dev`, `dotnet watch`, ...), each with its own shell and working folder;
+  a command can have several lines and then runs like a script (.cmd, .ps1 or .sh, depending on the shell)
 - Built-in terminal: shells and saved commands run in tabs at the bottom of the window (PowerShell, cmd, Git Bash),
   with colours, links and copy/paste; Stop ends the command and everything it started. Or open them in a window of their own
 - Every project gets a line code and colour, like a metro line (`SHP`, `API`), used everywhere it appears

@@ -11,7 +11,21 @@ public class ProjectCommand
 
     public required string Name { get; set; }
 
+    /// <summary>One command, or several lines run one after another like a .bat file (see <see cref="CommandScript"/>).</summary>
     public required string CommandText { get; set; }
+
+    /// <summary>First line, for the one-line command list.</summary>
+    public string FirstLine => CommandText.TrimStart().Split('\n')[0].TrimEnd('\r');
+
+    /// <summary>"+3" when the command has more lines than the first; empty otherwise.</summary>
+    public string MoreLinesLabel
+    {
+        get
+        {
+            var lines = CommandText.Trim().Split('\n').Length;
+            return lines > 1 ? $"+{lines - 1}" : "";
+        }
+    }
 
     public ShellKind Shell { get; set; } = ShellKind.PowerShell;
 
