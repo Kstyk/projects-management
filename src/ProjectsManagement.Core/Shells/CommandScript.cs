@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -15,8 +14,6 @@ namespace ProjectsManagement.Core.Shells;
 public static class CommandScript
 {
     private static readonly TimeSpan KeepScriptsFor = TimeSpan.FromDays(7);
-
-    static CommandScript() => Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 
     public static string ScriptFolder { get; set; } = Path.Combine(Path.GetTempPath(), "ProjectsManagement", "scripts");
 
@@ -39,9 +36,17 @@ public static class CommandScript
             // Windows Terminal runs saved commands through cmd (see ShellStartInfoBuilder).
             case ShellKind.Cmd:
             case ShellKind.WindowsTerminal:
-                // cmd reads batch files in the console's OEM code page, not UTF-8.
-                var oem = Encoding.GetEncoding(CultureInfo.CurrentCulture.TextInfo.OEMCodePage);
-                var batch = Write(".cmd", string.Join("\r\n", lines) + "\r\n", oem);
+                // cmd reads a batch file line by line in the console's code page. That page (e.g. 437 on an
+                // English Windows) may lack letters the script uses, so the file is UTF-8 and the console is
+                // switched to UTF-8 while it runs, then back to the code page it had before.
+                string[] batchLines =
+                [
+                    "@for /f \"tokens=2 delims=:.\" %%c in ('chcp') do @set \"PM_CODEPAGE=%%c\"",
+                    "@chcp 65001 >nul",
+                    .. lines,
+                    "@chcp %PM_CODEPAGE% >nul & set \"PM_CODEPAGE=\"",
+                ];
+                var batch = Write(".cmd", string.Join("\r\n", batchLines) + "\r\n", new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
                 return $"call \"{batch}\"";
 
             case ShellKind.PowerShell:
