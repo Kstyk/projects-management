@@ -3,15 +3,17 @@ using CommunityToolkit.Mvvm.Input;
 using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.OpenWindows;
 using ProjectsManagement.Core.VirtualDesktops;
+using ProjectsManagement.Data;
 using ProjectsManagement.Desktop.Localization;
 using ProjectsManagement.Desktop.Services;
 using Wpf.Ui.Controls;
 
 namespace ProjectsManagement.Desktop.ViewModels;
 
-public partial class OpenWindowsViewModel(MachineContext machines, DialogService dialogs, Notifier notifier) : PageViewModel
+public partial class OpenWindowsViewModel(MachineContext machines, WindowNameStore windowNames, DialogService dialogs, Notifier notifier) : PageViewModel
 {
     private IReadOnlyList<WindowEntry> _allWindows = [];
+    private IReadOnlyDictionary<(long Handle, int ProcessId), string> _names = new Dictionary<(long, int), string>();
     private IReadOnlyList<VirtualDesktopInfo> _desktops = [];
     private ProjectLookup _projects = ProjectLookup.Empty;
 
@@ -61,6 +63,10 @@ public partial class OpenWindowsViewModel(MachineContext machines, DialogService
             _allWindows = await Machine.GetWindowsAsync();
             _desktops = AreDesktopsSupported ? await Machine.GetDesktopsAsync() : [];
             _projects = await ProjectLookup.LoadAsync(Machine);
+            _names = await windowNames.LoadForWindowsAsync(
+                MachineContext.KeyOf(Machine),
+                _allWindows.Select(window => (window.Handle, window.ProcessId)),
+                DateTime.UtcNow);
 
             RefreshDesktopOptions();
             ApplyFilter();
@@ -94,6 +100,29 @@ public partial class OpenWindowsViewModel(MachineContext machines, DialogService
             await Machine.SwitchToDesktopAsync(desktopId);
             await RefreshAsync();
         }
+    }
+
+    /// <summary>Gives the window a name shown only in this app, e.g. to tell Chrome windows apart.</summary>
+    [RelayCommand]
+    private async Task RenameAsync(OpenWindowRow row)
+    {
+        var name = dialogs.PromptText(
+            Strings.Windows_RenameTitle,
+            Strings.FormatWindows_RenameLabel(row.Window.Title),
+            Strings.Common_Save,
+            row.Name ?? "",
+            isMultiline: false);
+
+        if (name is null)
+        {
+            return;
+        }
+
+        await notifier.TryAsync(async () =>
+        {
+            await windowNames.SetAsync(MachineContext.KeyOf(Machine), row.Window.Handle, row.Window.ProcessId, name, DateTime.UtcNow);
+            await RefreshAsync();
+        });
     }
 
     [RelayCommand]
@@ -158,7 +187,7 @@ public partial class OpenWindowsViewModel(MachineContext machines, DialogService
         {
             if (await Machine.MoveWindowToDesktopAsync(row.Window.Handle, desktopId))
             {
-                notifier.Success(Strings.FormatWindows_MovedTo(row.Window.Title, desktop.Label));
+                notifier.Success(Strings.FormatWindows_MovedTo(row.DisplayName, desktop.Label));
             }
             else
             {
@@ -189,11 +218,13 @@ public partial class OpenWindowsViewModel(MachineContext machines, DialogService
         VisibleWindows = _allWindows
             .Where(window => filterId is null || window.IsPinnedToAllDesktops || window.DesktopId == filterId)
             .Where(window => search.Length == 0
+                || (_names.GetValueOrDefault((window.Handle, window.ProcessId))?.Contains(search, StringComparison.CurrentCultureIgnoreCase) ?? false)
                 || window.Title.Contains(search, StringComparison.CurrentCultureIgnoreCase)
                 || window.ProcessName.Contains(search, StringComparison.OrdinalIgnoreCase)
                 || ProjectLookup.Matches(_projects.Find(window.ProjectId), search))
             .Select(window => new OpenWindowRow(
                 window,
+                _names.GetValueOrDefault((window.Handle, window.ProcessId)),
                 _projects.Find(window.ProjectId),
                 Desktops.FirstOrDefault(desktop => desktop.Id == window.DesktopId),
                 isOnOtherDesktop: window.DesktopId is not null && window.DesktopId != currentDesktopId,

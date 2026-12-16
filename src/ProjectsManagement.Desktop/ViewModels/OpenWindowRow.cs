@@ -24,9 +24,10 @@ public sealed partial class OpenWindowRow : ObservableObject
     private readonly Action<OpenWindowRow, DesktopOption> _moveToDesktop;
     private DesktopOption? _desktop;
 
-    public OpenWindowRow(WindowEntry window, Project? project, DesktopOption? desktop, bool isOnOtherDesktop, Action<OpenWindowRow, DesktopOption> moveToDesktop)
+    public OpenWindowRow(WindowEntry window, string? name, Project? project, DesktopOption? desktop, bool isOnOtherDesktop, Action<OpenWindowRow, DesktopOption> moveToDesktop)
     {
         Window = window;
+        Name = name;
         Project = project;
         _desktop = desktop;
         IsOnOtherDesktop = isOnOtherDesktop;
@@ -34,6 +35,14 @@ public sealed partial class OpenWindowRow : ObservableObject
     }
 
     public WindowEntry Window { get; }
+
+    /// <summary>Name the user gave this window in the app, or <c>null</c>.</summary>
+    public string? Name { get; }
+
+    public bool HasName => Name is not null;
+
+    /// <summary>The user's name when there is one, otherwise the window title. Used for sorting and messages.</summary>
+    public string DisplayName => Name ?? Window.Title;
 
     /// <summary>Project the window's process belongs to, if any.</summary>
     public Project? Project { get; }

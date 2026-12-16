@@ -73,13 +73,26 @@
                     <DataGridTemplateColumn
                         Width="4*"
                         Header="{x:Static loc:Strings.Windows_ColumnTitle}"
-                        SortMemberPath="Window.Title">
+                        SortMemberPath="DisplayName">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
-                                <TextBlock
-                                    Style="{StaticResource CellText}"
-                                    Text="{Binding Window.Title}"
-                                    ToolTip="{Binding Window.Title}" />
+                                <!--  The user's name for the window (if any) in front of the real title  -->
+                                <DockPanel VerticalAlignment="Center" ToolTip="{Binding Window.Title}">
+                                    <Border
+                                        Margin="0,0,10,0"
+                                        Padding="8,2"
+                                        VerticalAlignment="Center"
+                                        Background="{DynamicResource Theme.Go}"
+                                        CornerRadius="6"
+                                        DockPanel.Dock="Left"
+                                        Visibility="{Binding HasName, Converter={StaticResource BoolToVisibility}}">
+                                        <TextBlock
+                                            FontWeight="SemiBold"
+                                            Foreground="{DynamicResource Theme.OnGo}"
+                                            Text="{Binding Name}" />
+                                    </Border>
+                                    <TextBlock Style="{StaticResource CellText}" Text="{Binding Window.Title}" />
+                                </DockPanel>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
@@ -126,7 +139,7 @@
                     </DataGridTemplateColumn>
 
                     <!--  Main actions as text; the rarely used ones as small icons with a tooltip  -->
-                    <DataGridTemplateColumn Width="300">
+                    <DataGridTemplateColumn Width="340">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
                                 <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
@@ -137,6 +150,12 @@
                                         Style="{StaticResource QuietButton}"
                                         ToolTip="{x:Static loc:Strings.Windows_GoToDesktop}"
                                         Visibility="{Binding IsOnOtherDesktop, Converter={StaticResource BoolToVisibilityKeepSpace}}" />
+                                    <ui:Button
+                                        Command="{Binding DataContext.RenameCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Icon="{ui:SymbolIcon Rename24}"
+                                        Style="{StaticResource QuietButton}"
+                                        ToolTip="{x:Static loc:Strings.Windows_Rename}" />
                                     <ui:Button
                                         Command="{Binding DataContext.MinimizeCommand, ElementName=Root}"
                                         CommandParameter="{Binding}"

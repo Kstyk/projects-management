@@ -193,7 +193,7 @@ Procesy potomne również zostaną zabite. Niezapisana praca w tym programie prz
   <!-- Windows page -->
   <data name="Windows_Title" xml:space="preserve"><value>Otwarte okna</value></data>
   <data name="Windows_Summary" xml:space="preserve"><value>Okna: {0} z {1}</value></data>
-  <data name="Windows_SearchPlaceholder" xml:space="preserve"><value>Tytuł okna, proces lub projekt</value></data>
+  <data name="Windows_SearchPlaceholder" xml:space="preserve"><value>Nazwa lub tytuł okna, proces, projekt</value></data>
   <data name="Windows_ColumnTitle" xml:space="preserve"><value>Tytuł</value></data>
   <data name="Windows_PathUnavailable" xml:space="preserve"><value>Ścieżka niedostępna</value></data>
   <data name="Windows_Focus" xml:space="preserve"><value>Pokaż na wierzchu</value></data>
@@ -412,4 +412,7 @@ Dodawaj tylko serwery, które znasz: Windows nie sprawdza tożsamości serwerów
   <data name="Validation_FolderMissing" xml:space="preserve"><value>Folder nie istnieje.</value></data>
   <data name="Validation_CommandRequired" xml:space="preserve"><value>Komenda jest wymagana.</value></data>
   <data name="Validation_WorkingFolderRelative" xml:space="preserve"><value>Folder roboczy musi być podany względem folderu projektu, np. „frontend”.</value></data>
+  <data name="Windows_Rename" xml:space="preserve"><value>Nazwij to okno</value></data>
+  <data name="Windows_RenameTitle" xml:space="preserve"><value>Nazwa okna</value></data>
+  <data name="Windows_RenameLabel" xml:space="preserve"><value>Nazwa dla „{0}”. Widoczna tylko w tej aplikacji, obowiązuje, dopóki okno jest otwarte. Zostaw puste, by ją usunąć.</value></data>
 </root>

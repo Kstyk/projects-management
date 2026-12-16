@@ -197,7 +197,7 @@ Child processes are killed too. Unsaved work in that program will be lost.</valu
   <!-- Windows page -->
   <data name="Windows_Title" xml:space="preserve"><value>Open windows</value></data>
   <data name="Windows_Summary" xml:space="preserve"><value>{0} of {1} windows</value></data>
-  <data name="Windows_SearchPlaceholder" xml:space="preserve"><value>Window title, process or project</value></data>
+  <data name="Windows_SearchPlaceholder" xml:space="preserve"><value>Window name or title, process, project</value></data>
   <data name="Windows_ColumnTitle" xml:space="preserve"><value>Title</value></data>
   <data name="Windows_PathUnavailable" xml:space="preserve"><value>Path not available</value></data>
   <data name="Windows_Focus" xml:space="preserve"><value>Bring to front</value></data>
@@ -416,4 +416,7 @@ Add only servers you know: Windows does not verify the identity of servers on th
   <data name="Validation_FolderMissing" xml:space="preserve"><value>The folder does not exist.</value></data>
   <data name="Validation_CommandRequired" xml:space="preserve"><value>Command is required.</value></data>
   <data name="Validation_WorkingFolderRelative" xml:space="preserve"><value>The working folder must be relative to the project folder, e.g. "frontend".</value></data>
+  <data name="Windows_Rename" xml:space="preserve"><value>Name this window</value></data>
+  <data name="Windows_RenameTitle" xml:space="preserve"><value>Window name</value></data>
+  <data name="Windows_RenameLabel" xml:space="preserve"><value>Name for “{0}”. Shown only in this app, kept while the window stays open. Leave empty to remove it.</value></data>
 </root>

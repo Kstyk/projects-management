@@ -222,6 +222,39 @@ namespace ProjectsManagement.Data.Migrations
                     b.ToTable("Servers", (string)null);
                 });
 
+            modelBuilder.Entity("ProjectsManagement.Data.WindowName", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("Handle")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("LastSeenUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MachineKey")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ProcessId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MachineKey", "Handle", "ProcessId")
+                        .IsUnique();
+
+                    b.ToTable("WindowNames");
+                });
+
             modelBuilder.Entity("ProjectsManagement.Core.Projects.ProjectCommand", b =>
                 {
                     b.HasOne("ProjectsManagement.Core.Projects.Project", null)
