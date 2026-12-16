@@ -40,6 +40,14 @@ public sealed partial class TerminalSession : ObservableObject, IDisposable
         _flushTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(16), DispatcherPriority.Background, (_, _) => Flush(), Dispatcher.CurrentDispatcher);
     }
 
+    private static int _lastId;
+
+    /// <summary>Identifies the tab for the Overview ("stop this forgotten terminal").</summary>
+    public int Id { get; } = Interlocked.Increment(ref _lastId);
+
+    /// <summary>When the shell last printed something; a long silence means the tab may be forgotten.</summary>
+    public DateTime LastOutputUtc { get; private set; } = DateTime.UtcNow;
+
     public Project Project { get; }
 
     public string Title { get; }
@@ -113,6 +121,7 @@ public sealed partial class TerminalSession : ObservableObject, IDisposable
         }
 
         Cleared?.Invoke();
+        LastOutputUtc = DateTime.UtcNow;
         Start();
     }
 
@@ -168,6 +177,7 @@ public sealed partial class TerminalSession : ObservableObject, IDisposable
         }
 
         _history.Append(text);
+        LastOutputUtc = DateTime.UtcNow;
         if (_history.Length > MaxHistoryCharacters)
         {
             _history.Remove(0, _history.Length - MaxHistoryCharacters);

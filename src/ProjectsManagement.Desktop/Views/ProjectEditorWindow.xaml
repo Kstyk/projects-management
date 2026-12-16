@@ -119,6 +119,23 @@
                 </ComboBox.ItemTemplate>
             </ComboBox>
 
+            <!--  Optional: lets the Overview warn when something else holds this port  -->
+            <TextBlock Margin="0,0,0,6" Text="{x:Static loc:Strings.ProjectEditor_Port}" />
+            <ui:TextBox
+                Width="140"
+                Margin="0,0,0,4"
+                HorizontalAlignment="Left"
+                FontFamily="{StaticResource CodeFont}"
+                MaxLength="5"
+                PlaceholderText="5173"
+                Text="{Binding PortText, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock
+                Margin="0,0,0,12"
+                FontSize="12"
+                Foreground="{DynamicResource Theme.Muted}"
+                Text="{x:Static loc:Strings.ProjectEditor_PortHint}"
+                TextWrapping="Wrap" />
+
             <TextBlock Margin="0,0,0,6" Text="{x:Static loc:Strings.ProjectEditor_Notes}" />
             <ui:TextBox
                 Height="80"

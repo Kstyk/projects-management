@@ -136,6 +136,49 @@ The folders on disk are not touched.</value></data>
   <data name="Projects_TerminalWindow" xml:space="preserve"><value>Open a terminal in a separate window</value></data>
   <data name="Commands_RunInWindow" xml:space="preserve"><value>Run in a separate window</value></data>
   <data name="CommandEditor_ScriptHint" xml:space="preserve"><value>Several lines run one after another, like a .bat file, written for the shell chosen below: a .cmd script for Command Prompt and Windows Terminal, .ps1 for PowerShell, .sh for Git Bash.</value></data>
+  <data name="ProjectEditor_Port" xml:space="preserve"><value>Port of the dev server (optional)</value></data>
+  <data name="ProjectEditor_PortHint" xml:space="preserve"><value>The Overview warns you when another program holds this port.</value></data>
+  <data name="Validation_Port" xml:space="preserve"><value>The port must be a number from 1 to 65535.</value></data>
+  <data name="Page_Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="Overview_AllClear" xml:space="preserve"><value>All clear</value></data>
+  <data name="Overview_AllClearHint" xml:space="preserve"><value>No program outside your projects holds a development port, and every project folder is in place.</value></data>
+  <data name="Overview_ToTidy" xml:space="preserve"><value>To tidy up: {0}</value></data>
+  <data name="Overview_ToTidyHint" xml:space="preserve"><value>Fix them one by one below, or all at once. Missing folders always wait for your decision.</value></data>
+  <data name="Overview_RingLabel" xml:space="preserve"><value>to tidy up</value></data>
+  <data name="Overview_LegendRunning" xml:space="preserve"><value>Running: {0}</value></data>
+  <data name="Overview_LegendWarnings" xml:space="preserve"><value>Warnings: {0}</value></data>
+  <data name="Overview_LegendProblems" xml:space="preserve"><value>Problems: {0}</value></data>
+  <data name="Overview_FixAll" xml:space="preserve"><value>Tidy up everything</value></data>
+  <data name="Overview_CheckAgain" xml:space="preserve"><value>Check again</value></data>
+  <data name="Overview_CheckedAt" xml:space="preserve"><value>Checked at {0} · {1}</value></data>
+  <data name="Overview_FindingsSection" xml:space="preserve"><value>To tidy up</value></data>
+  <data name="Overview_NoFindings" xml:space="preserve"><value>Nothing to tidy up. The check runs again every minute.</value></data>
+  <data name="Overview_RunningSection" xml:space="preserve"><value>Running now</value></data>
+  <data name="Overview_NothingRunning" xml:space="preserve"><value>No project listens on a port right now.</value></data>
+  <data name="Overview_ForeignPortTitle" xml:space="preserve"><value>{1} outside your projects holds port {0}</value></data>
+  <data name="Overview_ForeignPortDetail" xml:space="preserve"><value>PID {0} · a development port, maybe a server left running</value></data>
+  <data name="Overview_PortTakenTitle" xml:space="preserve"><value>{2} holds port {0} of {1}</value></data>
+  <data name="Overview_PortTakenDetail" xml:space="preserve"><value>PID {0} · {1} cannot start on its own port</value></data>
+  <data name="Overview_MissingFolderTitle" xml:space="preserve"><value>The folder of "{0}" does not exist</value></data>
+  <data name="Overview_ForgottenTitle" xml:space="preserve"><value>Terminal "{0}" has been silent for {1}</value></data>
+  <data name="Overview_Skip" xml:space="preserve"><value>Skip</value></data>
+  <data name="Overview_KillProcess" xml:space="preserve"><value>Kill process</value></data>
+  <data name="Overview_FreePort" xml:space="preserve"><value>Free the port</value></data>
+  <data name="Overview_PickFolder" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="Overview_PickFolderTitle" xml:space="preserve"><value>Where is the folder of "{0}" now?</value></data>
+  <data name="Overview_ShowTerminal" xml:space="preserve"><value>Show</value></data>
+  <data name="Overview_TerminalShown" xml:space="preserve"><value>The terminal is selected at the bottom of the Projects page.</value></data>
+  <data name="Overview_FixAllTitle" xml:space="preserve"><value>Tidy up everything?</value></data>
+  <data name="Overview_FixAllMessage" xml:space="preserve"><value>This will:
+
+{0}
+
+Missing folders are left for you to decide.</value></data>
+  <data name="Overview_FixLineKill" xml:space="preserve"><value>Kill {0} (PID {1}) holding port {2}</value></data>
+  <data name="Overview_FixLineTerminal" xml:space="preserve"><value>Stop the terminal "{0}"</value></data>
+  <data name="Overview_FixedCount" xml:space="preserve"><value>Tidied up: {0}</value></data>
+  <data name="Overview_StopProjectTitle" xml:space="preserve"><value>Stop {0}?</value></data>
+  <data name="Overview_StopProjectMessage" xml:space="preserve"><value>Ends the processes listening on its ports ({0}) and its terminal tabs.</value></data>
   <data name="Common_Project" xml:space="preserve"><value>Project</value></data>
   <data name="Sessions_SearchPlaceholder" xml:space="preserve"><value>Process, PID or project</value></data>
   <data name="Projects_RunningTooltip" xml:space="preserve"><value>Running: its processes listen on these ports</value></data>

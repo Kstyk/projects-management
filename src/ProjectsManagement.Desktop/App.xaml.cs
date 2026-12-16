@@ -146,6 +146,7 @@ public partial class App : Application
         // Pages and window
         services.AddSingleton<TerminalsViewModel>();
         services.AddSingleton<ProjectsViewModel>();
+        services.AddSingleton<OverviewViewModel>();
         services.AddSingleton<PortsViewModel>();
         services.AddSingleton<OpenWindowsViewModel>();
         services.AddSingleton<SessionsViewModel>();

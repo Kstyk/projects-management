@@ -132,6 +132,49 @@ Foldery na dysku pozostaną nietknięte.</value></data>
   <data name="Projects_TerminalWindow" xml:space="preserve"><value>Otwórz terminal w osobnym oknie</value></data>
   <data name="Commands_RunInWindow" xml:space="preserve"><value>Uruchom w osobnym oknie</value></data>
   <data name="CommandEditor_ScriptHint" xml:space="preserve"><value>Kilka linii wykona się po kolei, jak plik .bat, w składni powłoki wybranej niżej: skrypt .cmd dla Wiersza polecenia i Windows Terminal, .ps1 dla PowerShella, .sh dla Git Bash.</value></data>
+  <data name="ProjectEditor_Port" xml:space="preserve"><value>Port serwera deweloperskiego (opcjonalnie)</value></data>
+  <data name="ProjectEditor_PortHint" xml:space="preserve"><value>Przegląd ostrzeże, gdy ten port zajmie inny program.</value></data>
+  <data name="Validation_Port" xml:space="preserve"><value>Port musi być liczbą od 1 do 65535.</value></data>
+  <data name="Page_Overview" xml:space="preserve"><value>Przegląd</value></data>
+  <data name="Overview_AllClear" xml:space="preserve"><value>Wszystko w porządku</value></data>
+  <data name="Overview_AllClearHint" xml:space="preserve"><value>Żaden program spoza Twoich projektów nie trzyma portów deweloperskich, a foldery projektów są na miejscu.</value></data>
+  <data name="Overview_ToTidy" xml:space="preserve"><value>Do uporządkowania: {0}</value></data>
+  <data name="Overview_ToTidyHint" xml:space="preserve"><value>Napraw je po kolei poniżej albo wszystkie naraz. Brakujące foldery zawsze czekają na Twoją decyzję.</value></data>
+  <data name="Overview_RingLabel" xml:space="preserve"><value>do uporządkowania</value></data>
+  <data name="Overview_LegendRunning" xml:space="preserve"><value>Działa: {0}</value></data>
+  <data name="Overview_LegendWarnings" xml:space="preserve"><value>Ostrzeżenia: {0}</value></data>
+  <data name="Overview_LegendProblems" xml:space="preserve"><value>Problemy: {0}</value></data>
+  <data name="Overview_FixAll" xml:space="preserve"><value>Uporządkuj wszystko</value></data>
+  <data name="Overview_CheckAgain" xml:space="preserve"><value>Sprawdź ponownie</value></data>
+  <data name="Overview_CheckedAt" xml:space="preserve"><value>Sprawdzono o {0} · {1}</value></data>
+  <data name="Overview_FindingsSection" xml:space="preserve"><value>Do uporządkowania</value></data>
+  <data name="Overview_NoFindings" xml:space="preserve"><value>Nic do uporządkowania. Sprawdzenie powtarza się co minutę.</value></data>
+  <data name="Overview_RunningSection" xml:space="preserve"><value>Działa teraz</value></data>
+  <data name="Overview_NothingRunning" xml:space="preserve"><value>Żaden projekt nie nasłuchuje teraz na porcie.</value></data>
+  <data name="Overview_ForeignPortTitle" xml:space="preserve"><value>Port {0} trzyma {1} spoza Twoich projektów</value></data>
+  <data name="Overview_ForeignPortDetail" xml:space="preserve"><value>PID {0} · port deweloperski, może pozostawiony serwer</value></data>
+  <data name="Overview_PortTakenTitle" xml:space="preserve"><value>Port {0} projektu {1} zajmuje {2}</value></data>
+  <data name="Overview_PortTakenDetail" xml:space="preserve"><value>PID {0} · {1} nie wystartuje na swoim porcie</value></data>
+  <data name="Overview_MissingFolderTitle" xml:space="preserve"><value>Folder projektu „{0}” nie istnieje</value></data>
+  <data name="Overview_ForgottenTitle" xml:space="preserve"><value>Terminal „{0}” od {1} nic nie wypisał</value></data>
+  <data name="Overview_Skip" xml:space="preserve"><value>Pomiń</value></data>
+  <data name="Overview_KillProcess" xml:space="preserve"><value>Zabij proces</value></data>
+  <data name="Overview_FreePort" xml:space="preserve"><value>Zwolnij port</value></data>
+  <data name="Overview_PickFolder" xml:space="preserve"><value>Wskaż folder</value></data>
+  <data name="Overview_PickFolderTitle" xml:space="preserve"><value>Gdzie jest teraz folder projektu „{0}”?</value></data>
+  <data name="Overview_ShowTerminal" xml:space="preserve"><value>Pokaż</value></data>
+  <data name="Overview_TerminalShown" xml:space="preserve"><value>Terminal jest zaznaczony na dole strony Projekty.</value></data>
+  <data name="Overview_FixAllTitle" xml:space="preserve"><value>Uporządkować wszystko?</value></data>
+  <data name="Overview_FixAllMessage" xml:space="preserve"><value>Zostanie wykonane:
+
+{0}
+
+Brakujące foldery zostają do Twojej decyzji.</value></data>
+  <data name="Overview_FixLineKill" xml:space="preserve"><value>Zabij {0} (PID {1}) trzymający port {2}</value></data>
+  <data name="Overview_FixLineTerminal" xml:space="preserve"><value>Zatrzymaj terminal „{0}”</value></data>
+  <data name="Overview_FixedCount" xml:space="preserve"><value>Uporządkowano: {0}</value></data>
+  <data name="Overview_StopProjectTitle" xml:space="preserve"><value>Zatrzymać {0}?</value></data>
+  <data name="Overview_StopProjectMessage" xml:space="preserve"><value>Kończy procesy nasłuchujące na jego portach ({0}) i jego karty terminala.</value></data>
   <data name="Common_Project" xml:space="preserve"><value>Projekt</value></data>
   <data name="Sessions_SearchPlaceholder" xml:space="preserve"><value>Proces, PID lub projekt</value></data>
   <data name="Projects_RunningTooltip" xml:space="preserve"><value>Działa: jego procesy nasłuchują na tych portach</value></data>

@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ProjectsManagement.Core.Health;
 using ProjectsManagement.Core.Projects;
 using ProjectsManagement.Core.Shells;
 using ProjectsManagement.Core.Terminals;
@@ -54,6 +55,15 @@ public sealed partial class TerminalsViewModel(ShellLocator locator, Notifier no
             OnPropertyChanged(nameof(HasSessions));
         });
     }
+
+    /// <summary>Running tabs as the Overview check sees them.</summary>
+    public IReadOnlyList<RunningTerminal> RunningTerminals() =>
+        Sessions
+            .Where(session => session.IsRunning)
+            .Select(session => new RunningTerminal(session.Id, session.Title, session.Project.Id, session.LastOutputUtc))
+            .ToList();
+
+    public TerminalSession? Find(int id) => Sessions.FirstOrDefault(session => session.Id == id);
 
     [RelayCommand]
     private void Close(TerminalSession session)

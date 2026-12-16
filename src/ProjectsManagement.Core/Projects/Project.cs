@@ -35,6 +35,11 @@ public class Project
 
     public string LineColor => ProjectLine.Palette[(ColorIndex ?? ProjectLine.DefaultColorIndex(Id)) % ProjectLine.Palette.Count];
 
+    /// <summary>
+    /// The port the project's dev server uses (e.g. 5173), if set. The Overview warns when something else holds it.
+    /// </summary>
+    public int? Port { get; set; }
+
     public List<ProjectCommand> Commands { get; set; } = [];
 
     /// <summary>

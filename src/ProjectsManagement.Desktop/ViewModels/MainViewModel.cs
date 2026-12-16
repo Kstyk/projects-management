@@ -19,6 +19,7 @@ public partial class MainViewModel : ObservableObject
     private UpdateInfo? _availableUpdate;
 
     public MainViewModel(
+        OverviewViewModel overview,
         ProjectsViewModel projects,
         PortsViewModel ports,
         OpenWindowsViewModel openWindows,
@@ -35,9 +36,11 @@ public partial class MainViewModel : ObservableObject
         _notifier = notifier;
         _machines = machines;
 
-        _allPages = [projects, ports, openWindows, sessions, machinesPage, settings];
+        _allPages = [overview, projects, ports, openWindows, sessions, machinesPage, settings];
         Pages = [.. _allPages];
-        CurrentPage = projects;
+
+        // Like a cleaner's health check: the app opens on what needs attention.
+        CurrentPage = overview;
         SelectedMachine = machines.Current;
         machines.Machines.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasRemoteMachines));
 

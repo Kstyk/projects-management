@@ -11,6 +11,15 @@ public abstract class PageViewModel : ObservableObject
 
     public abstract SymbolRegular Icon { get; }
 
+    private int _badge;
+
+    /// <summary>Count shown on the menu tile (e.g. things to tidy up); 0 hides it.</summary>
+    public int Badge
+    {
+        get => _badge;
+        protected set => SetProperty(ref _badge, value);
+    }
+
     /// <summary>
     /// What the selected machine must support for this page to appear in the menu.
     /// <see cref="MachineCapabilities.None"/> means the page is always shown.

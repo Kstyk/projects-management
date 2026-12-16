@@ -85,6 +85,7 @@ public sealed class ProjectRepository(IDbContextFactory<AppDbContext> contextFac
         stored.DefaultShell = project.DefaultShell;
         stored.Code = string.IsNullOrWhiteSpace(project.Code) ? null : project.Code.Trim().ToUpperInvariant();
         stored.ColorIndex = project.ColorIndex;
+        stored.Port = project.Port;
 
         await db.SaveChangesAsync();
     }
