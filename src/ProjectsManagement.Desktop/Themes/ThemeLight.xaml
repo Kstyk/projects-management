@@ -1,0 +1,34 @@
+<!--
+    Light palette. Swapped at runtime with ThemeDark.xaml by AppThemeService; every colour is used
+    through DynamicResource, so a switch repaints at once. Keys are the same in both files.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--  Page and cards  -->
+    <SolidColorBrush x:Key="Theme.Background" Color="#EEF1F4" />
+    <SolidColorBrush x:Key="Theme.Panel" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Theme.Raised" Color="#F4F6F8" />
+    <SolidColorBrush x:Key="Theme.Rule" Color="#E1E6EC" />
+    <SolidColorBrush x:Key="Theme.Text" Color="#1E2733" />
+    <SolidColorBrush x:Key="Theme.Muted" Color="#6B7785" />
+    <SolidColorBrush x:Key="Theme.Selection" Color="#E6F4EA" />
+
+    <!--  Status: fine, needs a look, broken  -->
+    <SolidColorBrush x:Key="Theme.Ok" Color="#3BA55C" />
+    <SolidColorBrush x:Key="Theme.Warn" Color="#E8A33A" />
+    <SolidColorBrush x:Key="Theme.Danger" Color="#DD5A4E" />
+    <SolidColorBrush x:Key="Theme.DangerSoft" Color="#FCEBE9" />
+    <SolidColorBrush x:Key="Theme.DangerOnSoft" Color="#B53D33" />
+
+    <!--  The one action colour: primary buttons, the active menu tile  -->
+    <SolidColorBrush x:Key="Theme.Go" Color="#3BA55C" />
+    <SolidColorBrush x:Key="Theme.GoEdge" Color="#2E8A4B" />
+    <SolidColorBrush x:Key="Theme.OnGo" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Theme.Secondary" Color="#EAEEF2" />
+    <SolidColorBrush x:Key="Theme.SecondaryHover" Color="#DFE4EA" />
+
+    <!--  The dark side menu and title bar stay dark in the light theme too  -->
+    <SolidColorBrush x:Key="Theme.Sidebar" Color="#223040" />
+    <SolidColorBrush x:Key="Theme.SidebarActive" Color="#2C3C4F" />
+    <SolidColorBrush x:Key="Theme.SidebarHover" Color="#28374A" />
+    <SolidColorBrush x:Key="Theme.SidebarText" Color="#C9D3DE" />
+</ResourceDictionary>

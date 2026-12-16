@@ -20,7 +20,7 @@
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">
 
-    <StackPanel Background="{DynamicResource Linie.Background}">
+    <StackPanel Background="{DynamicResource Theme.Background}">
         <ui:TitleBar
             Title="{x:Static loc:Strings.Machines_Add}"
             ShowMaximize="False"
@@ -46,7 +46,7 @@
                             Padding="10,8"
                             HorizontalContentAlignment="Stretch"
                             Background="Transparent"
-                            BorderBrush="{DynamicResource Linie.Rule}"
+                            BorderBrush="{DynamicResource Theme.Rule}"
                             BorderThickness="0,0,0,1"
                             Command="{Binding DataContext.UseAgentCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                             CommandParameter="{Binding}"
@@ -54,12 +54,12 @@
                             <DockPanel>
                                 <TextBlock
                                     DockPanel.Dock="Right"
-                                    Foreground="{DynamicResource Linie.Muted}"
+                                    Foreground="{DynamicResource Theme.Muted}"
                                     Style="{StaticResource Code}"
                                     Text="{Binding AddressWithPort}" />
                                 <TextBlock
                                     FontWeight="Bold"
-                                    Foreground="{DynamicResource Linie.Text}"
+                                    Foreground="{DynamicResource Theme.Text}"
                                     Text="{Binding Name}" />
                             </DockPanel>
                         </Button>
@@ -68,7 +68,7 @@
             </ItemsControl>
             <TextBlock
                 Margin="0,0,0,16"
-                Foreground="{DynamicResource Linie.Muted}"
+                Foreground="{DynamicResource Theme.Muted}"
                 Text="{Binding DiscoveryStatus}"
                 TextWrapping="Wrap" />
 
@@ -88,7 +88,7 @@
                 Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}" />
             <TextBlock
                 Margin="0,0,0,16"
-                Foreground="{DynamicResource Linie.Muted}"
+                Foreground="{DynamicResource Theme.Muted}"
                 Text="{x:Static loc:Strings.AddMachine_CodeHint}"
                 TextWrapping="Wrap" />
 

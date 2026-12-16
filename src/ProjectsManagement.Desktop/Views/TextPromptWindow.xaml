@@ -13,7 +13,7 @@
     WindowBackdropType="None"
     WindowStartupLocation="CenterOwner">
 
-    <StackPanel Background="{DynamicResource Linie.Background}">
+    <StackPanel Background="{DynamicResource Theme.Background}">
         <ui:TitleBar
             x:Name="TitleBar"
             ShowMaximize="False"

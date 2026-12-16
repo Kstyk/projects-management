@@ -1,6 +1,7 @@
 <!--
-    Shared building blocks of the "Linie" look. Colours come from LinieDark/LinieLight.xaml
-    (DynamicResource, so a theme switch applies at once); the accent is the Windows accent.
+    Shared building blocks of the app's look: a dark side menu, light (or dark) pages with rounded
+    cards, one green action colour. Colours come from ThemeLight.xaml / ThemeDark.xaml through
+    DynamicResource, so a theme switch applies at once.
 -->
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -21,28 +22,28 @@
     <!--  ============================================================ type  -->
 
     <Style x:Key="PageTitle" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="30" />
+        <Setter Property="FontSize" Value="26" />
         <Setter Property="FontWeight" Value="ExtraBold" />
-        <Setter Property="Foreground" Value="{DynamicResource Linie.Text}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
     </Style>
 
     <!--  One line under the page title saying what is on the page, e.g. "5 projects"  -->
     <Style x:Key="Lede" TargetType="TextBlock">
         <Setter Property="Margin" Value="0,2,0,16" />
         <Setter Property="FontSize" Value="14" />
-        <Setter Property="Foreground" Value="{DynamicResource Linie.Muted}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Muted}" />
     </Style>
 
-    <!--  Small capitals above a section, like the labels on a transit map  -->
+    <!--  Small label above a section inside a card ("DO UPORZĄDKOWANIA", "KOMENDY")  -->
     <Style x:Key="SectionLabel" TargetType="TextBlock">
         <Setter Property="Margin" Value="0,0,0,10" />
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="Foreground" Value="{DynamicResource Linie.Muted}" />
+        <Setter Property="FontWeight" Value="ExtraBold" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Muted}" />
     </Style>
 
     <Style x:Key="Muted" TargetType="TextBlock">
-        <Setter Property="Foreground" Value="{DynamicResource Linie.Muted}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Muted}" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
@@ -59,8 +60,28 @@
         padding (11,5,11,6) button text sits about 3 px high. Moving 3 px of padding from the
         bottom to the top centres it without changing the button's height.
     -->
+    <!--
+        Buttons are soft grey boxes; Appearance="Primary" turns one into the green action
+        (WPF-UI paints it with the accent, which AppThemeService sets to the same green).
+    -->
     <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">
-        <Setter Property="Padding" Value="11,8,11,3" />
+        <Setter Property="Padding" Value="13,9,13,4" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="{DynamicResource Theme.Secondary}" />
+        <Setter Property="MouseOverBackground" Value="{DynamicResource Theme.SecondaryHover}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
+        <Style.Triggers>
+            <!--  The green action: same green in both themes (WPF-UI would lighten the accent on dark)  -->
+            <Trigger Property="Appearance" Value="Primary">
+                <Setter Property="Background" Value="{DynamicResource Theme.Go}" />
+                <Setter Property="MouseOverBackground" Value="{DynamicResource Theme.GoEdge}" />
+                <Setter Property="PressedBackground" Value="{DynamicResource Theme.GoEdge}" />
+                <Setter Property="Foreground" Value="{DynamicResource Theme.OnGo}" />
+                <Setter Property="PressedForeground" Value="{DynamicResource Theme.OnGo}" />
+            </Trigger>
+        </Style.Triggers>
         <Style.Resources>
             <!--  Icons have no such extra space, so they move back up by the same 3 px  -->
             <Style TargetType="ui:SymbolIcon">
@@ -73,27 +94,71 @@
         </Style.Resources>
     </Style>
 
-    <!--  Secondary actions: text only, no box, so the primary action stands out  -->
+    <!--  Rare or secondary actions inside rows: text only, no box  -->
     <Style
         x:Key="QuietButton"
         BasedOn="{StaticResource {x:Type ui:Button}}"
         TargetType="ui:Button">
         <Setter Property="Appearance" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Foreground" Value="{DynamicResource Linie.Muted}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="MouseOverBackground" Value="{DynamicResource Theme.Raised}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Muted}" />
     </Style>
 
     <Style
         x:Key="DangerTextButton"
         BasedOn="{StaticResource QuietButton}"
         TargetType="ui:Button">
-        <Setter Property="Foreground" Value="{DynamicResource Linie.Danger}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Danger}" />
+    </Style>
+
+    <!--  A fix that removes or ends something ("Zabij proces", "Usuń z listy"): soft red box  -->
+    <Style
+        x:Key="DangerSoftButton"
+        BasedOn="{StaticResource {x:Type ui:Button}}"
+        TargetType="ui:Button">
+        <Setter Property="Background" Value="{DynamicResource Theme.DangerSoft}" />
+        <Setter Property="MouseOverBackground" Value="{DynamicResource Theme.DangerSoft}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.DangerOnSoft}" />
+    </Style>
+
+    <!--  The one big action of a page ("Uporządkuj wszystko")  -->
+    <Style
+        x:Key="BigGoButton"
+        BasedOn="{StaticResource {x:Type ui:Button}}"
+        TargetType="ui:Button">
+        <Setter Property="Appearance" Value="Primary" />
+        <Setter Property="Padding" Value="20,15,20,10" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="ExtraBold" />
+        <Setter Property="CornerRadius" Value="10" />
+    </Style>
+
+    <!--  ============================================================ cards  -->
+
+    <!--  White (or dark grey) rounded panel on the page background; everything on a page sits in one  -->
+    <Style x:Key="Card" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Theme.Panel}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.Rule}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="20,18" />
+    </Style>
+
+    <!--  A card around a table: the table brings its own padding  -->
+    <Style
+        x:Key="TableCard"
+        BasedOn="{StaticResource Card}"
+        TargetType="Border">
+        <Setter Property="Padding" Value="8,10,8,6" />
     </Style>
 
     <!--  ============================================================ lists  -->
 
-    <!--  A list row separated by a hairline; the selected row gets a panel colour and an accent bar  -->
-    <Style x:Key="LinieRow" TargetType="ListBoxItem">
+    <!--  A list row separated by a hairline; the selected row gets a green tint and a green bar  -->
+    <Style x:Key="ListRow" TargetType="ListBoxItem">
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <Setter.Value>
@@ -102,7 +167,7 @@
                         x:Name="Row"
                         Padding="10,10"
                         Background="Transparent"
-                        BorderBrush="{DynamicResource Linie.Rule}"
+                        BorderBrush="{DynamicResource Theme.Rule}"
                         BorderThickness="0,0,0,1">
                         <Grid>
                             <Rectangle
@@ -110,17 +175,17 @@
                                 Width="3"
                                 Margin="-10,-10,0,-10"
                                 HorizontalAlignment="Left"
-                                Fill="{DynamicResource AccentFillColorDefaultBrush}"
+                                Fill="{DynamicResource Theme.Go}"
                                 Visibility="Collapsed" />
                             <ContentPresenter />
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Row" Property="Background" Value="{DynamicResource Linie.Panel}" />
+                            <Setter TargetName="Row" Property="Background" Value="{DynamicResource Theme.Raised}" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Row" Property="Background" Value="{DynamicResource Linie.Panel}" />
+                            <Setter TargetName="Row" Property="Background" Value="{DynamicResource Theme.Selection}" />
                             <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -132,13 +197,13 @@
     <!--  ============================================================ tables  -->
 
     <Style
-        x:Key="LinieGridHeader"
+        x:Key="DataTableHeader"
         BasedOn="{StaticResource {x:Type DataGridColumnHeader}}"
         TargetType="DataGridColumnHeader">
-        <Setter Property="Background" Value="{DynamicResource Linie.Background}" />
-        <Setter Property="Foreground" Value="{DynamicResource Linie.Muted}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource Linie.Text}" />
-        <Setter Property="BorderThickness" Value="0,0,0,2" />
+        <Setter Property="Background" Value="{DynamicResource Theme.Panel}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Muted}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Theme.Rule}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
         <Setter Property="Padding" Value="12,0,12,8" />
         <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="Bold" />
@@ -155,7 +220,7 @@
                             Margin="6,0,0,1"
                             VerticalAlignment="Center"
                             Data="M0,5 L4,0 L8,5 Z"
-                            Fill="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                            Fill="{DynamicResource Theme.Go}"
                             RenderTransformOrigin="0.5,0.5"
                             Stretch="Fill"
                             Visibility="Collapsed" />
@@ -163,7 +228,7 @@
                     <DataTemplate.Triggers>
                         <DataTrigger Binding="{Binding SortDirection, RelativeSource={RelativeSource AncestorType=DataGridColumnHeader}}" Value="Ascending">
                             <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="HeaderText" Property="Foreground" Value="{DynamicResource Linie.Text}" />
+                            <Setter TargetName="HeaderText" Property="Foreground" Value="{DynamicResource Theme.Text}" />
                         </DataTrigger>
                         <DataTrigger Binding="{Binding SortDirection, RelativeSource={RelativeSource AncestorType=DataGridColumnHeader}}" Value="Descending">
                             <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
@@ -172,7 +237,7 @@
                                     <ScaleTransform ScaleY="-1" />
                                 </Setter.Value>
                             </Setter>
-                            <Setter TargetName="HeaderText" Property="Foreground" Value="{DynamicResource Linie.Text}" />
+                            <Setter TargetName="HeaderText" Property="Foreground" Value="{DynamicResource Theme.Text}" />
                         </DataTrigger>
                     </DataTemplate.Triggers>
                 </DataTemplate>
@@ -180,9 +245,9 @@
         </Setter>
     </Style>
 
-    <!--  Read-only data table. Opaque, so the decorative backdrop never shows through the data.  -->
+    <!--  Read-only data table, meant to sit in a TableCard  -->
     <Style
-        x:Key="LinieGrid"
+        x:Key="DataTable"
         BasedOn="{StaticResource {x:Type DataGrid}}"
         TargetType="DataGrid">
         <Setter Property="AutoGenerateColumns" Value="False" />
@@ -192,12 +257,12 @@
         <Setter Property="SelectionMode" Value="Single" />
         <Setter Property="HeadersVisibility" Value="Column" />
         <Setter Property="GridLinesVisibility" Value="Horizontal" />
-        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource Linie.Rule}" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource Theme.Rule}" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Background" Value="{DynamicResource Linie.Background}" />
-        <Setter Property="RowBackground" Value="{DynamicResource Linie.Background}" />
-        <Setter Property="AlternatingRowBackground" Value="{DynamicResource Linie.Background}" />
-        <Setter Property="ColumnHeaderStyle" Value="{StaticResource LinieGridHeader}" />
+        <Setter Property="Background" Value="{DynamicResource Theme.Panel}" />
+        <Setter Property="RowBackground" Value="{DynamicResource Theme.Panel}" />
+        <Setter Property="AlternatingRowBackground" Value="{DynamicResource Theme.Panel}" />
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource DataTableHeader}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="CellStyle">
@@ -212,7 +277,6 @@
                         <Trigger Property="IsSelected" Value="True">
                             <Setter Property="Background" Value="Transparent" />
                             <Setter Property="BorderBrush" Value="Transparent" />
-                            <Setter Property="Foreground" Value="{DynamicResource Linie.Background}" />
                         </Trigger>
                     </Style.Triggers>
                 </Style>
@@ -220,17 +284,16 @@
         </Setter>
         <Setter Property="RowStyle">
             <Setter.Value>
-                <!--  Selected row is inverted (light on the dark theme, dark on the light one), like a lit-up departures board line  -->
+                <!--  Selected row gets a soft green tint, the same in every table and list  -->
                 <Style BasedOn="{StaticResource {x:Type DataGridRow}}" TargetType="DataGridRow">
-                    <Setter Property="Background" Value="{DynamicResource Linie.Background}" />
-                    <Setter Property="Foreground" Value="{DynamicResource Linie.Text}" />
+                    <Setter Property="Background" Value="{DynamicResource Theme.Panel}" />
+                    <Setter Property="Foreground" Value="{DynamicResource Theme.Text}" />
                     <Style.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource Linie.Panel}" />
+                            <Setter Property="Background" Value="{DynamicResource Theme.Raised}" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource Linie.Text}" />
-                            <Setter Property="Foreground" Value="{DynamicResource Linie.Background}" />
+                            <Setter Property="Background" Value="{DynamicResource Theme.Selection}" />
                         </Trigger>
                     </Style.Triggers>
                 </Style>
@@ -244,7 +307,7 @@
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="FontFamily" Value="{StaticResource CodeFont}" />
         <Setter Property="FontSize" Value="13" />
-        <Setter Property="Foreground" Value="{DynamicResource Linie.Muted}" />
+        <Setter Property="Foreground" Value="{DynamicResource Theme.Muted}" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </Style>
 
@@ -254,12 +317,13 @@
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </Style>
 
-    <!--  A form section on Settings / Computers: no card, just space and a hairline  -->
-    <Style x:Key="LinieSection" TargetType="Border">
-        <Setter Property="Margin" Value="0,0,0,20" />
-        <Setter Property="Padding" Value="0,0,0,20" />
-        <Setter Property="BorderBrush" Value="{DynamicResource Linie.Rule}" />
-        <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <!--  A form section on Settings / Computers: one card per topic  -->
+    <Style
+        x:Key="FormSection"
+        BasedOn="{StaticResource Card}"
+        TargetType="Border">
+        <Setter Property="Margin" Value="0,0,0,16" />
+        <Setter Property="Padding" Value="24,20" />
     </Style>
 
     <!--  ============================================================ line bullet  -->
@@ -317,7 +381,7 @@
             ToolTip="{Binding Name}" />
         <DataTemplate.Triggers>
             <DataTrigger Binding="{Binding Color}" Value="{x:Null}">
-                <Setter TargetName="Logo" Property="Fill" Value="{DynamicResource Linie.Text}" />
+                <Setter TargetName="Logo" Property="Fill" Value="{DynamicResource Theme.Text}" />
             </DataTrigger>
         </DataTemplate.Triggers>
     </DataTemplate>
@@ -332,7 +396,7 @@
             <TextBlock
                 VerticalAlignment="Center"
                 FontSize="12"
-                Foreground="{DynamicResource Linie.Muted}"
+                Foreground="{DynamicResource Theme.Muted}"
                 Text="{Binding Name}" />
         </StackPanel>
     </DataTemplate>

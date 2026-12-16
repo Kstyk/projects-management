@@ -19,7 +19,7 @@
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">
 
-    <StackPanel Background="{DynamicResource Linie.Background}">
+    <StackPanel Background="{DynamicResource Theme.Background}">
         <ui:TitleBar
             Title="{Binding DialogTitle}"
             ShowMaximize="False"
@@ -75,7 +75,7 @@
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsSelected" Value="True">
-                                                <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource Linie.Text}" />
+                                                <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource Theme.Text}" />
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>

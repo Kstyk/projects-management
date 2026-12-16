@@ -19,7 +19,7 @@
             <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
         <Style x:Key="Hint" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{DynamicResource Linie.Muted}" />
+            <Setter Property="Foreground" Value="{DynamicResource Theme.Muted}" />
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
@@ -29,14 +29,14 @@
         <StackPanel
             MaxWidth="820"
             HorizontalAlignment="Left"
-            Background="{DynamicResource Linie.Background}">
+            Background="{DynamicResource Theme.Background}">
             <TextBlock
                 Margin="0,0,0,20"
                 Style="{StaticResource PageTitle}"
                 Text="{x:Static loc:Strings.Page_Settings}" />
 
             <!--  Theme  -->
-            <Border Style="{StaticResource LinieSection}">
+            <Border Style="{StaticResource FormSection}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_ThemeSection}" />
                     <ComboBox
@@ -49,7 +49,7 @@
             </Border>
 
             <!--  Language  -->
-            <Border Style="{StaticResource LinieSection}">
+            <Border Style="{StaticResource FormSection}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_LanguageSection}" />
                     <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Settings_LanguageHint}" />
@@ -63,7 +63,7 @@
             </Border>
 
             <!--  Background  -->
-            <Border Style="{StaticResource LinieSection}">
+            <Border Style="{StaticResource FormSection}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_BackgroundSection}" />
                     <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Settings_BackgroundHint}" />
@@ -76,7 +76,7 @@
             </Border>
 
             <!--  Tools  -->
-            <Border Style="{StaticResource LinieSection}">
+            <Border Style="{StaticResource FormSection}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_ToolsSection}" />
                     <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Settings_ToolsHint}" />
@@ -108,7 +108,7 @@
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
                                         FontFamily="{StaticResource CodeFont}"
-                                        Foreground="{DynamicResource Linie.Muted}"
+                                        Foreground="{DynamicResource Theme.Muted}"
                                         Text="{Binding Location}"
                                         TextTrimming="CharacterEllipsis"
                                         ToolTip="{Binding Location}" />
@@ -130,7 +130,7 @@
             </Border>
 
             <!--  Updates  -->
-            <Border Style="{StaticResource LinieSection}">
+            <Border Style="{StaticResource FormSection}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_UpdatesSection}" />
                     <TextBlock Style="{StaticResource Hint}">
@@ -160,7 +160,7 @@
                 Icon="{ui:SymbolIcon Save24}" />
 
             <!--  Data  -->
-            <Border Style="{StaticResource LinieSection}">
+            <Border Style="{StaticResource FormSection}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_DataSection}" />
                     <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:Strings.Settings_DataHint}" />
@@ -182,14 +182,14 @@
                     </WrapPanel>
                     <TextBlock
                         FontFamily="{StaticResource CodeFont}"
-                        Foreground="{DynamicResource Linie.Muted}"
+                        Foreground="{DynamicResource Theme.Muted}"
                         Text="{Binding DataFolder}" />
                 </StackPanel>
             </Border>
 
             <!--  Administrator  -->
             <Border
-                Style="{StaticResource LinieSection}"
+                Style="{StaticResource FormSection}"
                 Visibility="{Binding IsAdministrator, Converter={StaticResource InverseBoolToVisibility}}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static loc:Strings.Settings_AdminSection}" />

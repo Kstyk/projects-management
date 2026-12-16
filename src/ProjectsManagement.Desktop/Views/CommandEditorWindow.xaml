@@ -19,7 +19,7 @@
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">
 
-    <StackPanel Background="{DynamicResource Linie.Background}">
+    <StackPanel Background="{DynamicResource Theme.Background}">
         <ui:TitleBar
             Title="{Binding DialogTitle}"
             ShowMaximize="False"
@@ -51,7 +51,7 @@
             <TextBlock
                 Margin="0,0,0,12"
                 FontSize="12"
-                Foreground="{DynamicResource Linie.Muted}"
+                Foreground="{DynamicResource Theme.Muted}"
                 Text="{x:Static loc:Strings.CommandEditor_ScriptHint}"
                 TextWrapping="Wrap" />
 

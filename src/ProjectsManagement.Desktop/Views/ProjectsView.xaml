@@ -33,29 +33,39 @@
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="400" />
-                <ColumnDefinition Width="28" />
+                <ColumnDefinition Width="20" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.ColumnSpan="3">
+                <TextBlock Style="{StaticResource PageTitle}" Text="{x:Static loc:Strings.Page_Projects}" />
+                <TextBlock
+                    Style="{StaticResource Lede}"
+                    Text="{Binding ProjectSummary}"
+                    ToolTip="{x:Static loc:Strings.Projects_MultiSelectHint}" />
+            </StackPanel>
+
 
             <!--  ============================================================ project list  -->
-            <Grid Grid.Column="0">
+            <Border
+                Grid.Row="1"
+                Grid.Column="0"
+                Padding="14,14,8,8"
+                Style="{StaticResource Card}">
+            <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <StackPanel Grid.Row="0">
-                    <TextBlock Style="{StaticResource PageTitle}" Text="{x:Static loc:Strings.Page_Projects}" />
-                    <TextBlock
-                        Style="{StaticResource Lede}"
-                        Text="{Binding ProjectSummary}"
-                        ToolTip="{x:Static loc:Strings.Projects_MultiSelectHint}" />
-                </StackPanel>
 
-                <DockPanel Grid.Row="1" Margin="0,0,0,14">
+                <DockPanel Grid.Row="0" Margin="0,0,6,12">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                         <ui:Button
                             Margin="10,0,0,0"
@@ -79,7 +89,7 @@
 
                 <!--  For a remote computer: its projects are listed but edited over there  -->
                 <TextBlock
-                    Grid.Row="2"
+                    Grid.Row="1"
                     Margin="0,0,0,10"
                     Style="{StaticResource Muted}"
                     Text="{Binding RemoteHint}"
@@ -87,7 +97,7 @@
 
                 <!--  Shown once several projects are selected with Ctrl/Shift+click  -->
                 <DockPanel
-                    Grid.Row="3"
+                    Grid.Row="2"
                     Margin="0,0,0,10"
                     Visibility="{Binding HasMultipleSelection, Converter={StaticResource BoolToVisibility}}">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -109,10 +119,10 @@
 
                 <ListBox
                     x:Name="ProjectList"
-                    Grid.Row="4"
+                    Grid.Row="3"
                     Background="Transparent"
                     BorderThickness="0"
-                    ItemContainerStyle="{StaticResource LinieRow}"
+                    ItemContainerStyle="{StaticResource ListRow}"
                     ItemsSource="{Binding ProjectsView}"
                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                     SelectedItem="{Binding SelectedProject}"
@@ -153,19 +163,19 @@
                                         <TextBlock
                                             FontSize="15"
                                             FontWeight="Bold"
-                                            Foreground="{DynamicResource Linie.Text}"
+                                            Foreground="{DynamicResource Theme.Text}"
                                             Text="{Binding Name}"
                                             TextTrimming="CharacterEllipsis" />
                                     </DockPanel>
                                     <TextBlock
                                         FontSize="11"
-                                        Foreground="{DynamicResource Linie.Muted}"
+                                        Foreground="{DynamicResource Theme.Muted}"
                                         Style="{StaticResource Code}"
                                         Text="{Binding Path}"
                                         ToolTip="{Binding Path}" />
                                     <TextBlock
                                         FontSize="12"
-                                        Foreground="{DynamicResource Linie.Danger}"
+                                        Foreground="{DynamicResource Theme.Danger}"
                                         Text="{x:Static loc:Strings.Projects_FolderMissing}"
                                         Visibility="{Binding FolderExists, Converter={StaticResource InverseBoolToVisibility}}" />
                                 </StackPanel>
@@ -187,10 +197,10 @@
                                         Height="7"
                                         Margin="0,0,6,0"
                                         VerticalAlignment="Center"
-                                        Fill="{DynamicResource Linie.Ok}" />
+                                        Fill="{DynamicResource Theme.Ok}" />
                                     <TextBlock
                                         FontSize="11"
-                                        Foreground="{DynamicResource Linie.Ok}"
+                                        Foreground="{DynamicResource Theme.Ok}"
                                         Style="{StaticResource Code}">
                                         <TextBlock.Text>
                                             <MultiBinding Converter="{StaticResource ProjectPorts}">
@@ -205,7 +215,7 @@
                                     Margin="8,0,0,0"
                                     VerticalAlignment="Center"
                                     Filled="True"
-                                    Foreground="{DynamicResource Linie.Muted}"
+                                    Foreground="{DynamicResource Theme.Muted}"
                                     Symbol="Star24"
                                     Visibility="{Binding IsFavorite, Converter={StaticResource BoolToVisibility}}" />
                             </Grid>
@@ -215,7 +225,7 @@
 
                 <!--  First run  -->
                 <StackPanel
-                    Grid.Row="4"
+                    Grid.Row="3"
                     Margin="16"
                     VerticalAlignment="Center"
                     Visibility="{Binding HasNoProjects, Converter={StaticResource BoolToVisibility}}">
@@ -232,12 +242,16 @@
                         TextAlignment="Center" />
                 </StackPanel>
             </Grid>
+            </Border>
 
             <!--  ============================================================ selected project  -->
-            <ScrollViewer
+            <Border
+                Grid.Row="1"
                 Grid.Column="2"
-                VerticalScrollBarVisibility="Auto"
+                Padding="24,20,12,20"
+                Style="{StaticResource Card}"
                 Visibility="{Binding HasSelection, Converter={StaticResource BoolToVisibility}}">
+            <ScrollViewer Padding="0,0,12,0" VerticalScrollBarVisibility="Auto">
                 <StackPanel DataContext="{Binding SelectedProject}">
 
                     <Grid Margin="0,0,0,4">
@@ -286,7 +300,7 @@
                             Background="Transparent"
                             BorderThickness="0"
                             FontFamily="{StaticResource CodeFont}"
-                            Foreground="{DynamicResource Linie.Muted}"
+                            Foreground="{DynamicResource Theme.Muted}"
                             IsReadOnly="True"
                             Text="{Binding Path, Mode=OneWay}" />
                         <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
@@ -301,16 +315,16 @@
                                 Height="8"
                                 Margin="0,0,8,0"
                                 VerticalAlignment="Center"
-                                Fill="{DynamicResource Linie.Ok}" />
+                                Fill="{DynamicResource Theme.Ok}" />
                             <TextBlock
                                 Margin="0,0,8,0"
                                 VerticalAlignment="Center"
                                 FontWeight="Bold"
-                                Foreground="{DynamicResource Linie.Ok}"
+                                Foreground="{DynamicResource Theme.Ok}"
                                 Text="{x:Static loc:Strings.Projects_RunningOnPorts}" />
                             <TextBlock
                                 VerticalAlignment="Center"
-                                Foreground="{DynamicResource Linie.Text}"
+                                Foreground="{DynamicResource Theme.Text}"
                                 Style="{StaticResource Code}">
                                 <TextBlock.Text>
                                     <MultiBinding Converter="{StaticResource ProjectPorts}">
@@ -342,7 +356,7 @@
                                     <TextBlock
                                         Margin="0,0,10,0"
                                         FontSize="12"
-                                        Foreground="{DynamicResource Linie.Muted}"
+                                        Foreground="{DynamicResource Theme.Muted}"
                                         Text="{Binding StringFormat='#{0}'}" />
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -401,7 +415,7 @@
                         </ui:Button>
                     </WrapPanel>
 
-                    <!--  Saved commands, as a departures board  -->
+                    <!--  Saved commands  -->
                     <DockPanel>
                         <ui:Button
                             Margin="0,-8,0,0"
@@ -412,7 +426,7 @@
                             Visibility="{Binding DataContext.IsEditable, ElementName=Root, Converter={StaticResource BoolToVisibility}}" />
                         <TextBlock Style="{StaticResource SectionLabel}" Text="{Binding Source={x:Static loc:Strings.Projects_CommandsSection}, Converter={StaticResource UpperCase}}" />
                     </DockPanel>
-                    <Border BorderBrush="{DynamicResource Linie.Text}" BorderThickness="0,2,0,0">
+                    <Border BorderBrush="{DynamicResource Theme.Rule}" BorderThickness="0,1,0,0">
                         <StackPanel>
                             <TextBlock
                                 Margin="0,12,0,0"
@@ -434,7 +448,7 @@
                                     <DataTemplate DataType="{x:Type projects:ProjectCommand}">
                                         <Border
                                             Padding="0,10"
-                                            BorderBrush="{DynamicResource Linie.Rule}"
+                                            BorderBrush="{DynamicResource Theme.Rule}"
                                             BorderThickness="0,0,0,1">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
@@ -458,14 +472,14 @@
                                                     TextTrimming="CharacterEllipsis"
                                                     ToolTip="{Binding CommandText}">
                                                     <Run Text="{Binding FirstLine, Mode=OneWay}" />
-                                                    <Run Foreground="{DynamicResource Linie.Muted}" Text="{Binding MoreLinesLabel, Mode=OneWay}" />
+                                                    <Run Foreground="{DynamicResource Theme.Muted}" Text="{Binding MoreLinesLabel, Mode=OneWay}" />
                                                 </TextBlock>
                                                 <TextBlock
                                                     Grid.Column="2"
                                                     MinWidth="130"
                                                     VerticalAlignment="Center"
                                                     FontSize="13"
-                                                    Foreground="{DynamicResource Linie.Muted}"
+                                                    Foreground="{DynamicResource Theme.Muted}"
                                                     Text="{Binding Shell, Converter={StaticResource ShellName}}" />
                                                 <StackPanel Grid.Column="3" Orientation="Horizontal">
                                                     <ui:Button
@@ -501,6 +515,7 @@
                     </Border>
                 </StackPanel>
             </ScrollViewer>
+            </Border>
         </Grid>
     </DockPanel>
 </UserControl>

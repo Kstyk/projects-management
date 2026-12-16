@@ -201,10 +201,10 @@ public partial class TerminalView
             type = "theme",
             theme = theme with
             {
-                background = Hex("Linie.Panel", theme.background),
-                foreground = Hex("Linie.Text", theme.foreground),
+                background = Hex("Theme.Panel", theme.background),
+                foreground = Hex("Theme.Text", theme.foreground),
                 cursor = accent,
-                cursorAccent = Hex("Linie.Panel", theme.background),
+                cursorAccent = Hex("Theme.Panel", theme.background),
                 selectionBackground = accent + "55",
             },
         });

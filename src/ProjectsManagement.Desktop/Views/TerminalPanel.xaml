@@ -33,7 +33,7 @@
                         <Rectangle
                             Height="1"
                             VerticalAlignment="Center"
-                            Fill="{DynamicResource Linie.Rule}" />
+                            Fill="{DynamicResource Theme.Rule}" />
                     </Border>
                 </ControlTemplate>
             </Thumb.Template>
@@ -88,10 +88,10 @@
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter TargetName="Tab" Property="Background" Value="{DynamicResource Linie.Panel}" />
+                                            <Setter TargetName="Tab" Property="Background" Value="{DynamicResource Theme.Panel}" />
                                         </Trigger>
                                         <Trigger Property="IsSelected" Value="True">
-                                            <Setter TargetName="Tab" Property="Background" Value="{DynamicResource Linie.Panel}" />
+                                            <Setter TargetName="Tab" Property="Background" Value="{DynamicResource Theme.Panel}" />
                                             <Setter TargetName="Tab" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
                                         </Trigger>
                                     </ControlTemplate.Triggers>
@@ -114,12 +114,12 @@
                                 Height="7"
                                 Margin="0,0,6,0"
                                 VerticalAlignment="Center"
-                                Fill="{DynamicResource Linie.Ok}"
+                                Fill="{DynamicResource Theme.Ok}"
                                 Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}" />
                             <TextBlock
                                 MaxWidth="180"
                                 VerticalAlignment="Center"
-                                Foreground="{DynamicResource Linie.Text}"
+                                Foreground="{DynamicResource Theme.Text}"
                                 Text="{Binding Title}"
                                 TextTrimming="CharacterEllipsis" />
                             <ui:Button
@@ -143,8 +143,8 @@
         -->
         <Border
             Grid.Row="2"
-            Background="{DynamicResource Linie.Panel}"
-            BorderBrush="{DynamicResource Linie.Rule}"
+            Background="{DynamicResource Theme.Panel}"
+            BorderBrush="{DynamicResource Theme.Rule}"
             BorderThickness="0,1,0,0">
             <ItemsControl Focusable="False" ItemsSource="{Binding Sessions}">
                 <ItemsControl.ItemsPanel>
