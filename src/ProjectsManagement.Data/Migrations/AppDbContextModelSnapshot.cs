@@ -55,6 +55,9 @@ namespace ProjectsManagement.Data.Migrations
                     b.Property<int?>("ColorIndex")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("CpuLimitPercent")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("TEXT");
 
@@ -68,6 +71,9 @@ namespace ProjectsManagement.Data.Migrations
 
                     b.Property<DateTime?>("LastOpenedAtUtc")
                         .HasColumnType("TEXT");
+
+                    b.Property<int?>("MemoryLimitMegabytes")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -132,6 +138,37 @@ namespace ProjectsManagement.Data.Migrations
                     b.HasIndex("ProjectId");
 
                     b.ToTable("Commands", (string)null);
+                });
+
+            modelBuilder.Entity("ProjectsManagement.Core.Resources.ResourceRule", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool?>("EfficiencyMode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("MemoryPriority")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Priority")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ProcessName")
+                        .IsRequired()
+                        .HasMaxLength(260)
+                        .HasColumnType("TEXT")
+                        .UseCollation("NOCASE");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProcessName")
+                        .IsUnique();
+
+                    b.ToTable("ResourceRules");
                 });
 
             modelBuilder.Entity("ProjectsManagement.Data.AppSetting", b =>

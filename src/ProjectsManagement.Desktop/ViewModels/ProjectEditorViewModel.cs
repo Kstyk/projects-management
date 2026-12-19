@@ -21,6 +21,10 @@ public partial class ProjectEditorViewModel : ObservableObject
         DefaultShell = project.DefaultShell;
         Code = project.Code ?? "";
         PortText = project.Port?.ToString(CultureInfo.InvariantCulture) ?? "";
+        MemoryLimitText = project.MemoryLimitMegabytes is { } megabytes
+            ? (megabytes / 1024.0).ToString("0.##", CultureInfo.CurrentCulture)
+            : "";
+        CpuLimitText = project.CpuLimitPercent?.ToString(CultureInfo.InvariantCulture) ?? "";
         SelectedColor = ColorOptions[(project.ColorIndex ?? ProjectLine.DefaultColorIndex(project.Id)) % ColorOptions.Count];
     }
 
@@ -66,6 +70,14 @@ public partial class ProjectEditorViewModel : ObservableObject
     [ObservableProperty]
     public partial ShellKind DefaultShell { get; set; }
 
+    /// <summary>Memory limit per terminal tab in GB as typed (e.g. "2" or "1,5"); empty for none.</summary>
+    [ObservableProperty]
+    public partial string MemoryLimitText { get; set; }
+
+    /// <summary>CPU limit per terminal tab in percent as typed; empty for none.</summary>
+    [ObservableProperty]
+    public partial string CpuLimitText { get; set; }
+
     /// <returns>A message describing the first problem, or <c>null</c> when the form is valid.</returns>
     public string? Validate()
     {
@@ -95,6 +107,16 @@ public partial class ProjectEditorViewModel : ObservableObject
             return Strings.Validation_Port;
         }
 
+        if (MemoryLimitText.Trim().Length > 0 && ParseMemoryLimit() is null)
+        {
+            return Strings.Validation_MemoryLimit;
+        }
+
+        if (CpuLimitText.Trim().Length > 0 && ParseCpuLimit() is null)
+        {
+            return Strings.Validation_CpuLimit;
+        }
+
         return null;
     }
 
@@ -110,7 +132,25 @@ public partial class ProjectEditorViewModel : ObservableObject
         project.Code = string.IsNullOrWhiteSpace(Code) ? null : Code.Trim().ToUpperInvariant();
         project.ColorIndex = SelectedColor.Index;
         project.Port = ParsePort();
+        project.MemoryLimitMegabytes = ParseMemoryLimit();
+        project.CpuLimitPercent = ParseCpuLimit();
     }
+
+    /// <summary>At least 256 MB: less would stop even an empty shell from starting.</summary>
+    private int? ParseMemoryLimit()
+    {
+        var text = MemoryLimitText.Trim().Replace(',', '.');
+        return double.TryParse(text, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var gigabytes)
+            && gigabytes is >= 0.25 and <= 1024
+                ? (int)Math.Round(gigabytes * 1024)
+                : null;
+    }
+
+    private int? ParseCpuLimit() =>
+        int.TryParse(CpuLimitText.Trim().TrimEnd('%'), NumberStyles.None, CultureInfo.InvariantCulture, out var percent)
+        && percent is >= 1 and <= 100
+            ? percent
+            : null;
 
     private int? ParsePort() =>
         int.TryParse(PortText.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var port) && port is >= 1 and <= 65535

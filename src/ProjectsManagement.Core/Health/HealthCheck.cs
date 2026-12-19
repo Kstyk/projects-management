@@ -1,5 +1,6 @@
 using ProjectsManagement.Core.Ports;
 using ProjectsManagement.Core.Projects;
+using ProjectsManagement.Core.Resources;
 
 namespace ProjectsManagement.Core.Health;
 
@@ -16,6 +17,9 @@ public enum FindingKind
 
     /// <summary>A built-in terminal keeps running without any output for a long time.</summary>
     ForgottenTerminal,
+
+    /// <summary>One program holds a large share of the computer's RAM (e.g. a browser with many tabs).</summary>
+    HighMemory,
 }
 
 /// <summary>Something worth tidying up, with what is needed to fix it. Texts are made by the UI.</summary>
@@ -27,7 +31,8 @@ public sealed record HealthFinding(
     IReadOnlyList<int>? Ports = null,
     int? TerminalId = null,
     string? TerminalTitle = null,
-    TimeSpan? Idle = null)
+    TimeSpan? Idle = null,
+    AppUsage? App = null)
 {
     /// <summary>A missing folder blocks the project; everything else only gets in the way.</summary>
     public bool IsProblem => Kind == FindingKind.MissingFolder;
@@ -68,13 +73,23 @@ public static class HealthCheck
         "System", "svchost", "lsass", "services", "wininit", "spoolsv", "Idle",
     };
 
+    /// <summary>A program using at least this share of all RAM is reported...</summary>
+    public const double HighMemoryShare = 0.25;
+
+    /// <summary>...but never below this, so small computers do not report every browser.</summary>
+    public const long HighMemoryMinimumBytes = 1L * 1024 * 1024 * 1024;
+
     /// <param name="ignoredProcessIds">Processes the user chose to skip ("Pomiń") for now.</param>
+    /// <param name="apps">Programs with their memory use; only for this computer, empty for others.</param>
+    /// <param name="totalMemoryBytes">RAM of the computer the <paramref name="apps"/> run on.</param>
     public static HealthReport Run(
         IReadOnlyList<Project> projects,
         IReadOnlyList<PortEntry> ports,
         IReadOnlyList<RunningTerminal> terminals,
         DateTime nowUtc,
-        IReadOnlySet<int>? ignoredProcessIds = null)
+        IReadOnlySet<int>? ignoredProcessIds = null,
+        IReadOnlyList<AppUsage>? apps = null,
+        long totalMemoryBytes = 0)
     {
         var findings = new List<HealthFinding>();
         var ignored = ignoredProcessIds ?? new HashSet<int>();
@@ -128,6 +143,14 @@ public static class HealthCheck
                 TerminalId: terminal.Id,
                 TerminalTitle: terminal.Title,
                 Idle: nowUtc - terminal.LastOutputUtc)));
+
+        if (apps is not null && totalMemoryBytes > 0)
+        {
+            var threshold = Math.Max(HighMemoryMinimumBytes, (long)(totalMemoryBytes * HighMemoryShare));
+            findings.AddRange(apps
+                .Where(app => app.IsInUserSession && app.MemoryBytes >= threshold && !ignored.Contains(app.MainProcessId))
+                .Select(app => new HealthFinding(FindingKind.HighMemory, ProcessId: app.MainProcessId, ProcessName: app.Name, App: app)));
+        }
 
         var running = listening
             .Where(port => port.ProjectId is { } id && projectsById.ContainsKey(id))

@@ -39,6 +39,9 @@
             <DataTemplate DataType="{x:Type viewModels:OpenWindowsViewModel}">
                 <views:OpenWindowsView />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModels:ResourcesViewModel}">
+                <views:ResourcesView />
+            </DataTemplate>
             <DataTemplate DataType="{x:Type viewModels:SessionsViewModel}">
                 <views:SessionsView />
             </DataTemplate>

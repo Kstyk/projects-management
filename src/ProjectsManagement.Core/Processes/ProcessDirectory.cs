@@ -54,7 +54,8 @@ public sealed class ProcessDirectory
         return path;
     }
 
-    private static string? QueryExecutablePath(int processId)
+    /// <summary>Path of one process without taking a snapshot of all of them.</summary>
+    public static string? QueryExecutablePath(int processId)
     {
         if (processId is 0 or 4)
         {

@@ -62,7 +62,10 @@ public sealed class AgentServer(IMachine machine, IMainThread mainThread, Paired
         var api = app.MapGroup("/api").AddEndpointFilter(RequirePairedDeviceAsync);
 
         api.MapGet("/machine", () => OnMainThread(() =>
-            Task.FromResult(new MachineInfo(machine.DisplayName, machine.Capabilities))));
+            Task.FromResult(new MachineInfo(
+                machine.DisplayName,
+                // The Resources page talks to this computer directly, not through the agent API.
+                machine.Capabilities & ~MachineCapabilities.Resources))));
 
         api.MapGet("/ports", () => OnMainThread(async () =>
             (await machine.GetPortsAsync()).Select(PortDto.From).ToList()));

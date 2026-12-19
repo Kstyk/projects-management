@@ -94,6 +94,8 @@ public sealed class ProjectTransferService(ProjectRepository repository)
             Code = project.Code,
             ColorIndex = project.ColorIndex,
             Port = project.Port,
+            MemoryLimitMegabytes = project.MemoryLimitMegabytes,
+            CpuLimitPercent = project.CpuLimitPercent,
             Commands = project.Commands.Select(command => new ExportedCommand
             {
                 Name = command.Name,
@@ -115,6 +117,8 @@ public sealed class ProjectTransferService(ProjectRepository repository)
         Code = exported.Code,
         ColorIndex = exported.ColorIndex,
         Port = exported.Port,
+        MemoryLimitMegabytes = exported.MemoryLimitMegabytes,
+        CpuLimitPercent = exported.CpuLimitPercent,
         Commands = (exported.Commands ?? [])
             .Where(command => !string.IsNullOrWhiteSpace(command.Name) && !string.IsNullOrWhiteSpace(command.CommandText))
             .Select((command, index) => new ProjectCommand
@@ -156,6 +160,10 @@ public sealed class ProjectTransferService(ProjectRepository repository)
         public int? ColorIndex { get; init; }
 
         public int? Port { get; init; }
+
+        public int? MemoryLimitMegabytes { get; init; }
+
+        public int? CpuLimitPercent { get; init; }
 
         public List<ExportedCommand>? Commands { get; init; }
     }

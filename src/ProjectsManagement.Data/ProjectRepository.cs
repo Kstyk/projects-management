@@ -86,6 +86,8 @@ public sealed class ProjectRepository(IDbContextFactory<AppDbContext> contextFac
         stored.Code = string.IsNullOrWhiteSpace(project.Code) ? null : project.Code.Trim().ToUpperInvariant();
         stored.ColorIndex = project.ColorIndex;
         stored.Port = project.Port;
+        stored.MemoryLimitMegabytes = project.MemoryLimitMegabytes;
+        stored.CpuLimitPercent = project.CpuLimitPercent;
 
         await db.SaveChangesAsync();
     }

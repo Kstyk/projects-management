@@ -77,7 +77,15 @@ Next: terminals of another computer shown here (through the agent), editing remo
 - Optional development server port per project
 - Window names: name one window, or a naming rule (program + title text) that survives program restarts
 
-## Phase 9: Phone
+## Phase 9: Resources (done)
+
+- Resources page: programs (processes grouped by executable) with memory and CPU, read with one
+  NtQuerySystemInformation call; priority, efficiency mode, memory priority, graphics card, free memory
+- Resource rules applied to programs as they start (background check every 3 s)
+- Memory and CPU limits per project for its terminal tabs (job object limits)
+- Overview warns when one program holds at least a quarter of the RAM
+
+## Phase 10: Phone
 
 - Web app (PWA) served by the agent, paired with a QR code: projects and commands, ports, windows, desktops
 

@@ -18,6 +18,9 @@ public enum MachineCapabilities
     VirtualDesktops = 1 << 3,
     Projects = 1 << 4,
     Sessions = 1 << 5,
+
+    /// <summary>Resource usage and control (priority, memory). Only this computer for now.</summary>
+    Resources = 1 << 6,
 }
 
 /// <summary>

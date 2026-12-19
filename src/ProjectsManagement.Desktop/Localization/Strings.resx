@@ -443,4 +443,73 @@ Add only servers you know: Windows does not verify the identity of servers on th
   <data name="WindowRules_AnyProgram" xml:space="preserve"><value>Any program</value></data>
   <data name="WindowRules_DeleteTitle" xml:space="preserve"><value>Delete rule</value></data>
   <data name="WindowRules_DeleteMessage" xml:space="preserve"><value>Delete the rule "{0}"?</value></data>
+  <data name="Page_Resources" xml:space="preserve"><value>Resources</value></data>
+  <data name="Resources_Lede" xml:space="preserve"><value>Who gets the RAM and CPU first. Changes last until the program closes; a rule (⚡) applies them every time it starts.</value></data>
+  <data name="Resources_Memory" xml:space="preserve"><value>Memory</value></data>
+  <data name="Resources_Cpu" xml:space="preserve"><value>Processor</value></data>
+  <data name="Resources_MemorySummary" xml:space="preserve"><value>{0} of {1} ({2} %)</value></data>
+  <data name="Resources_CpuSummary" xml:space="preserve"><value>{0} %</value></data>
+  <data name="Resources_ShowServices" xml:space="preserve"><value>Windows services</value></data>
+  <data name="Resources_SearchPlaceholder" xml:space="preserve"><value>Program</value></data>
+  <data name="Resources_Rules" xml:space="preserve"><value>Rules ({0})</value></data>
+  <data name="Resources_RulesTip" xml:space="preserve"><value>Settings applied to programs every time they start</value></data>
+  <data name="Resources_ColumnProgram" xml:space="preserve"><value>Program</value></data>
+  <data name="Resources_ColumnProcesses" xml:space="preserve"><value>Proc.</value></data>
+  <data name="Resources_ColumnMemory" xml:space="preserve"><value>Memory</value></data>
+  <data name="Resources_ColumnCpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="Resources_ColumnPriority" xml:space="preserve"><value>Priority</value></data>
+  <data name="Resources_ColumnEfficiency" xml:space="preserve"><value>Efficiency</value></data>
+  <data name="Resources_ColumnMemoryPriority" xml:space="preserve"><value>Memory priority</value></data>
+  <data name="Resources_ColumnGpu" xml:space="preserve"><value>Graphics card</value></data>
+  <data name="Resources_EfficiencyHint" xml:space="preserve"><value>Efficiency mode: runs on power-saving cores at the lowest priority, like in Task Manager</value></data>
+  <data name="Resources_MemoryPriorityHint" xml:space="preserve"><value>When RAM runs short, Windows takes it first from programs with a lower memory priority.</value></data>
+  <data name="Resources_GpuHint" xml:space="preserve"><value>Which graphics card the program uses (Windows setting, kept until changed; takes effect when the program starts)</value></data>
+  <data name="Resources_Trim" xml:space="preserve"><value>Free memory</value></data>
+  <data name="Resources_TrimHint" xml:space="preserve"><value>Free memory: Moves memory the program is not using now to the page file. It keeps working; it may be slower for a moment when it needs that memory again.</value></data>
+  <data name="Resources_Rule" xml:space="preserve"><value>Rule</value></data>
+  <data name="Resources_AddRule" xml:space="preserve"><value>Apply these settings every time the program starts</value></data>
+  <data name="Resources_RuleTip" xml:space="preserve"><value>Rule: {0}</value></data>
+  <data name="Resources_NoAccess" xml:space="preserve"><value>Windows did not allow changing {0}. Programs of the system or other users need the app running as administrator.</value></data>
+  <data name="Resources_AppliedPartly" xml:space="preserve"><value>{0}: changed {1} of {2} processes (the rest belong to the system).</value></data>
+  <data name="Resources_Trimmed" xml:space="preserve"><value>{0}: freed about {1}.</value></data>
+  <data name="Resources_GpuSaved" xml:space="preserve"><value>{0} will use the chosen graphics card from its next start.</value></data>
+  <data name="Priority_High" xml:space="preserve"><value>High</value></data>
+  <data name="Priority_AboveNormal" xml:space="preserve"><value>Above normal</value></data>
+  <data name="Priority_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Priority_BelowNormal" xml:space="preserve"><value>Below normal</value></data>
+  <data name="Priority_Low" xml:space="preserve"><value>Low</value></data>
+  <data name="MemoryPriority_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="MemoryPriority_BelowNormal" xml:space="preserve"><value>Below normal</value></data>
+  <data name="MemoryPriority_Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="MemoryPriority_Low" xml:space="preserve"><value>Low</value></data>
+  <data name="MemoryPriority_VeryLow" xml:space="preserve"><value>Very low</value></data>
+  <data name="Gpu_Default" xml:space="preserve"><value>Automatic</value></data>
+  <data name="Gpu_PowerSaving" xml:space="preserve"><value>Power saving</value></data>
+  <data name="Gpu_HighPerformance" xml:space="preserve"><value>High performance</value></data>
+  <data name="Rule_Unchanged" xml:space="preserve"><value>Leave as it is</value></data>
+  <data name="Efficiency_On" xml:space="preserve"><value>Efficiency mode on</value></data>
+  <data name="Efficiency_Off" xml:space="preserve"><value>Efficiency mode off</value></data>
+  <data name="Rule_PriorityPart" xml:space="preserve"><value>priority: {0}</value></data>
+  <data name="Rule_MemoryPart" xml:space="preserve"><value>memory: {0}</value></data>
+  <data name="ResourceRule_AddTitle" xml:space="preserve"><value>Add resource rule</value></data>
+  <data name="ResourceRule_EditTitle" xml:space="preserve"><value>Resource rule</value></data>
+  <data name="ResourceRule_Lede" xml:space="preserve"><value>Applied to every process of the program, every time it starts, as long as this app runs.</value></data>
+  <data name="ResourceRule_Program" xml:space="preserve"><value>Program (executable name)</value></data>
+  <data name="ResourceRule_ProgramRequired" xml:space="preserve"><value>Enter the program, e.g. chrome.</value></data>
+  <data name="ResourceRule_NothingSet" xml:space="preserve"><value>Choose at least one setting.</value></data>
+  <data name="ResourceRules_Title" xml:space="preserve"><value>Resource rules</value></data>
+  <data name="ResourceRules_Lede" xml:space="preserve"><value>Each rule sets a program's priority and memory settings whenever it starts.</value></data>
+  <data name="ResourceRules_Add" xml:space="preserve"><value>Add rule</value></data>
+  <data name="ResourceRules_Empty" xml:space="preserve"><value>No rules yet. Use Rule next to a program, or Add rule.</value></data>
+  <data name="ResourceRules_ColumnSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="ResourceRules_DeleteTitle" xml:space="preserve"><value>Delete rule</value></data>
+  <data name="ResourceRules_DeleteMessage" xml:space="preserve"><value>Delete the rule for {0}? Programs already running keep their settings until they close.</value></data>
+  <data name="ProjectEditor_MemoryLimit" xml:space="preserve"><value>Memory limit (GB)</value></data>
+  <data name="ProjectEditor_CpuLimit" xml:space="preserve"><value>CPU limit (%)</value></data>
+  <data name="ProjectEditor_LimitsHint" xml:space="preserve"><value>Optional, for each built-in terminal tab of the project and everything started in it. Above the memory limit programs get "out of memory" errors. Applies to tabs opened from now on.</value></data>
+  <data name="Validation_MemoryLimit" xml:space="preserve"><value>Memory limit: a number of GB from 0.25 to 1024, or empty.</value></data>
+  <data name="Validation_CpuLimit" xml:space="preserve"><value>CPU limit: a whole number from 1 to 100, or empty.</value></data>
+  <data name="Overview_HighMemoryTitle" xml:space="preserve"><value>{0} uses {1} of RAM</value></data>
+  <data name="Overview_HighMemoryDetail" xml:space="preserve"><value>{0} processes · free its memory or close what you do not need</value></data>
+  <data name="Overview_FixLineTrim" xml:space="preserve"><value>Free the memory of {0}</value></data>
 </root>

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ProjectsManagement.Core.OpenWindows;
 using ProjectsManagement.Core.Projects;
+using ProjectsManagement.Core.Resources;
 using ProjectsManagement.Data.Remote;
 
 namespace ProjectsManagement.Data;
@@ -27,6 +28,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     /// <summary>Rules that name windows by program and title.</summary>
     public DbSet<WindowNameRule> WindowNameRules => Set<WindowNameRule>();
+
+    /// <summary>Priority and memory settings applied to programs when they start.</summary>
+    public DbSet<ResourceRule> ResourceRules => Set<ResourceRule>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -96,6 +100,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             rule.Property(r => r.ProcessName).HasMaxLength(260);
             rule.Property(r => r.TitleContains).HasMaxLength(500);
             rule.Property(r => r.Name).HasMaxLength(200);
+        });
+
+        modelBuilder.Entity<ResourceRule>(rule =>
+        {
+            // Program names are case-insensitive on Windows, so one rule per program regardless of case.
+            rule.Property(r => r.ProcessName).HasMaxLength(260).UseCollation("NOCASE");
+            rule.HasIndex(r => r.ProcessName).IsUnique();
+
+            // Stored as text so the database stays readable in any SQLite browser.
+            rule.Property(r => r.Priority).HasConversion<string>().HasMaxLength(20);
+            rule.Property(r => r.MemoryPriority).HasConversion<string>().HasMaxLength(20);
         });
 
         modelBuilder.Entity<AppSetting>(setting =>
