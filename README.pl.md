@@ -15,7 +15,7 @@
 
 </div>
 
-![Projekty](docs/screenshots/projects-pl.png)
+![Przegląd](docs/screenshots/overview-pl.png)
 
 ## Po co
 
@@ -24,6 +24,15 @@ terminal, znowu wpisać `npm run dev`, a potem odkryć, że port 3000 wciąż tr
 Projects Management ma to wszystko pod jednym kliknięciem.
 
 ## Funkcje
+
+**Przegląd**
+- Strona startowa co minutę sprawdza komputer: pierścień pokazuje działające projekty, ostrzeżenia
+  i problemy, a kafelek w menu, ile rzeczy jest do uporządkowania
+- Znajduje serwery zostawione na portach deweloperskich (3000, 5173, 8080, ...) poza Twoimi projektami,
+  port projektu zajęty przez inny program, nieistniejące foldery projektów i karty terminala bezczynne od godzin
+- Każde znalezisko naprawisz jednym kliknięciem (zabij proces, zwolnij port, wskaż folder, zatrzymaj terminal)
+  albo uporządkujesz wszystko naraz po potwierdzeniu; brakujące foldery zawsze czekają na Twoją decyzję
+- „Działa teraz” pokazuje projekty nasłuchujące na porcie, z przyciskiem Zatrzymaj
 
 **Projekty**
 - Lista folderów projektów: dodaj pojedynczy folder albo przeskanuj folder z kodem i dodaj wszystko, co znajdzie
@@ -34,7 +43,8 @@ Projects Management ma to wszystko pod jednym kliknięciem.
   komenda może mieć kilka linii i wtedy działa jak skrypt (.cmd, .ps1 lub .sh, zależnie od powłoki)
 - Wbudowany terminal: powłoki i zapisane komendy działają w kartach na dole okna (PowerShell, cmd, Git Bash),
   z kolorami, linkami i kopiowaniem; Zatrzymaj kończy komendę i wszystko, co uruchomiła. Albo otwórz je w osobnym oknie
-- Każdy projekt ma kod i kolor linii jak w metrze (`SHP`, `API`), widoczne wszędzie, gdzie się pojawia
+- Każdy projekt ma krótki kod i kolor (`SHP`, `API`), widoczne wszędzie, gdzie się pojawia
+- Opcjonalny port serwera deweloperskiego projektu, żeby Przegląd wiedział, gdy zajmie go coś innego
 - Od razu widać, które projekty działają i na jakich portach
 - Logo głównych technologii każdego projektu (React, Django, .NET, ...), rozpoznanych z jego plików
 - Zaznaczenie kilku projektów (Ctrl/Shift+klik) i usunięcie ich z listy za jednym razem
@@ -49,6 +59,8 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 **Okna**
 - Wszystkie otwarte okna aplikacji wraz z procesem i projektem
 - Pokazanie na wierzchu, minimalizacja, grzeczne zamknięcie (program może zapytać o zapis) albo zabicie
+- Nazywanie okien, żeby je odróżnić (np. kilka okien Chrome): nazwa jednego okna albo reguła
+  (program + tekst w tytule), która nazwie pasujące okna także po ponownym uruchomieniu programu
 - Pulpity wirtualne (Win+Tab): na którym pulpicie jest okno, filtr po pulpicie, przeniesienie okna na inny pulpit albo przejście na jego pulpit
 
 **Sesje**
@@ -76,15 +88,23 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 
 <table>
   <tr>
+    <td><img src="docs/screenshots/projects-pl.png" alt="Projekty" /></td>
     <td><img src="docs/screenshots/ports-pl.png" alt="Porty" /></td>
-    <td><img src="docs/screenshots/windows-pl.png" alt="Otwarte okna" /></td>
   </tr>
   <tr>
+    <td align="center">Projekty z komendami</td>
     <td align="center">Porty, każdy ze swoim projektem</td>
-    <td align="center">Otwarte okna</td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/screenshots/projects-light.png" alt="Motyw jasny" /></td>
+    <td><img src="docs/screenshots/windows-pl.png" alt="Otwarte okna" /></td>
+    <td><img src="docs/screenshots/overview-light.png" alt="Motyw jasny" /></td>
+  </tr>
+  <tr>
+    <td align="center">Otwarte okna z Twoimi nazwami</td>
+    <td align="center">Motyw jasny</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/projects-light.png" alt="Projekty, motyw jasny" /></td>
   </tr>
   <tr>
     <td colspan="2" align="center">Motyw jasny</td>
@@ -104,7 +124,7 @@ Nowe wersje pobierają się w tle; pojawia się pasek z przyciskiem *Aktualizuj 
 | Obszar | Technologia |
 |---|---|
 | Środowisko | [.NET 10](https://dotnet.microsoft.com/), C# 14 |
-| Interfejs | WPF z kontrolkami [WPF-UI](https://github.com/lepoco/wpfui) we własnym wyglądzie "Linie": kolor akcentu Windows, motyw ciemny/jasny |
+| Interfejs | WPF z kontrolkami [WPF-UI](https://github.com/lepoco/wpfui) we własnym wyglądzie inspirowanym CCleanerem: zielony akcent, motyw ciemny/jasny |
 | Wbudowany terminal | Pseudokonsola Windows (ConPTY) i obiekty zadań (job objects); [xterm.js](https://xtermjs.org) (MIT) w [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) |
 | Logo technologii | [Simple Icons](https://simpleicons.org) (CC0); logotypy są znakami towarowymi ich właścicieli |
 | Czcionki | [Overpass](https://overpassfont.org/) i [Martian Mono](https://github.com/evilmartians/mono), obie na licencji SIL Open Font License, dołączone do aplikacji |
@@ -222,7 +242,7 @@ Zasady, które warto znać przed zmianami:
 ## Plany
 
 Gotowe: projekty, porty, okna, pulpity wirtualne, sesje, inne komputery (agent lub serwery bez agenta)
-i nowy wygląd "Linie". Dalej w kolejce: aplikacja na telefon, szybki przełącznik projektów pod skrótem klawiszowym i status Git.
+wbudowany terminal, strona Przegląd i nazwy okien. Dalej w kolejce: aplikacja na telefon, szybki przełącznik projektów pod skrótem klawiszowym i status Git.
 Szczegóły w [docs/ROADMAP.md](docs/ROADMAP.md) (po angielsku).
 
 ## Współtworzenie
