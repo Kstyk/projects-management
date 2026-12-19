@@ -32,7 +32,7 @@
         <TextBlock
             Grid.Row="1"
             Margin="0,0,0,12"
-            Foreground="{DynamicResource Linie.Muted}"
+            Foreground="{DynamicResource Theme.Muted}"
             Text="{x:Static loc:Strings.Sessions_AdministratorHint}"
             TextWrapping="Wrap"
             Visibility="{Binding ShowAdministratorHint, Converter={StaticResource BoolToVisibility}}" />
@@ -45,49 +45,53 @@
             </Grid.ColumnDefinitions>
 
             <!--  ============================================================ sessions  -->
-            <ListBox
+            <Border
                 Grid.Column="0"
-                Background="Transparent"
-                BorderThickness="0"
-                ItemContainerStyle="{StaticResource LinieRow}"
-                ItemsSource="{Binding Sessions}"
-                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                SelectedItem="{Binding SelectedSession}">
-                <ListBox.ItemTemplate>
-                    <DataTemplate DataType="{x:Type viewModels:SessionRow}">
-                        <StackPanel Margin="0,6">
-                            <TextBlock FontWeight="SemiBold" Text="{Binding UserLabel}" />
-                            <TextBlock
-                                FontSize="12"
-                                Foreground="{DynamicResource Linie.Muted}"
-                                Text="{Binding Details}"
-                                TextWrapping="Wrap" />
-                            <StackPanel
-                                Margin="0,8,0,0"
-                                Orientation="Horizontal"
-                                Visibility="{Binding CanAct, Converter={StaticResource BoolToVisibility}}">
-                                <ui:Button
-                                    Margin="0,0,6,0"
-                                    Command="{Binding DataContext.SendMessageCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Content="{x:Static loc:Strings.Sessions_MessageShort}"
-                                    Style="{StaticResource QuietButton}" />
-                                <ui:Button
-                                    Margin="0,0,6,0"
-                                    Command="{Binding DataContext.DisconnectCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Content="{x:Static loc:Strings.Sessions_Disconnect}"
-                                    Style="{StaticResource QuietButton}" />
-                                <ui:Button
-                                    Command="{Binding DataContext.LogOffCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Content="{x:Static loc:Strings.Sessions_LogOff}"
-                                    Style="{StaticResource DangerTextButton}" />
+                VerticalAlignment="Top"
+                Style="{StaticResource TableCard}">
+                <ListBox
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ItemContainerStyle="{StaticResource ListRow}"
+                    ItemsSource="{Binding Sessions}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                    SelectedItem="{Binding SelectedSession}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type viewModels:SessionRow}">
+                            <StackPanel Margin="0,6">
+                                <TextBlock FontWeight="SemiBold" Text="{Binding UserLabel}" />
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="{DynamicResource Theme.Muted}"
+                                    Text="{Binding Details}"
+                                    TextWrapping="Wrap" />
+                                <StackPanel
+                                    Margin="0,8,0,0"
+                                    Orientation="Horizontal"
+                                    Visibility="{Binding CanAct, Converter={StaticResource BoolToVisibility}}">
+                                    <ui:Button
+                                        Margin="0,0,6,0"
+                                        Command="{Binding DataContext.SendMessageCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Content="{x:Static loc:Strings.Sessions_MessageShort}"
+                                        Style="{StaticResource QuietButton}" />
+                                    <ui:Button
+                                        Margin="0,0,6,0"
+                                        Command="{Binding DataContext.DisconnectCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Content="{x:Static loc:Strings.Sessions_Disconnect}"
+                                        Style="{StaticResource QuietButton}" />
+                                    <ui:Button
+                                        Command="{Binding DataContext.LogOffCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Content="{x:Static loc:Strings.Sessions_LogOff}"
+                                        Style="{StaticResource DangerTextButton}" />
+                                </StackPanel>
                             </StackPanel>
-                        </StackPanel>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
 
             <!--  ============================================================ processes of the selected session  -->
             <Grid Grid.Column="2">
@@ -101,7 +105,7 @@
                         Margin="12,0,0,0"
                         VerticalAlignment="Center"
                         DockPanel.Dock="Right"
-                        Foreground="{DynamicResource Linie.Muted}"
+                        Foreground="{DynamicResource Theme.Muted}"
                         Text="{Binding ProcessSummary}" />
                     <ui:TextBox
                         Icon="{ui:SymbolIcon Search24}"
@@ -109,65 +113,68 @@
                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
                 </DockPanel>
 
-                <DataGrid
+                <Border
                     Grid.Row="1"
-                    ItemsSource="{Binding VisibleProcesses}"
-                    Style="{StaticResource LinieGrid}">
-                    <DataGrid.Columns>
-                        <!--  The line of the project the process belongs to; empty for everything else  -->
-                        <DataGridTemplateColumn
-                            Width="90"
-                            Header="{x:Static loc:Strings.Common_Project}"
-                            SortMemberPath="Project.Name">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate DataType="{x:Type viewModels:SessionProcessRow}">
-                                    <ContentControl
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Center"
-                                        Content="{Binding Project}"
-                                        ContentTemplate="{StaticResource LineBullet}"
-                                        Focusable="False"
-                                        ToolTip="{Binding Project.Name}" />
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                        <DataGridTextColumn
-                            ElementStyle="{StaticResource CellText}"
-                            Width="2*"
-                            Binding="{Binding Process.Name}"
-                            SortMemberPath="Process.Name"
-                            Header="{x:Static loc:Strings.Common_Process}" />
-                        <DataGridTextColumn
-                            ElementStyle="{StaticResource CellText}"
-                            Width="70"
-                            Binding="{Binding Process.ProcessId}"
-                            SortMemberPath="Process.ProcessId"
-                            Header="{x:Static loc:Strings.Common_Pid}" />
-                        <DataGridTextColumn
-                            ElementStyle="{StaticResource CellText}"
-                            Width="2*"
-                            Binding="{Binding Process.UserName}"
-                            SortMemberPath="Process.UserName"
-                            Header="{x:Static loc:Strings.Sessions_ColumnUser}" />
-                        <DataGridTextColumn
-                            ElementStyle="{StaticResource CellText}"
-                            Width="110"
-                            Binding="{Binding Process.WorkingSetBytes, Converter={StaticResource FileSize}}"
-                            Header="{x:Static loc:Strings.Sessions_ColumnMemory}"
-                            SortMemberPath="Process.WorkingSetBytes" />
-                        <DataGridTemplateColumn Width="Auto">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate DataType="{x:Type viewModels:SessionProcessRow}">
-                                    <ui:Button
-                                        Command="{Binding DataContext.KillProcessCommand, ElementName=Root}"
-                                        CommandParameter="{Binding}"
-                                        Content="{x:Static loc:Strings.Common_Kill}"
-                                        Style="{StaticResource DangerTextButton}" />
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                    </DataGrid.Columns>
-                </DataGrid>
+                    Style="{StaticResource TableCard}">
+                    <DataGrid
+                        ItemsSource="{Binding VisibleProcesses}"
+                        Style="{StaticResource DataTable}">
+                        <DataGrid.Columns>
+                            <!--  The line of the project the process belongs to; empty for everything else  -->
+                            <DataGridTemplateColumn
+                                Width="90"
+                                Header="{x:Static loc:Strings.Common_Project}"
+                                SortMemberPath="Project.Name">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate DataType="{x:Type viewModels:SessionProcessRow}">
+                                        <ContentControl
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            Content="{Binding Project}"
+                                            ContentTemplate="{StaticResource LineBullet}"
+                                            Focusable="False"
+                                            ToolTip="{Binding Project.Name}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn
+                                ElementStyle="{StaticResource CellText}"
+                                Width="2*"
+                                Binding="{Binding Process.Name}"
+                                SortMemberPath="Process.Name"
+                                Header="{x:Static loc:Strings.Common_Process}" />
+                            <DataGridTextColumn
+                                ElementStyle="{StaticResource CellText}"
+                                Width="70"
+                                Binding="{Binding Process.ProcessId}"
+                                SortMemberPath="Process.ProcessId"
+                                Header="{x:Static loc:Strings.Common_Pid}" />
+                            <DataGridTextColumn
+                                ElementStyle="{StaticResource CellText}"
+                                Width="2*"
+                                Binding="{Binding Process.UserName}"
+                                SortMemberPath="Process.UserName"
+                                Header="{x:Static loc:Strings.Sessions_ColumnUser}" />
+                            <DataGridTextColumn
+                                ElementStyle="{StaticResource CellText}"
+                                Width="110"
+                                Binding="{Binding Process.WorkingSetBytes, Converter={StaticResource FileSize}}"
+                                Header="{x:Static loc:Strings.Sessions_ColumnMemory}"
+                                SortMemberPath="Process.WorkingSetBytes" />
+                            <DataGridTemplateColumn Width="Auto">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate DataType="{x:Type viewModels:SessionProcessRow}">
+                                        <ui:Button
+                                            Command="{Binding DataContext.KillProcessCommand, ElementName=Root}"
+                                            CommandParameter="{Binding}"
+                                            Content="{x:Static loc:Strings.Common_Kill}"
+                                            Style="{StaticResource DangerTextButton}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
             </Grid>
         </Grid>
     </Grid>

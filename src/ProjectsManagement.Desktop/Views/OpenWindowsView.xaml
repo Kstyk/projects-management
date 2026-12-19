@@ -32,6 +32,13 @@
                 Command="{Binding RefreshCommand}"
                 Content="{x:Static loc:Strings.Common_Refresh}"
                 DockPanel.Dock="Right" />
+            <ui:Button
+                Margin="12,0,0,0"
+                Command="{Binding ManageRulesCommand}"
+                Content="{Binding RulesButtonText}"
+                DockPanel.Dock="Right"
+                Icon="{ui:SymbolIcon TagMultiple24}"
+                ToolTip="{x:Static loc:Strings.Windows_RulesTip}" />
             <ComboBox
                 Width="200"
                 Margin="12,0,0,0"
@@ -46,124 +53,149 @@
                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
         </DockPanel>
 
-        <DataGrid
+        <Border
             Grid.Row="2"
-            ItemsSource="{Binding VisibleWindows}"
-            Style="{StaticResource LinieGrid}">
-            <DataGrid.Columns>
-                <!--  The line of the project the process belongs to; empty for everything else  -->
-                <DataGridTemplateColumn
-                    Width="90"
-                    Header="{x:Static loc:Strings.Common_Project}"
-                    SortMemberPath="Project.Name">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
-                            <ContentControl
-                                HorizontalAlignment="Left"
-                                VerticalAlignment="Center"
-                                Content="{Binding Project}"
-                                ContentTemplate="{StaticResource LineBullet}"
-                                Focusable="False"
-                                ToolTip="{Binding Project.Name}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTemplateColumn
-                    Width="4*"
-                    Header="{x:Static loc:Strings.Windows_ColumnTitle}"
-                    SortMemberPath="Window.Title">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
-                            <TextBlock
-                                Style="{StaticResource CellText}"
-                                Text="{Binding Window.Title}"
-                                ToolTip="{Binding Window.Title}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTemplateColumn
-                    Width="2*"
-                    Header="{x:Static loc:Strings.Common_Process}"
-                    SortMemberPath="Window.ProcessName">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
-                            <TextBlock
-                                Style="{StaticResource CellText}"
-                                Text="{Binding Window.ProcessName}"
-                                ToolTip="{Binding Window.ProcessPath, TargetNullValue={x:Static loc:Strings.Windows_PathUnavailable}}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTemplateColumn
-                    Width="80"
-                    Header="{x:Static loc:Strings.Common_Pid}"
-                    SortMemberPath="Window.ProcessId">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
-                            <TextBlock Style="{StaticResource CellCode}" Text="{Binding Window.ProcessId}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
+            Style="{StaticResource TableCard}">
+            <DataGrid
+                ItemsSource="{Binding VisibleWindows}"
+                Style="{StaticResource DataTable}">
+                <DataGrid.Columns>
+                    <!--  The line of the project the process belongs to; empty for everything else  -->
+                    <DataGridTemplateColumn
+                        Width="90"
+                        Header="{x:Static loc:Strings.Common_Project}"
+                        SortMemberPath="Project.Name">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
+                                <ContentControl
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Content="{Binding Project}"
+                                    ContentTemplate="{StaticResource LineBullet}"
+                                    Focusable="False"
+                                    ToolTip="{Binding Project.Name}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn
+                        Width="4*"
+                        Header="{x:Static loc:Strings.Windows_ColumnTitle}"
+                        SortMemberPath="DisplayName">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
+                                <!--  The user's name for the window (if any) in front of the real title  -->
+                                <DockPanel VerticalAlignment="Center" ToolTip="{Binding Window.Title}">
+                                    <ContentControl
+                                        Margin="0,0,10,0"
+                                        Content="{Binding Name}"
+                                        ContentTemplate="{StaticResource WindowNameTag}"
+                                        DockPanel.Dock="Left"
+                                        Focusable="False"
+                                        ToolTip="{x:Static loc:Strings.Windows_OwnNameTip}"
+                                        Visibility="{Binding HasOwnName, Converter={StaticResource BoolToVisibility}}" />
+                                    <ContentControl
+                                        Margin="0,0,10,0"
+                                        Content="{Binding Name}"
+                                        ContentTemplate="{StaticResource WindowRuleTag}"
+                                        DockPanel.Dock="Left"
+                                        Focusable="False"
+                                        ToolTip="{x:Static loc:Strings.Windows_RuleNameTip}"
+                                        Visibility="{Binding HasRuleName, Converter={StaticResource BoolToVisibility}}" />
+                                    <TextBlock Style="{StaticResource CellText}" Text="{Binding Window.Title}" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn
+                        Width="2*"
+                        Header="{x:Static loc:Strings.Common_Process}"
+                        SortMemberPath="Window.ProcessName">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
+                                <TextBlock
+                                    Style="{StaticResource CellText}"
+                                    Text="{Binding Window.ProcessName}"
+                                    ToolTip="{Binding Window.ProcessPath, TargetNullValue={x:Static loc:Strings.Windows_PathUnavailable}}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn
+                        Width="80"
+                        Header="{x:Static loc:Strings.Common_Pid}"
+                        SortMemberPath="Window.ProcessId">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
+                                <TextBlock Style="{StaticResource CellCode}" Text="{Binding Window.ProcessId}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
 
-                <!--  Picking another desktop here moves the window there  -->
-                <DataGridTemplateColumn
-                    Width="170"
-                    Header="{x:Static loc:Strings.Windows_ColumnDesktop}"
-                    SortMemberPath="Desktop.Label">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
-                            <ComboBox
-                                Margin="0,2,8,2"
-                                DisplayMemberPath="Label"
-                                IsEnabled="{Binding CanMoveBetweenDesktops}"
-                                ItemsSource="{Binding DataContext.Desktops, ElementName=Root}"
-                                SelectedItem="{Binding Desktop, UpdateSourceTrigger=PropertyChanged}"
-                                ToolTip="{Binding DesktopToolTip}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
+                    <!--  Picking another desktop here moves the window there  -->
+                    <DataGridTemplateColumn
+                        Width="170"
+                        Header="{x:Static loc:Strings.Windows_ColumnDesktop}"
+                        SortMemberPath="Desktop.Label">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
+                                <ComboBox
+                                    Margin="0,2,8,2"
+                                    DisplayMemberPath="Label"
+                                    IsEnabled="{Binding CanMoveBetweenDesktops}"
+                                    ItemsSource="{Binding DataContext.Desktops, ElementName=Root}"
+                                    SelectedItem="{Binding Desktop, UpdateSourceTrigger=PropertyChanged}"
+                                    ToolTip="{Binding DesktopToolTip}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
 
-                <!--  Main actions as text; the rarely used ones as small icons with a tooltip  -->
-                <DataGridTemplateColumn Width="300">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
-                            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                                <ui:Button
-                                    Command="{Binding DataContext.GoToDesktopCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Icon="{ui:SymbolIcon DesktopArrowRight24}"
-                                    Style="{StaticResource QuietButton}"
-                                    ToolTip="{x:Static loc:Strings.Windows_GoToDesktop}"
-                                    Visibility="{Binding IsOnOtherDesktop, Converter={StaticResource BoolToVisibilityKeepSpace}}" />
-                                <ui:Button
-                                    Command="{Binding DataContext.MinimizeCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Icon="{ui:SymbolIcon ArrowMinimize24}"
-                                    Style="{StaticResource QuietButton}"
-                                    ToolTip="{x:Static loc:Strings.Windows_Minimize}" />
-                                <ui:Button
-                                    Command="{Binding DataContext.FocusCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Content="{x:Static loc:Strings.Windows_Show}"
-                                    Style="{StaticResource QuietButton}"
-                                    ToolTip="{x:Static loc:Strings.Windows_Focus}" />
-                                <ui:Button
-                                    Command="{Binding DataContext.CloseWindowCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Content="{x:Static loc:Strings.Windows_CloseShort}"
-                                    Style="{StaticResource QuietButton}"
-                                    ToolTip="{x:Static loc:Strings.Windows_Close}" />
-                                <ui:Button
-                                    Command="{Binding DataContext.KillProcessCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Content="{x:Static loc:Strings.Common_Kill}"
-                                    Style="{StaticResource DangerTextButton}"
-                                    ToolTip="{x:Static loc:Strings.Windows_Kill}" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-            </DataGrid.Columns>
-        </DataGrid>
+                    <!--  Main actions as text; the rarely used ones as small icons with a tooltip  -->
+                    <DataGridTemplateColumn Width="340">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
+                                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                                    <ui:Button
+                                        Command="{Binding DataContext.GoToDesktopCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Icon="{ui:SymbolIcon DesktopArrowRight24}"
+                                        Style="{StaticResource QuietButton}"
+                                        ToolTip="{x:Static loc:Strings.Windows_GoToDesktop}"
+                                        Visibility="{Binding IsOnOtherDesktop, Converter={StaticResource BoolToVisibilityKeepSpace}}" />
+                                    <ui:Button
+                                        Command="{Binding DataContext.RenameCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Icon="{ui:SymbolIcon Rename24}"
+                                        Style="{StaticResource QuietButton}"
+                                        ToolTip="{x:Static loc:Strings.Windows_Rename}" />
+                                    <ui:Button
+                                        Command="{Binding DataContext.MinimizeCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Icon="{ui:SymbolIcon ArrowMinimize24}"
+                                        Style="{StaticResource QuietButton}"
+                                        ToolTip="{x:Static loc:Strings.Windows_Minimize}" />
+                                    <ui:Button
+                                        Command="{Binding DataContext.FocusCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Content="{x:Static loc:Strings.Windows_Show}"
+                                        Style="{StaticResource QuietButton}"
+                                        ToolTip="{x:Static loc:Strings.Windows_Focus}" />
+                                    <ui:Button
+                                        Command="{Binding DataContext.CloseWindowCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Content="{x:Static loc:Strings.Windows_CloseShort}"
+                                        Style="{StaticResource QuietButton}"
+                                        ToolTip="{x:Static loc:Strings.Windows_Close}" />
+                                    <ui:Button
+                                        Command="{Binding DataContext.KillProcessCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Content="{x:Static loc:Strings.Common_Kill}"
+                                        Style="{StaticResource DangerTextButton}"
+                                        ToolTip="{x:Static loc:Strings.Windows_Kill}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
     </Grid>
 </UserControl>

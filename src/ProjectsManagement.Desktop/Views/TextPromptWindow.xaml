@@ -13,7 +13,7 @@
     WindowBackdropType="None"
     WindowStartupLocation="CenterOwner">
 
-    <StackPanel Background="{DynamicResource Linie.Background}">
+    <StackPanel Background="{DynamicResource Theme.Background}">
         <ui:TitleBar
             x:Name="TitleBar"
             ShowMaximize="False"
@@ -38,9 +38,9 @@
                     Content="{x:Static loc:Strings.Common_Cancel}"
                     IsCancel="True" />
                 <ui:Button
+                    x:Name="OkButton"
                     Appearance="Primary"
                     Click="OnOkClick"
-                    Content="{x:Static loc:Strings.Sessions_Send}"
                     IsDefault="True" />
             </StackPanel>
         </StackPanel>

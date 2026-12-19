@@ -128,6 +128,8 @@ public partial class App : Application
         services.AddSingleton<PairedDeviceStore>();
         services.AddSingleton<RemoteMachineStore>();
         services.AddSingleton<ServerStore>();
+        services.AddSingleton<WindowNameStore>();
+        services.AddSingleton<WindowNameRuleStore>();
         services.AddSingleton<PairingCodes>();
         services.AddSingleton<IMainThread, WpfMainThread>();
         services.AddSingleton(provider => new AgentServer(
@@ -146,6 +148,7 @@ public partial class App : Application
         // Pages and window
         services.AddSingleton<TerminalsViewModel>();
         services.AddSingleton<ProjectsViewModel>();
+        services.AddSingleton<OverviewViewModel>();
         services.AddSingleton<PortsViewModel>();
         services.AddSingleton<OpenWindowsViewModel>();
         services.AddSingleton<SessionsViewModel>();

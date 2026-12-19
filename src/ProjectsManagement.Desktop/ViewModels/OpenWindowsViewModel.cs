@@ -3,15 +3,23 @@ using CommunityToolkit.Mvvm.Input;
 using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.OpenWindows;
 using ProjectsManagement.Core.VirtualDesktops;
+using ProjectsManagement.Data;
 using ProjectsManagement.Desktop.Localization;
 using ProjectsManagement.Desktop.Services;
 using Wpf.Ui.Controls;
 
 namespace ProjectsManagement.Desktop.ViewModels;
 
-public partial class OpenWindowsViewModel(MachineContext machines, DialogService dialogs, Notifier notifier) : PageViewModel
+public partial class OpenWindowsViewModel(
+    MachineContext machines,
+    WindowNameStore windowNames,
+    WindowNameRuleStore nameRules,
+    DialogService dialogs,
+    Notifier notifier) : PageViewModel
 {
+    private List<WindowNameRule> _rules = [];
     private IReadOnlyList<WindowEntry> _allWindows = [];
+    private IReadOnlyDictionary<(long Handle, int ProcessId), string> _names = new Dictionary<(long, int), string>();
     private IReadOnlyList<VirtualDesktopInfo> _desktops = [];
     private ProjectLookup _projects = ProjectLookup.Empty;
 
@@ -46,6 +54,12 @@ public partial class OpenWindowsViewModel(MachineContext machines, DialogService
     [ObservableProperty]
     public partial string Summary { get; set; } = "";
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(RulesButtonText))]
+    public partial int RuleCount { get; set; }
+
+    public string RulesButtonText => Strings.FormatWindows_Rules(RuleCount);
+
     public override Task OnActivatedAsync() => RefreshAsync();
 
     partial void OnSearchTextChanged(string value) => ApplyFilter();
@@ -61,6 +75,12 @@ public partial class OpenWindowsViewModel(MachineContext machines, DialogService
             _allWindows = await Machine.GetWindowsAsync();
             _desktops = AreDesktopsSupported ? await Machine.GetDesktopsAsync() : [];
             _projects = await ProjectLookup.LoadAsync(Machine);
+            _names = await windowNames.LoadForWindowsAsync(
+                MachineContext.KeyOf(Machine),
+                _allWindows.Select(window => (window.Handle, window.ProcessId)),
+                DateTime.UtcNow);
+            _rules = await nameRules.GetAllAsync();
+            RuleCount = _rules.Count;
 
             RefreshDesktopOptions();
             ApplyFilter();
@@ -94,6 +114,47 @@ public partial class OpenWindowsViewModel(MachineContext machines, DialogService
             await Machine.SwitchToDesktopAsync(desktopId);
             await RefreshAsync();
         }
+    }
+
+    /// <summary>
+    /// Names the window, shown only in this app: either this window alone, or every window
+    /// matching a rule (program + text in the title), which also works after the program restarts.
+    /// </summary>
+    [RelayCommand]
+    private async Task RenameAsync(OpenWindowRow row)
+    {
+        var editor = new WindowNameEditorViewModel(row.Window, row.OwnName, row.HasOwnName ? null : row.NameRule);
+        if (!dialogs.EditWindowName(editor))
+        {
+            return;
+        }
+
+        await notifier.TryAsync(async () =>
+        {
+            var machineKey = MachineContext.KeyOf(Machine);
+            if (editor.IsRule)
+            {
+                await nameRules.SaveAsync(editor.ToRule());
+
+                // The window's own name would hide the rule's, so it goes.
+                await windowNames.SetAsync(machineKey, row.Window.Handle, row.Window.ProcessId, null, DateTime.UtcNow);
+            }
+            else
+            {
+                await windowNames.SetAsync(machineKey, row.Window.Handle, row.Window.ProcessId, editor.Name, DateTime.UtcNow);
+            }
+
+            await RefreshAsync();
+        });
+    }
+
+    [RelayCommand]
+    private async Task ManageRulesAsync()
+    {
+        var rules = new WindowNameRulesViewModel(nameRules, dialogs, notifier);
+        await rules.LoadAsync();
+        dialogs.ShowWindowNameRules(rules);
+        await RefreshAsync();
     }
 
     [RelayCommand]
@@ -158,7 +219,7 @@ public partial class OpenWindowsViewModel(MachineContext machines, DialogService
         {
             if (await Machine.MoveWindowToDesktopAsync(row.Window.Handle, desktopId))
             {
-                notifier.Success(Strings.FormatWindows_MovedTo(row.Window.Title, desktop.Label));
+                notifier.Success(Strings.FormatWindows_MovedTo(row.DisplayName, desktop.Label));
             }
             else
             {
@@ -188,16 +249,19 @@ public partial class OpenWindowsViewModel(MachineContext machines, DialogService
 
         VisibleWindows = _allWindows
             .Where(window => filterId is null || window.IsPinnedToAllDesktops || window.DesktopId == filterId)
-            .Where(window => search.Length == 0
-                || window.Title.Contains(search, StringComparison.CurrentCultureIgnoreCase)
-                || window.ProcessName.Contains(search, StringComparison.OrdinalIgnoreCase)
-                || ProjectLookup.Matches(_projects.Find(window.ProjectId), search))
             .Select(window => new OpenWindowRow(
                 window,
+                _names.GetValueOrDefault((window.Handle, window.ProcessId)),
+                WindowNaming.FindRule(_rules, window.ProcessName, window.Title),
                 _projects.Find(window.ProjectId),
                 Desktops.FirstOrDefault(desktop => desktop.Id == window.DesktopId),
                 isOnOtherDesktop: window.DesktopId is not null && window.DesktopId != currentDesktopId,
                 MoveToDesktop))
+            .Where(row => search.Length == 0
+                || (row.Name?.Contains(search, StringComparison.CurrentCultureIgnoreCase) ?? false)
+                || row.Window.Title.Contains(search, StringComparison.CurrentCultureIgnoreCase)
+                || row.Window.ProcessName.Contains(search, StringComparison.OrdinalIgnoreCase)
+                || ProjectLookup.Matches(row.Project, search))
             .OrderBy(row => row.Project is null) // your own projects first; stable, so the rest keeps its order
             .ToList();
 

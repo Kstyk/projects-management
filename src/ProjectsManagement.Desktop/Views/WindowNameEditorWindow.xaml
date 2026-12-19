@@ -1,0 +1,129 @@
+<ui:FluentWindow
+    x:Class="ProjectsManagement.Desktop.Views.WindowNameEditorWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:loc="clr-namespace:ProjectsManagement.Desktop.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:viewModels="clr-namespace:ProjectsManagement.Desktop.ViewModels"
+    Title="{x:Static loc:Strings.Windows_RenameTitle}"
+    Width="520"
+    d:DataContext="{d:DesignInstance Type=viewModels:WindowNameEditorViewModel}"
+    ExtendsContentIntoTitleBar="True"
+    ResizeMode="NoResize"
+    ShowInTaskbar="False"
+    SizeToContent="Height"
+    FontFamily="{StaticResource UiFont}"
+    WindowBackdropType="None"
+    WindowStartupLocation="CenterOwner"
+    mc:Ignorable="d">
+
+    <StackPanel Background="{DynamicResource Theme.Background}">
+        <ui:TitleBar
+            Title="{x:Static loc:Strings.Windows_RenameTitle}"
+            ShowMaximize="False"
+            ShowMinimize="False" />
+
+        <StackPanel Margin="24,8,24,24">
+            <!--  The window the dialog was opened for  -->
+            <TextBlock
+                Margin="0,0,0,14"
+                Foreground="{DynamicResource Theme.Muted}"
+                Text="{Binding WindowTitle}"
+                TextTrimming="CharacterEllipsis"
+                ToolTip="{Binding WindowTitle}"
+                Visibility="{Binding CanNameOneWindow, Converter={StaticResource BoolToVisibility}}" />
+
+            <TextBlock Margin="0,0,0,6" Text="{x:Static loc:Strings.Common_Name}" />
+            <ui:TextBox
+                x:Name="NameBox"
+                Margin="0,0,0,16"
+                PlaceholderText="{x:Static loc:Strings.WindowName_NamePlaceholder}"
+                Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+
+            <!--  Who gets the name: this window only, or every window matching a rule  -->
+            <StackPanel Margin="0,0,0,8" Visibility="{Binding CanNameOneWindow, Converter={StaticResource BoolToVisibility}}">
+                <RadioButton
+                    Margin="0,0,0,6"
+                    Content="{x:Static loc:Strings.WindowName_OneWindow}"
+                    GroupName="Scope"
+                    IsChecked="{Binding IsOneWindow}" />
+                <TextBlock
+                    Margin="28,0,0,10"
+                    FontSize="12"
+                    Foreground="{DynamicResource Theme.Muted}"
+                    Text="{x:Static loc:Strings.WindowName_OneWindowHint}"
+                    TextWrapping="Wrap" />
+                <RadioButton
+                    Margin="0,0,0,6"
+                    Content="{x:Static loc:Strings.WindowName_Rule}"
+                    GroupName="Scope"
+                    IsChecked="{Binding IsRule}" />
+            </StackPanel>
+
+            <StackPanel Visibility="{Binding IsRule, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Margin" Value="28,0,0,0" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding CanNameOneWindow}" Value="False">
+                                <Setter Property="Margin" Value="0" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+
+                <TextBlock Margin="0,0,0,6" Text="{x:Static loc:Strings.WindowName_TitleContains}" />
+                <ui:TextBox
+                    Margin="0,0,0,4"
+                    Text="{Binding TitleContains, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock
+                    Margin="0,0,0,10"
+                    FontSize="12"
+                    Foreground="{DynamicResource Theme.Muted}"
+                    Text="{x:Static loc:Strings.WindowName_TitleContainsHint}"
+                    TextWrapping="Wrap" />
+
+                <CheckBox
+                    Margin="0,0,0,6"
+                    Content="{Binding OnlyThisProgramLabel}"
+                    IsChecked="{Binding OnlyThisProgram}" />
+                <ui:TextBox
+                    Margin="28,0,0,6"
+                    PlaceholderText="chrome"
+                    Text="{Binding ProcessName, UpdateSourceTrigger=PropertyChanged}"
+                    Visibility="{Binding CanEditProcessName, Converter={StaticResource BoolToVisibility}}" />
+
+                <TextBlock
+                    Margin="0,4,0,0"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource Theme.Go}"
+                    Text="{Binding MatchHint}"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
+            <TextBlock
+                x:Name="ErrorText"
+                Margin="0,12,0,0"
+                Foreground="OrangeRed"
+                TextWrapping="Wrap"
+                Visibility="Collapsed" />
+
+            <StackPanel
+                Margin="0,18,0,0"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal">
+                <ui:Button
+                    Margin="0,0,8,0"
+                    Content="{x:Static loc:Strings.Common_Cancel}"
+                    IsCancel="True" />
+                <ui:Button
+                    Appearance="Primary"
+                    Click="OnSaveClick"
+                    Content="{x:Static loc:Strings.Common_Save}"
+                    IsDefault="True" />
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</ui:FluentWindow>

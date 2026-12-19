@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ProjectsManagement.Core.Projects;
@@ -19,6 +20,7 @@ public partial class ProjectEditorViewModel : ObservableObject
         IsFavorite = project.IsFavorite;
         DefaultShell = project.DefaultShell;
         Code = project.Code ?? "";
+        PortText = project.Port?.ToString(CultureInfo.InvariantCulture) ?? "";
         SelectedColor = ColorOptions[(project.ColorIndex ?? ProjectLine.DefaultColorIndex(project.Id)) % ColorOptions.Count];
     }
 
@@ -57,6 +59,10 @@ public partial class ProjectEditorViewModel : ObservableObject
     [ObservableProperty]
     public partial bool IsFavorite { get; set; }
 
+    /// <summary>The dev server's port as typed; empty when the project has none.</summary>
+    [ObservableProperty]
+    public partial string PortText { get; set; }
+
     [ObservableProperty]
     public partial ShellKind DefaultShell { get; set; }
 
@@ -84,6 +90,11 @@ public partial class ProjectEditorViewModel : ObservableObject
             return Strings.Validation_LineCode;
         }
 
+        if (PortText.Trim().Length > 0 && ParsePort() is null)
+        {
+            return Strings.Validation_Port;
+        }
+
         return null;
     }
 
@@ -98,7 +109,13 @@ public partial class ProjectEditorViewModel : ObservableObject
         project.DefaultShell = DefaultShell;
         project.Code = string.IsNullOrWhiteSpace(Code) ? null : Code.Trim().ToUpperInvariant();
         project.ColorIndex = SelectedColor.Index;
+        project.Port = ParsePort();
     }
+
+    private int? ParsePort() =>
+        int.TryParse(PortText.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var port) && port is >= 1 and <= 65535
+            ? port
+            : null;
 }
 
 /// <summary>A colour in the line colour picker.</summary>

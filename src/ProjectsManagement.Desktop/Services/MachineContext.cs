@@ -29,6 +29,15 @@ public sealed partial class MachineContext : ObservableObject
 
     public LocalMachine Local { get; }
 
+    /// <summary>Stable key of a machine for data saved on this computer (e.g. window names).</summary>
+    public static string KeyOf(IMachine machine) => machine switch
+    {
+        LocalMachine => "local",
+        AgentMachine agent => $"agent:{agent.Id}",
+        ServerMachine server => $"server:{server.Id}",
+        _ => machine.DisplayName,
+    };
+
     /// <summary>This computer first, then computers with the agent, then servers without it.</summary>
     public ObservableCollection<IMachine> Machines { get; }
 

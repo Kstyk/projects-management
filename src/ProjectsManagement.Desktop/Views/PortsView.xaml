@@ -46,122 +46,125 @@
                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
         </DockPanel>
 
-        <DataGrid
+        <Border
             Grid.Row="2"
-            ItemsSource="{Binding VisiblePorts}"
-            Style="{StaticResource LinieGrid}">
-            <DataGrid.Columns>
-                <!--  The port number is what you look for, so it is the biggest thing in the row  -->
-                <DataGridTemplateColumn
-                    Width="100"
-                    Header="{x:Static loc:Strings.Ports_ColumnPort}"
-                    SortMemberPath="Port.LocalPort">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:PortRow}">
-                            <TextBlock
-                                VerticalAlignment="Center"
-                                FontFamily="{StaticResource CodeFont}"
-                                FontSize="18"
-                                FontWeight="Bold"
-                                Text="{Binding Port.LocalPort}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <!--  The line of the project whose process holds the port; empty for everything else  -->
-                <DataGridTemplateColumn
-                    Width="90"
-                    Header="{x:Static loc:Strings.Common_Project}"
-                    SortMemberPath="Project.Name">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:PortRow}">
-                            <ContentControl
-                                HorizontalAlignment="Left"
-                                VerticalAlignment="Center"
-                                Content="{Binding Project}"
-                                ContentTemplate="{StaticResource LineBullet}"
-                                ToolTip="{Binding Project.Name}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTemplateColumn
-                    Width="2*"
-                    Header="{x:Static loc:Strings.Common_Process}"
-                    SortMemberPath="Port.ProcessName">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:PortRow}">
-                            <TextBlock
-                                Style="{StaticResource CellText}"
-                                Text="{Binding Port.ProcessName}"
-                                ToolTip="{Binding Port.ProcessPath, TargetNullValue={x:Static loc:Strings.Ports_PathUnavailable}}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTemplateColumn
-                    Width="80"
-                    Header="{x:Static loc:Strings.Common_Pid}"
-                    SortMemberPath="Port.ProcessId">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:PortRow}">
-                            <TextBlock Style="{StaticResource CellCode}" Text="{Binding Port.ProcessId}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTemplateColumn
-                    Width="2*"
-                    Header="{x:Static loc:Strings.Ports_ColumnLocal}"
-                    SortMemberPath="Port.Local">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:PortRow}">
-                            <TextBlock Style="{StaticResource CellCode}" Text="{Binding Port.Local}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTemplateColumn
-                    Width="2*"
-                    Header="{x:Static loc:Strings.Ports_ColumnRemote}"
-                    SortMemberPath="Port.Remote">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:PortRow}">
-                            <TextBlock Style="{StaticResource CellCode}" Text="{Binding Port.Remote}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTemplateColumn
-                    Width="120"
-                    Header="{x:Static loc:Strings.Ports_ColumnProtocol}"
-                    SortMemberPath="Port.ProtocolLabel">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:PortRow}">
-                            <TextBlock Style="{StaticResource CellCode}">
-                                <Run Text="{Binding Port.ProtocolLabel, Mode=OneWay}" />
-                                <Run Text="{Binding Port.StateLabel, Mode=OneWay}" />
-                            </TextBlock>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTemplateColumn Width="170">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:PortRow}">
-                            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                                <ui:Button
-                                    Command="{Binding DataContext.OpenInBrowserCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Content="{x:Static loc:Strings.Ports_OpenShort}"
-                                    Style="{StaticResource QuietButton}"
-                                    ToolTip="{x:Static loc:Strings.Ports_OpenInBrowser}"
-                                    Visibility="{Binding Port.CanOpenInBrowser, Converter={StaticResource BoolToVisibilityKeepSpace}}" />
-                                <ui:Button
-                                    Command="{Binding DataContext.KillProcessCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Content="{x:Static loc:Strings.Common_Kill}"
-                                    Style="{StaticResource DangerTextButton}"
-                                    ToolTip="{x:Static loc:Strings.Ports_KillTooltip}"
-                                    Visibility="{Binding Port.CanKill, Converter={StaticResource BoolToVisibilityKeepSpace}}" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-            </DataGrid.Columns>
-        </DataGrid>
+            Style="{StaticResource TableCard}">
+            <DataGrid
+                ItemsSource="{Binding VisiblePorts}"
+                Style="{StaticResource DataTable}">
+                <DataGrid.Columns>
+                    <!--  The port number is what you look for, so it is the biggest thing in the row  -->
+                    <DataGridTemplateColumn
+                        Width="100"
+                        Header="{x:Static loc:Strings.Ports_ColumnPort}"
+                        SortMemberPath="Port.LocalPort">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:PortRow}">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontFamily="{StaticResource CodeFont}"
+                                    FontSize="18"
+                                    FontWeight="Bold"
+                                    Text="{Binding Port.LocalPort}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <!--  The line of the project whose process holds the port; empty for everything else  -->
+                    <DataGridTemplateColumn
+                        Width="90"
+                        Header="{x:Static loc:Strings.Common_Project}"
+                        SortMemberPath="Project.Name">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:PortRow}">
+                                <ContentControl
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Content="{Binding Project}"
+                                    ContentTemplate="{StaticResource LineBullet}"
+                                    ToolTip="{Binding Project.Name}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn
+                        Width="2*"
+                        Header="{x:Static loc:Strings.Common_Process}"
+                        SortMemberPath="Port.ProcessName">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:PortRow}">
+                                <TextBlock
+                                    Style="{StaticResource CellText}"
+                                    Text="{Binding Port.ProcessName}"
+                                    ToolTip="{Binding Port.ProcessPath, TargetNullValue={x:Static loc:Strings.Ports_PathUnavailable}}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn
+                        Width="80"
+                        Header="{x:Static loc:Strings.Common_Pid}"
+                        SortMemberPath="Port.ProcessId">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:PortRow}">
+                                <TextBlock Style="{StaticResource CellCode}" Text="{Binding Port.ProcessId}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn
+                        Width="2*"
+                        Header="{x:Static loc:Strings.Ports_ColumnLocal}"
+                        SortMemberPath="Port.Local">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:PortRow}">
+                                <TextBlock Style="{StaticResource CellCode}" Text="{Binding Port.Local}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn
+                        Width="2*"
+                        Header="{x:Static loc:Strings.Ports_ColumnRemote}"
+                        SortMemberPath="Port.Remote">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:PortRow}">
+                                <TextBlock Style="{StaticResource CellCode}" Text="{Binding Port.Remote}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn
+                        Width="120"
+                        Header="{x:Static loc:Strings.Ports_ColumnProtocol}"
+                        SortMemberPath="Port.ProtocolLabel">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:PortRow}">
+                                <TextBlock Style="{StaticResource CellCode}">
+                                    <Run Text="{Binding Port.ProtocolLabel, Mode=OneWay}" />
+                                    <Run Text="{Binding Port.StateLabel, Mode=OneWay}" />
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Width="170">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:PortRow}">
+                                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                                    <ui:Button
+                                        Command="{Binding DataContext.OpenInBrowserCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Content="{x:Static loc:Strings.Ports_OpenShort}"
+                                        Style="{StaticResource QuietButton}"
+                                        ToolTip="{x:Static loc:Strings.Ports_OpenInBrowser}"
+                                        Visibility="{Binding Port.CanOpenInBrowser, Converter={StaticResource BoolToVisibilityKeepSpace}}" />
+                                    <ui:Button
+                                        Command="{Binding DataContext.KillProcessCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Content="{x:Static loc:Strings.Common_Kill}"
+                                        Style="{StaticResource DangerTextButton}"
+                                        ToolTip="{x:Static loc:Strings.Ports_KillTooltip}"
+                                        Visibility="{Binding Port.CanKill, Converter={StaticResource BoolToVisibilityKeepSpace}}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
     </Grid>
 </UserControl>

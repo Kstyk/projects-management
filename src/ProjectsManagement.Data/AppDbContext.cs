@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using ProjectsManagement.Core.OpenWindows;
 using ProjectsManagement.Core.Projects;
 using ProjectsManagement.Data.Remote;
 
@@ -20,6 +21,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     /// <summary>Servers managed without an agent (client side).</summary>
     public DbSet<ServerConnection> Servers => Set<ServerConnection>();
+
+    /// <summary>Names the user gave to windows.</summary>
+    public DbSet<WindowName> WindowNames => Set<WindowName>();
+
+    /// <summary>Rules that name windows by program and title.</summary>
+    public DbSet<WindowNameRule> WindowNameRules => Set<WindowNameRule>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -75,6 +82,20 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             command.ToTable("Commands");
             command.Property(c => c.Name).HasMaxLength(200);
             command.Property(c => c.Shell).HasConversion<string>().HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<WindowName>(window =>
+        {
+            window.Property(w => w.MachineKey).HasMaxLength(100);
+            window.Property(w => w.Name).HasMaxLength(200);
+            window.HasIndex(w => new { w.MachineKey, w.Handle, w.ProcessId }).IsUnique();
+        });
+
+        modelBuilder.Entity<WindowNameRule>(rule =>
+        {
+            rule.Property(r => r.ProcessName).HasMaxLength(260);
+            rule.Property(r => r.TitleContains).HasMaxLength(500);
+            rule.Property(r => r.Name).HasMaxLength(200);
         });
 
         modelBuilder.Entity<AppSetting>(setting =>

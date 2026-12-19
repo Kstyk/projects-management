@@ -17,6 +17,31 @@ namespace ProjectsManagement.Data.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
+            modelBuilder.Entity("ProjectsManagement.Core.OpenWindows.WindowNameRule", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ProcessName")
+                        .HasMaxLength(260)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TitleContains")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("WindowNameRules");
+                });
+
             modelBuilder.Entity("ProjectsManagement.Core.Projects.Project", b =>
                 {
                     b.Property<int>("Id")
@@ -57,6 +82,9 @@ namespace ProjectsManagement.Data.Migrations
                         .HasMaxLength(1024)
                         .HasColumnType("TEXT")
                         .UseCollation("NOCASE");
+
+                    b.Property<int?>("Port")
+                        .HasColumnType("INTEGER");
 
                     b.PrimitiveCollection<string>("Tags")
                         .IsRequired()
@@ -217,6 +245,39 @@ namespace ProjectsManagement.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Servers", (string)null);
+                });
+
+            modelBuilder.Entity("ProjectsManagement.Data.WindowName", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("Handle")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("LastSeenUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MachineKey")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ProcessId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MachineKey", "Handle", "ProcessId")
+                        .IsUnique();
+
+                    b.ToTable("WindowNames");
                 });
 
             modelBuilder.Entity("ProjectsManagement.Core.Projects.ProjectCommand", b =>

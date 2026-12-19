@@ -93,6 +93,7 @@ public sealed class ProjectTransferService(ProjectRepository repository)
             DefaultShell = project.DefaultShell,
             Code = project.Code,
             ColorIndex = project.ColorIndex,
+            Port = project.Port,
             Commands = project.Commands.Select(command => new ExportedCommand
             {
                 Name = command.Name,
@@ -113,6 +114,7 @@ public sealed class ProjectTransferService(ProjectRepository repository)
         DefaultShell = exported.DefaultShell,
         Code = exported.Code,
         ColorIndex = exported.ColorIndex,
+        Port = exported.Port,
         Commands = (exported.Commands ?? [])
             .Where(command => !string.IsNullOrWhiteSpace(command.Name) && !string.IsNullOrWhiteSpace(command.CommandText))
             .Select((command, index) => new ProjectCommand
@@ -152,6 +154,8 @@ public sealed class ProjectTransferService(ProjectRepository repository)
         public string? Code { get; init; }
 
         public int? ColorIndex { get; init; }
+
+        public int? Port { get; init; }
 
         public List<ExportedCommand>? Commands { get; init; }
     }

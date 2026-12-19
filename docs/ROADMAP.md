@@ -68,7 +68,16 @@ current Windows account or a stored, DPAPI-encrypted login.
 
 Next: terminals of another computer shown here (through the agent), editing remote projects.
 
-## Phase 8: Phone
+## Phase 8: CCleaner-inspired look, Overview (done)
+
+- New look: dark side menu with icon tiles, cards, green accent, filled action buttons; replaces the route-map menu
+- Overview page (start page): ring with running projects, warnings and problems; finds servers left on
+  development ports, a project's port taken by another program, missing project folders and idle terminal tabs;
+  one-click fixes or "Tidy up everything"; background check every minute with a badge on the menu tile
+- Optional development server port per project
+- Window names: name one window, or a naming rule (program + title text) that survives program restarts
+
+## Phase 9: Phone
 
 - Web app (PWA) served by the agent, paired with a QR code: projects and commands, ports, windows, desktops
 
@@ -78,6 +87,7 @@ Next: terminals of another computer shown here (through the agent), editing remo
 - Git status per project: branch, uncommitted changes, ahead/behind
 - "Stop everything started for project X" across all its terminal tabs
 - Highlight port conflicts between projects
+- Remember "Skip" on the Overview across restarts
 - Open a project on a chosen virtual desktop
 - Window and process icons in the lists
 - Project templates, command output log

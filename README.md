@@ -15,7 +15,7 @@
 
 </div>
 
-![Projects](docs/screenshots/projects.png)
+![Overview](docs/screenshots/overview.png)
 
 ## Why
 
@@ -24,6 +24,15 @@ type the same `npm run dev` again, then discover that port 3000 is still taken b
 Projects Management keeps all of that one click away.
 
 ## Features
+
+**Overview**
+- The start page checks your computer every minute, like a health check: a ring shows running projects,
+  warnings and problems, and the menu tile shows how many things need tidying up
+- Finds servers left running on development ports (3000, 5173, 8080, ...) outside your projects,
+  a project's port taken by another program, project folders that no longer exist and terminal tabs idle for hours
+- Fix each finding with one click (kill the process, free the port, choose the folder, stop the terminal),
+  or tidy up everything at once after a confirmation; missing folders always wait for your decision
+- "Running now" lists projects that listen on a port, with a Stop button
 
 **Projects**
 - Keep a list of project folders: add one, or scan your code folder and add everything it finds
@@ -34,7 +43,8 @@ Projects Management keeps all of that one click away.
   a command can have several lines and then runs like a script (.cmd, .ps1 or .sh, depending on the shell)
 - Built-in terminal: shells and saved commands run in tabs at the bottom of the window (PowerShell, cmd, Git Bash),
   with colours, links and copy/paste; Stop ends the command and everything it started. Or open them in a window of their own
-- Every project gets a line code and colour, like a metro line (`SHP`, `API`), used everywhere it appears
+- Every project gets a short code and colour (`SHP`, `API`), used everywhere it appears
+- Optional development server port per project, so the Overview knows when something else took it
 - See at a glance which projects are running and on which ports
 - Logos of the main technologies of each project (React, Django, .NET, ...), read from its files
 - Select several projects (Ctrl/Shift+click) to remove them from the list in one go
@@ -49,6 +59,8 @@ Projects Management keeps all of that one click away.
 **Windows**
 - All open application windows with their process and project
 - Bring to front, minimize, close politely (the app can still ask to save) or kill
+- Name windows to tell them apart (e.g. several Chrome windows): name one window, or add a rule
+  (program + text in the title) that names matching windows again after the program restarts
 - Virtual desktops (Win+Tab): see which desktop each window is on, filter by desktop, move a window to another desktop or jump to its desktop
 
 **Sessions**
@@ -75,15 +87,23 @@ Projects Management keeps all of that one click away.
 
 <table>
   <tr>
+    <td><img src="docs/screenshots/projects.png" alt="Projects" /></td>
     <td><img src="docs/screenshots/ports.png" alt="Ports" /></td>
-    <td><img src="docs/screenshots/windows.png" alt="Open windows" /></td>
   </tr>
   <tr>
+    <td align="center">Projects with their commands</td>
     <td align="center">Ports, each with its project</td>
-    <td align="center">Open windows</td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/screenshots/projects-light.png" alt="Light theme" /></td>
+    <td><img src="docs/screenshots/windows.png" alt="Open windows" /></td>
+    <td><img src="docs/screenshots/overview-light.png" alt="Light theme" /></td>
+  </tr>
+  <tr>
+    <td align="center">Open windows with your names</td>
+    <td align="center">Light theme</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/projects-light.png" alt="Projects, light theme" /></td>
   </tr>
   <tr>
     <td colspan="2" align="center">Light theme</td>
@@ -103,7 +123,7 @@ New versions are downloaded in the background; you get a banner with an *Update 
 | Area | Technology |
 |---|---|
 | Runtime | [.NET 10](https://dotnet.microsoft.com/), C# 14 |
-| UI | WPF with [WPF-UI](https://github.com/lepoco/wpfui) controls in an own "Linie" look: Windows accent colour, dark/light theme |
+| UI | WPF with [WPF-UI](https://github.com/lepoco/wpfui) controls in an own look inspired by CCleaner: green accent, dark/light theme |
 | Built-in terminal | Windows pseudo console (ConPTY) and job objects; [xterm.js](https://xtermjs.org) (MIT) in [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) |
 | Technology logos | [Simple Icons](https://simpleicons.org) (CC0); logos are trademarks of their owners |
 | Fonts | [Overpass](https://overpassfont.org/) and [Martian Mono](https://github.com/evilmartians/mono), both under the SIL Open Font License, shipped with the app |
@@ -221,7 +241,7 @@ Conventions worth knowing before you change something:
 ## Roadmap
 
 Done: projects, ports, windows, virtual desktops, sessions, other computers (agent or agentless servers)
-and the "Linie" redesign. Next up: a phone app, a quick project switcher on a global hotkey and Git status. Details in [docs/ROADMAP.md](docs/ROADMAP.md).
+built-in terminal, the Overview page and window names. Next up: a phone app, a quick project switcher on a global hotkey and Git status. Details in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Contributing
 

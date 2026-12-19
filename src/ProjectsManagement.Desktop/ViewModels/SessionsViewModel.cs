@@ -79,7 +79,7 @@ public partial class SessionsViewModel(MachineContext machines, DialogService di
     [RelayCommand]
     private async Task SendMessageAsync(SessionRow row)
     {
-        var message = dialogs.PromptText(Strings.Sessions_MessageTitle, Strings.FormatSessions_MessageLabel(row.UserLabel));
+        var message = dialogs.PromptText(Strings.Sessions_MessageTitle, Strings.FormatSessions_MessageLabel(row.UserLabel), Strings.Sessions_Send);
         if (string.IsNullOrWhiteSpace(message))
         {
             return;

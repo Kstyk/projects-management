@@ -13,7 +13,7 @@
                 <ui:ThemesDictionary Theme="Dark" />
                 <ui:ControlsDictionary />
                 <ResourceDictionary Source="Themes/TechIcons.xaml" />
-                <ResourceDictionary Source="Themes/LinieStyles.xaml" />
+                <ResourceDictionary Source="Themes/AppStyles.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
             <converters:BoolToVisibilityConverter x:Key="BoolToVisibility" />
@@ -27,6 +27,9 @@
 
 
             <!--  Each page view model is rendered by its view: MainWindow just shows the current view model.  -->
+            <DataTemplate DataType="{x:Type viewModels:OverviewViewModel}">
+                <views:OverviewView />
+            </DataTemplate>
             <DataTemplate DataType="{x:Type viewModels:ProjectsViewModel}">
                 <views:ProjectsView />
             </DataTemplate>
