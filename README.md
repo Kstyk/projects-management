@@ -168,7 +168,7 @@ dotnet run --project src/ProjectsManagement.Desktop
 Build the installer locally (output in `artifacts/releases`):
 
 ```powershell
-./build/Publish-Release.ps1 -Version 0.2.0
+./build/Publish-Release.ps1 -Version 0.3.0
 ```
 
 ## Security
@@ -203,8 +203,8 @@ Found a security problem? Please open a private
 2. Push a version tag:
 
    ```powershell
-   git tag v0.2.0
-   git push origin v0.2.0
+   git tag v0.3.0
+   git push origin v0.3.0
    ```
 
 The [release workflow](.github/workflows/release.yml) tests, builds and publishes the GitHub Release,

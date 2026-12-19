@@ -169,7 +169,7 @@ dotnet run --project src/ProjectsManagement.Desktop
 Instalator lokalnie (wynik w `artifacts/releases`):
 
 ```powershell
-./build/Publish-Release.ps1 -Version 0.2.0
+./build/Publish-Release.ps1 -Version 0.3.0
 ```
 
 ## Bezpieczeństwo
@@ -204,8 +204,8 @@ Znalazłeś problem z bezpieczeństwem? Zgłoś go jako prywatne
 2. Wypchnij tag z wersją:
 
    ```powershell
-   git tag v0.2.0
-   git push origin v0.2.0
+   git tag v0.3.0
+   git push origin v0.3.0
    ```
 
 [Workflow wydania](.github/workflows/release.yml) uruchamia testy, buduje instalator i publikuje GitHub Release,
