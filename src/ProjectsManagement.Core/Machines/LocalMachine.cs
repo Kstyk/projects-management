@@ -21,6 +21,7 @@ public sealed class LocalMachine(VirtualDesktopService virtualDesktops, IProject
         | MachineCapabilities.Windows
         | MachineCapabilities.Projects
         | MachineCapabilities.Sessions
+        | MachineCapabilities.Resources
         | (virtualDesktops.IsSupported ? MachineCapabilities.VirtualDesktops : MachineCapabilities.None);
 
     public Task ConnectAsync() => Task.CompletedTask;

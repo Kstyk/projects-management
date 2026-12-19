@@ -40,6 +40,12 @@ public class Project
     /// </summary>
     public int? Port { get; set; }
 
+    /// <summary>Most RAM all terminal tabs of the project may use together, per tab; <c>null</c> for no limit.</summary>
+    public int? MemoryLimitMegabytes { get; set; }
+
+    /// <summary>Share of the computer's CPU a terminal tab of the project may use, 1–100; <c>null</c> for no limit.</summary>
+    public int? CpuLimitPercent { get; set; }
+
     public List<ProjectCommand> Commands { get; set; } = [];
 
     /// <summary>

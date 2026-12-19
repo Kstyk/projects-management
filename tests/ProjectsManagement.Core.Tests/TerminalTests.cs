@@ -28,6 +28,29 @@ public class TerminalTests
         }
     }
 
+    [Theory]
+    [InlineData(null, "allocated")]
+    [InlineData(256, "refused")]
+    public async Task Memory_limit_of_a_tab_stops_programs_from_taking_more(int? limitMegabytes, string expected)
+    {
+        var powerShell = Locator.Find(ShellKind.WindowsPowerShell)!;
+        var output = new StringBuilder();
+        var exited = new TaskCompletionSource<int>();
+        var script = "try { $block = [byte[]]::new(400MB); 'allocated' } catch { 'refused' }";
+        var startInfo = new TerminalStartInfo(powerShell, $"-NoProfile -Command \"{script}\"", Path.GetTempPath())
+        {
+            Limits = new JobLimits(limitMegabytes, CpuLimitPercent: 50),
+        };
+
+        using var terminal = PseudoTerminal.Start(startInfo, 80, 25, text => { lock (output) { output.Append(text); } }, code => exited.TrySetResult(code));
+        await exited.Task.WaitAsync(TimeSpan.FromSeconds(30));
+
+        lock (output)
+        {
+            Assert.Contains(expected, output.ToString());
+        }
+    }
+
     [Fact]
     public async Task Typed_input_reaches_the_shell()
     {

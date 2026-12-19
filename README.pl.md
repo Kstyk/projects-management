@@ -33,6 +33,7 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 - Każde znalezisko naprawisz jednym kliknięciem (zabij proces, zwolnij port, wskaż folder, zatrzymaj terminal)
   albo uporządkujesz wszystko naraz po potwierdzeniu; brakujące foldery zawsze czekają na Twoją decyzję
 - „Działa teraz” pokazuje projekty nasłuchujące na porcie, z przyciskiem Zatrzymaj
+- Ostrzega, gdy jeden program zajmuje dużą część RAM-u, z przyciskiem zwalniającym jego pamięć
 
 **Projekty**
 - Lista folderów projektów: dodaj pojedynczy folder albo przeskanuj folder z kodem i dodaj wszystko, co znajdzie
@@ -45,6 +46,7 @@ Projects Management ma to wszystko pod jednym kliknięciem.
   z kolorami, linkami i kopiowaniem; Zatrzymaj kończy komendę i wszystko, co uruchomiła. Albo otwórz je w osobnym oknie
 - Każdy projekt ma krótki kod i kolor (`SHP`, `API`), widoczne wszędzie, gdzie się pojawia
 - Opcjonalny port serwera deweloperskiego projektu, żeby Przegląd wiedział, gdy zajmie go coś innego
+- Opcjonalny limit pamięci i CPU projektu dla jego kart terminala, żeby build czy serwer nie zajął całego komputera
 - Od razu widać, które projekty działają i na jakich portach
 - Logo głównych technologii każdego projektu (React, Django, .NET, ...), rozpoznanych z jego plików
 - Zaznaczenie kilku projektów (Ctrl/Shift+klik) i usunięcie ich z listy za jednym razem
@@ -62,6 +64,12 @@ Projects Management ma to wszystko pod jednym kliknięciem.
 - Nazywanie okien, żeby je odróżnić (np. kilka okien Chrome): nazwa jednego okna albo reguła
   (program + tekst w tytule), która nazwie pasujące okna także po ponownym uruchomieniu programu
 - Pulpity wirtualne (Win+Tab): na którym pulpicie jest okno, filtr po pulpicie, przeniesienie okna na inny pulpit albo przejście na jego pulpit
+
+**Zasoby**
+- Programy z zużyciem RAM-u i CPU, wszystkie procesy programu razem (Chrome to jedna pozycja)
+- Decydujesz, kto pierwszy dostaje RAM i procesor: priorytet, tryb wydajności, priorytet pamięci (komu Windows
+  zabiera RAM najpierw, gdy go brakuje), karta graficzna; zwolnienie pamięci programu jednym kliknięciem
+- Reguły nakładają te ustawienia na program przy każdym jego starcie (Windows zapomina je po zamknięciu)
 
 **Sesje**
 - Kto jest zalogowany, przy konsoli lub przez Pulpit zdalny: stan, komputer klienta, czas logowania i bezczynności

@@ -44,7 +44,10 @@ public sealed partial class TerminalsViewModel(ShellLocator locator, Notifier no
             var embeddedShell = TerminalCommandLine.EmbeddedShellFor(command?.Shell ?? shell, locator, runsCommand: command is not null);
             var folder = command?.ResolveWorkingDirectory(project.Path) ?? project.Path;
             var commandLine = command is null ? null : CommandScript.ToShellCommand(embeddedShell, command.CommandText);
-            var startInfo = TerminalCommandLine.Build(embeddedShell, locator, folder, commandLine);
+            var startInfo = TerminalCommandLine.Build(embeddedShell, locator, folder, commandLine) with
+            {
+                Limits = new JobLimits(project.MemoryLimitMegabytes, project.CpuLimitPercent),
+            };
 
             var shellName = Describe.Shell(embeddedShell);
             var session = new TerminalSession(project, command?.Name ?? shellName, shellName, startInfo);

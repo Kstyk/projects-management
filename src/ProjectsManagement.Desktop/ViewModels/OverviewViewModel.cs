@@ -6,6 +6,7 @@ using ProjectsManagement.Core.Health;
 using ProjectsManagement.Core.Machines;
 using ProjectsManagement.Core.Ports;
 using ProjectsManagement.Core.Projects;
+using ProjectsManagement.Core.Resources;
 using ProjectsManagement.Data;
 using ProjectsManagement.Desktop.Localization;
 using ProjectsManagement.Desktop.Services;
@@ -166,6 +167,7 @@ public sealed partial class OverviewViewModel : PageViewModel
         {
             case FindingKind.ForeignPort:
             case FindingKind.ProjectPortTaken:
+            case FindingKind.HighMemory:
                 _skippedProcesses.Add(finding.ProcessId!.Value);
                 break;
 
@@ -223,9 +225,9 @@ public sealed partial class OverviewViewModel : PageViewModel
 
     private async Task<bool> ConfirmKillAsync(FindingRow row)
     {
-        if (row.Finding.Kind == FindingKind.ForgottenTerminal)
+        if (row.Finding.Kind is FindingKind.ForgottenTerminal or FindingKind.HighMemory)
         {
-            return true; // the tab stays with its output, nothing is lost
+            return true; // the tab stays with its output / the program keeps running: nothing is lost
         }
 
         return await _dialogs.ConfirmAsync(
@@ -246,6 +248,10 @@ public sealed partial class OverviewViewModel : PageViewModel
             case FindingKind.ForeignPort:
             case FindingKind.ProjectPortTaken:
                 return await KillAsync(finding.ProcessId!.Value);
+
+            case FindingKind.HighMemory:
+                var processIds = finding.App!.ProcessIds;
+                return await Task.Run(() => ProcessControl.ForAll(processIds, ProcessControl.TrimMemory)) > 0;
 
             default:
                 return false;
@@ -300,7 +306,12 @@ public sealed partial class OverviewViewModel : PageViewModel
 
             // Built-in terminals only run on this computer.
             var terminals = machine is LocalMachine ? _terminals.RunningTerminals() : [];
-            var report = HealthCheck.Run(projects, _ports, terminals, DateTime.UtcNow, _skippedProcesses);
+
+            // Memory use is read on this computer only (see MachineCapabilities.Resources).
+            var (apps, totalMemory) = machine is LocalMachine
+                ? await Task.Run(() => (ResourceMonitor.Group(ProcessSampler.TakeAll(), new Dictionary<int, double>()), SystemMemory.Read().TotalBytes))
+                : ([], 0);
+            var report = HealthCheck.Run(projects, _ports, terminals, DateTime.UtcNow, _skippedProcesses, apps, totalMemory);
 
             Show(report, projects, machine.DisplayName);
         }
@@ -388,6 +399,7 @@ public sealed class FindingRow(HealthFinding finding)
         FindingKind.ForeignPort => Strings.FormatOverview_ForeignPortTitle(PortsText, Finding.ProcessName),
         FindingKind.ProjectPortTaken => Strings.FormatOverview_PortTakenTitle(PortsText, Finding.Project!.Name, Finding.ProcessName),
         FindingKind.MissingFolder => Strings.FormatOverview_MissingFolderTitle(Finding.Project!.Name),
+        FindingKind.HighMemory => Strings.FormatOverview_HighMemoryTitle(Finding.ProcessName, Describe.Bytes(Finding.App!.MemoryBytes)),
         _ => Strings.FormatOverview_ForgottenTitle(Finding.TerminalTitle, Describe.Duration(Finding.Idle ?? TimeSpan.Zero)),
     };
 
@@ -396,6 +408,7 @@ public sealed class FindingRow(HealthFinding finding)
         FindingKind.ForeignPort => Strings.FormatOverview_ForeignPortDetail(Finding.ProcessId),
         FindingKind.ProjectPortTaken => Strings.FormatOverview_PortTakenDetail(Finding.ProcessId, Finding.Project!.Name),
         FindingKind.MissingFolder => Finding.Project!.Path,
+        FindingKind.HighMemory => Strings.FormatOverview_HighMemoryDetail(Finding.App!.ProcessIds.Count),
         _ => Finding.Project?.Name ?? "",
     };
 
@@ -411,13 +424,17 @@ public sealed class FindingRow(HealthFinding finding)
         FindingKind.ForeignPort => Strings.Overview_KillProcess,
         FindingKind.ProjectPortTaken => Strings.Overview_FreePort,
         FindingKind.MissingFolder => Strings.Projects_Remove,
+        FindingKind.HighMemory => Strings.Resources_Trim,
         _ => Strings.Terminal_Stop,
     };
 
     /// <summary>One line of the "Uporządkuj wszystko" confirmation, also used when fixing one row.</summary>
-    public string FixDescription => Finding.Kind == FindingKind.ForgottenTerminal
-        ? Strings.FormatOverview_FixLineTerminal(Finding.TerminalTitle)
-        : Strings.FormatOverview_FixLineKill(Finding.ProcessName, Finding.ProcessId, PortsText);
+    public string FixDescription => Finding.Kind switch
+    {
+        FindingKind.ForgottenTerminal => Strings.FormatOverview_FixLineTerminal(Finding.TerminalTitle),
+        FindingKind.HighMemory => Strings.FormatOverview_FixLineTrim(Finding.ProcessName),
+        _ => Strings.FormatOverview_FixLineKill(Finding.ProcessName, Finding.ProcessId, PortsText),
+    };
 }
 
 /// <summary>A project that listens on ports right now.</summary>

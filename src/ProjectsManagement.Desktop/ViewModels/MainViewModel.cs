@@ -23,6 +23,7 @@ public partial class MainViewModel : ObservableObject
         ProjectsViewModel projects,
         PortsViewModel ports,
         OpenWindowsViewModel openWindows,
+        ResourcesViewModel resources,
         SessionsViewModel sessions,
         MachinesViewModel machinesPage,
         SettingsViewModel settings,
@@ -36,7 +37,7 @@ public partial class MainViewModel : ObservableObject
         _notifier = notifier;
         _machines = machines;
 
-        _allPages = [overview, projects, ports, openWindows, sessions, machinesPage, settings];
+        _allPages = [overview, projects, ports, openWindows, resources, sessions, machinesPage, settings];
         Pages = [.. _allPages];
 
         // Like a cleaner's health check: the app opens on what needs attention.

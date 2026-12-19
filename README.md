@@ -33,6 +33,7 @@ Projects Management keeps all of that one click away.
 - Fix each finding with one click (kill the process, free the port, choose the folder, stop the terminal),
   or tidy up everything at once after a confirmation; missing folders always wait for your decision
 - "Running now" lists projects that listen on a port, with a Stop button
+- Warns when one program holds a large share of the RAM, with a button that frees its memory
 
 **Projects**
 - Keep a list of project folders: add one, or scan your code folder and add everything it finds
@@ -45,6 +46,7 @@ Projects Management keeps all of that one click away.
   with colours, links and copy/paste; Stop ends the command and everything it started. Or open them in a window of their own
 - Every project gets a short code and colour (`SHP`, `API`), used everywhere it appears
 - Optional development server port per project, so the Overview knows when something else took it
+- Optional memory and CPU limit per project for its terminal tabs, so a build or dev server cannot take the whole computer
 - See at a glance which projects are running and on which ports
 - Logos of the main technologies of each project (React, Django, .NET, ...), read from its files
 - Select several projects (Ctrl/Shift+click) to remove them from the list in one go
@@ -62,6 +64,12 @@ Projects Management keeps all of that one click away.
 - Name windows to tell them apart (e.g. several Chrome windows): name one window, or add a rule
   (program + text in the title) that names matching windows again after the program restarts
 - Virtual desktops (Win+Tab): see which desktop each window is on, filter by desktop, move a window to another desktop or jump to its desktop
+
+**Resources**
+- Programs with the RAM and CPU they use, all processes of a program together (Chrome is one line)
+- Decide who gets the RAM and CPU first: priority, efficiency mode, memory priority (who loses RAM first
+  when it runs short), graphics card; free a program's memory with one click
+- Rules apply these settings to a program every time it starts (Windows forgets them when it closes)
 
 **Sessions**
 - Who is logged in, at the console or over Remote Desktop: state, client computer, logon time, idle time

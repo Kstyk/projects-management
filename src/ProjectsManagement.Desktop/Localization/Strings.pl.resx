@@ -439,4 +439,73 @@ Dodawaj tylko serwery, które znasz: Windows nie sprawdza tożsamości serwerów
   <data name="WindowRules_AnyProgram" xml:space="preserve"><value>Dowolny program</value></data>
   <data name="WindowRules_DeleteTitle" xml:space="preserve"><value>Usuń regułę</value></data>
   <data name="WindowRules_DeleteMessage" xml:space="preserve"><value>Usunąć regułę „{0}”?</value></data>
+  <data name="Page_Resources" xml:space="preserve"><value>Zasoby</value></data>
+  <data name="Resources_Lede" xml:space="preserve"><value>Kto pierwszy dostaje RAM i procesor. Zmiany działają do zamknięcia programu; reguła (⚡) nakłada je przy każdym starcie.</value></data>
+  <data name="Resources_Memory" xml:space="preserve"><value>Pamięć</value></data>
+  <data name="Resources_Cpu" xml:space="preserve"><value>Procesor</value></data>
+  <data name="Resources_MemorySummary" xml:space="preserve"><value>{0} z {1} ({2} %)</value></data>
+  <data name="Resources_CpuSummary" xml:space="preserve"><value>{0} %</value></data>
+  <data name="Resources_ShowServices" xml:space="preserve"><value>Usługi Windows</value></data>
+  <data name="Resources_SearchPlaceholder" xml:space="preserve"><value>Program</value></data>
+  <data name="Resources_Rules" xml:space="preserve"><value>Reguły ({0})</value></data>
+  <data name="Resources_RulesTip" xml:space="preserve"><value>Ustawienia nakładane na programy przy każdym ich starcie</value></data>
+  <data name="Resources_ColumnProgram" xml:space="preserve"><value>Program</value></data>
+  <data name="Resources_ColumnProcesses" xml:space="preserve"><value>Proc.</value></data>
+  <data name="Resources_ColumnMemory" xml:space="preserve"><value>Pamięć</value></data>
+  <data name="Resources_ColumnCpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="Resources_ColumnPriority" xml:space="preserve"><value>Priorytet</value></data>
+  <data name="Resources_ColumnEfficiency" xml:space="preserve"><value>Wydajność</value></data>
+  <data name="Resources_ColumnMemoryPriority" xml:space="preserve"><value>Priorytet pamięci</value></data>
+  <data name="Resources_ColumnGpu" xml:space="preserve"><value>Karta graficzna</value></data>
+  <data name="Resources_EfficiencyHint" xml:space="preserve"><value>Tryb wydajności: energooszczędne rdzenie i najniższy priorytet, jak w Menedżerze zadań</value></data>
+  <data name="Resources_MemoryPriorityHint" xml:space="preserve"><value>Gdy brakuje RAM-u, Windows zabiera go najpierw programom z niższym priorytetem pamięci.</value></data>
+  <data name="Resources_GpuHint" xml:space="preserve"><value>Której karty graficznej używa program (ustawienie Windows, trwałe; działa od następnego startu programu)</value></data>
+  <data name="Resources_Trim" xml:space="preserve"><value>Zwolnij pamięć</value></data>
+  <data name="Resources_TrimHint" xml:space="preserve"><value>Zwolnij pamięć: Przenosi nieużywaną teraz pamięć programu do pliku stronicowania. Program działa dalej; gdy znów jej potrzebuje, przez chwilę może zwolnić.</value></data>
+  <data name="Resources_Rule" xml:space="preserve"><value>Reguła</value></data>
+  <data name="Resources_AddRule" xml:space="preserve"><value>Nakładaj te ustawienia przy każdym starcie programu</value></data>
+  <data name="Resources_RuleTip" xml:space="preserve"><value>Reguła: {0}</value></data>
+  <data name="Resources_NoAccess" xml:space="preserve"><value>Windows nie pozwolił zmienić {0}. Programy systemu i innych użytkowników wymagają uruchomienia aplikacji jako administrator.</value></data>
+  <data name="Resources_AppliedPartly" xml:space="preserve"><value>{0}: zmieniono {1} z {2} procesów (reszta należy do systemu).</value></data>
+  <data name="Resources_Trimmed" xml:space="preserve"><value>{0}: zwolniono około {1}.</value></data>
+  <data name="Resources_GpuSaved" xml:space="preserve"><value>{0} użyje wybranej karty graficznej od następnego uruchomienia.</value></data>
+  <data name="Priority_High" xml:space="preserve"><value>Wysoki</value></data>
+  <data name="Priority_AboveNormal" xml:space="preserve"><value>Powyżej normalnego</value></data>
+  <data name="Priority_Normal" xml:space="preserve"><value>Normalny</value></data>
+  <data name="Priority_BelowNormal" xml:space="preserve"><value>Poniżej normalnego</value></data>
+  <data name="Priority_Low" xml:space="preserve"><value>Niski</value></data>
+  <data name="MemoryPriority_Normal" xml:space="preserve"><value>Normalny</value></data>
+  <data name="MemoryPriority_BelowNormal" xml:space="preserve"><value>Poniżej normalnego</value></data>
+  <data name="MemoryPriority_Medium" xml:space="preserve"><value>Średni</value></data>
+  <data name="MemoryPriority_Low" xml:space="preserve"><value>Niski</value></data>
+  <data name="MemoryPriority_VeryLow" xml:space="preserve"><value>Bardzo niski</value></data>
+  <data name="Gpu_Default" xml:space="preserve"><value>Automatycznie</value></data>
+  <data name="Gpu_PowerSaving" xml:space="preserve"><value>Oszczędzanie energii</value></data>
+  <data name="Gpu_HighPerformance" xml:space="preserve"><value>Wysoka wydajność</value></data>
+  <data name="Rule_Unchanged" xml:space="preserve"><value>Bez zmian</value></data>
+  <data name="Efficiency_On" xml:space="preserve"><value>Tryb wydajności włączony</value></data>
+  <data name="Efficiency_Off" xml:space="preserve"><value>Tryb wydajności wyłączony</value></data>
+  <data name="Rule_PriorityPart" xml:space="preserve"><value>priorytet: {0}</value></data>
+  <data name="Rule_MemoryPart" xml:space="preserve"><value>pamięć: {0}</value></data>
+  <data name="ResourceRule_AddTitle" xml:space="preserve"><value>Dodaj regułę zasobów</value></data>
+  <data name="ResourceRule_EditTitle" xml:space="preserve"><value>Reguła zasobów</value></data>
+  <data name="ResourceRule_Lede" xml:space="preserve"><value>Nakładana na każdy proces programu przy każdym jego starcie, dopóki działa ta aplikacja.</value></data>
+  <data name="ResourceRule_Program" xml:space="preserve"><value>Program (nazwa pliku wykonywalnego)</value></data>
+  <data name="ResourceRule_ProgramRequired" xml:space="preserve"><value>Wpisz program, np. chrome.</value></data>
+  <data name="ResourceRule_NothingSet" xml:space="preserve"><value>Wybierz co najmniej jedno ustawienie.</value></data>
+  <data name="ResourceRules_Title" xml:space="preserve"><value>Reguły zasobów</value></data>
+  <data name="ResourceRules_Lede" xml:space="preserve"><value>Każda reguła ustawia priorytet i pamięć programu przy każdym jego starcie.</value></data>
+  <data name="ResourceRules_Add" xml:space="preserve"><value>Dodaj regułę</value></data>
+  <data name="ResourceRules_Empty" xml:space="preserve"><value>Brak reguł. Kliknij Reguła przy programie albo Dodaj regułę.</value></data>
+  <data name="ResourceRules_ColumnSettings" xml:space="preserve"><value>Ustawienia</value></data>
+  <data name="ResourceRules_DeleteTitle" xml:space="preserve"><value>Usuń regułę</value></data>
+  <data name="ResourceRules_DeleteMessage" xml:space="preserve"><value>Usunąć regułę dla {0}? Działające już programy zachowają ustawienia do zamknięcia.</value></data>
+  <data name="ProjectEditor_MemoryLimit" xml:space="preserve"><value>Limit pamięci (GB)</value></data>
+  <data name="ProjectEditor_CpuLimit" xml:space="preserve"><value>Limit CPU (%)</value></data>
+  <data name="ProjectEditor_LimitsHint" xml:space="preserve"><value>Opcjonalne, dla każdej karty wbudowanego terminala projektu i wszystkiego, co w niej uruchomiono. Po przekroczeniu limitu pamięci programy dostają błąd „brak pamięci”. Dotyczy kart otwartych od teraz.</value></data>
+  <data name="Validation_MemoryLimit" xml:space="preserve"><value>Limit pamięci: liczba GB od 0,25 do 1024 albo puste pole.</value></data>
+  <data name="Validation_CpuLimit" xml:space="preserve"><value>Limit CPU: liczba całkowita od 1 do 100 albo puste pole.</value></data>
+  <data name="Overview_HighMemoryTitle" xml:space="preserve"><value>{0} zajmuje {1} RAM</value></data>
+  <data name="Overview_HighMemoryDetail" xml:space="preserve"><value>Procesy: {0} · zwolnij pamięć albo zamknij, czego nie potrzebujesz</value></data>
+  <data name="Overview_FixLineTrim" xml:space="preserve"><value>Zwolnij pamięć {0}</value></data>
 </root>

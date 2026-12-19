@@ -75,5 +75,15 @@ public static class Describe
         _ => Strings.FormatDuration_Minutes((int)duration.TotalMinutes),
     };
 
+    /// <summary>Memory size the way Task Manager shows it: "350 MB", "1.2 GB" (decimal separator of the UI language).</summary>
+    public static string Bytes(long bytes)
+    {
+        const double megabyte = 1024 * 1024;
+        var megabytes = bytes / megabyte;
+        return megabytes >= 1024
+            ? (megabytes / 1024).ToString("0.0", System.Globalization.CultureInfo.CurrentUICulture) + " GB"
+            : megabytes.ToString("0", System.Globalization.CultureInfo.CurrentUICulture) + " MB";
+    }
+
     private const int ErrorAccessDenied = 5;
 }

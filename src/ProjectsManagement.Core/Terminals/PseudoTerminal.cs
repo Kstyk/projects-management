@@ -13,7 +13,11 @@ public sealed record TerminalStartInfo(
     string Executable,
     string Arguments,
     string WorkingDirectory,
-    IReadOnlyDictionary<string, string>? Environment = null);
+    IReadOnlyDictionary<string, string>? Environment = null)
+{
+    /// <summary>Memory and CPU limits for the shell and everything it starts; <c>null</c> for none.</summary>
+    public JobLimits? Limits { get; init; }
+}
 
 /// <summary>
 /// A shell running in a Windows pseudo console (ConPTY): the program thinks it writes to a real console,
@@ -83,7 +87,7 @@ public sealed class PseudoTerminal : IDisposable
         {
             attributeList = CreateAttributeList(pseudoConsole);
             environment = CreateEnvironmentBlock(startInfo.Environment);
-            job = CreateKillOnCloseJob();
+            job = CreateKillOnCloseJob(startInfo.Limits);
 
             var startupInfo = new NativeMethods.StartupInfoEx { AttributeList = attributeList };
             startupInfo.StartupInfo.Size = Marshal.SizeOf<NativeMethods.StartupInfoEx>();
@@ -276,7 +280,7 @@ public sealed class PseudoTerminal : IDisposable
         return list;
     }
 
-    private static nint CreateKillOnCloseJob()
+    private static nint CreateKillOnCloseJob(JobLimits? limits)
     {
         var job = NativeMethods.CreateJobObjectW(0, null);
         if (job == 0)
@@ -284,9 +288,27 @@ public sealed class PseudoTerminal : IDisposable
             throw new Win32Exception();
         }
 
-        var limits = new NativeMethods.JobObjectExtendedLimitInformationData();
-        limits.BasicLimitInformation.LimitFlags = NativeMethods.JobObjectLimitKillOnJobClose;
-        NativeMethods.SetInformationJobObject(job, NativeMethods.JobObjectExtendedLimitInformation, ref limits, Marshal.SizeOf(limits));
+        var information = new NativeMethods.JobObjectExtendedLimitInformationData();
+        information.BasicLimitInformation.LimitFlags = NativeMethods.JobObjectLimitKillOnJobClose;
+        if (limits?.MemoryLimitMegabytes is { } megabytes)
+        {
+            information.BasicLimitInformation.LimitFlags |= NativeMethods.JobObjectLimitJobMemory;
+            information.JobMemoryLimit = (nuint)megabytes * 1024 * 1024;
+        }
+
+        NativeMethods.SetInformationJobObject(job, NativeMethods.JobObjectExtendedLimitInformation, ref information, Marshal.SizeOf(information));
+
+        if (limits?.CpuLimitPercent is { } percent)
+        {
+            // A hard cap: the tab never gets more, even when the rest of the computer is idle.
+            var cpu = new NativeMethods.JobObjectCpuRateControl
+            {
+                ControlFlags = NativeMethods.JobObjectCpuRateControlEnable | NativeMethods.JobObjectCpuRateControlHardCap,
+                CpuRate = (uint)Math.Clamp(percent, 1, 100) * 100,
+            };
+            NativeMethods.SetJobCpuRate(job, NativeMethods.JobObjectCpuRateControlInformation, ref cpu, Marshal.SizeOf(cpu));
+        }
+
         return job;
     }
 

@@ -98,6 +98,7 @@ public partial class App : Application
         var notifier = services.GetRequiredService<Notifier>();
         await notifier.TryAsync(services.GetRequiredService<MachineContext>().LoadRemoteMachinesAsync);
         await notifier.TryAsync(services.GetRequiredService<AgentHost>().ApplySettingsAsync);
+        await notifier.TryAsync(services.GetRequiredService<ResourceRuleService>().StartAsync);
     }
 
     private static ServiceProvider ConfigureServices()
@@ -130,6 +131,8 @@ public partial class App : Application
         services.AddSingleton<ServerStore>();
         services.AddSingleton<WindowNameStore>();
         services.AddSingleton<WindowNameRuleStore>();
+        services.AddSingleton<ResourceRuleStore>();
+        services.AddSingleton<ResourceRuleService>();
         services.AddSingleton<PairingCodes>();
         services.AddSingleton<IMainThread, WpfMainThread>();
         services.AddSingleton(provider => new AgentServer(
@@ -151,6 +154,7 @@ public partial class App : Application
         services.AddSingleton<OverviewViewModel>();
         services.AddSingleton<PortsViewModel>();
         services.AddSingleton<OpenWindowsViewModel>();
+        services.AddSingleton<ResourcesViewModel>();
         services.AddSingleton<SessionsViewModel>();
         services.AddSingleton<MachinesViewModel>();
         services.AddSingleton<SettingsViewModel>();
