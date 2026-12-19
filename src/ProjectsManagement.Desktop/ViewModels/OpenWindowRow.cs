@@ -24,10 +24,11 @@ public sealed partial class OpenWindowRow : ObservableObject
     private readonly Action<OpenWindowRow, DesktopOption> _moveToDesktop;
     private DesktopOption? _desktop;
 
-    public OpenWindowRow(WindowEntry window, string? name, Project? project, DesktopOption? desktop, bool isOnOtherDesktop, Action<OpenWindowRow, DesktopOption> moveToDesktop)
+    public OpenWindowRow(WindowEntry window, string? name, WindowNameRule? nameRule, Project? project, DesktopOption? desktop, bool isOnOtherDesktop, Action<OpenWindowRow, DesktopOption> moveToDesktop)
     {
         Window = window;
-        Name = name;
+        OwnName = name;
+        NameRule = nameRule;
         Project = project;
         _desktop = desktop;
         IsOnOtherDesktop = isOnOtherDesktop;
@@ -36,10 +37,18 @@ public sealed partial class OpenWindowRow : ObservableObject
 
     public WindowEntry Window { get; }
 
-    /// <summary>Name the user gave this window in the app, or <c>null</c>.</summary>
-    public string? Name { get; }
+    /// <summary>Name the user gave this one window, or <c>null</c>.</summary>
+    public string? OwnName { get; }
 
-    public bool HasName => Name is not null;
+    /// <summary>Rule that fits this window, or <c>null</c>. A name given to the window itself wins over it.</summary>
+    public WindowNameRule? NameRule { get; }
+
+    /// <summary>Name shown in front of the title: the window's own name, else the rule's.</summary>
+    public string? Name => OwnName ?? NameRule?.Name;
+
+    public bool HasOwnName => OwnName is not null;
+
+    public bool HasRuleName => OwnName is null && NameRule is not null;
 
     /// <summary>The user's name when there is one, otherwise the window title. Used for sorting and messages.</summary>
     public string DisplayName => Name ?? Window.Title;

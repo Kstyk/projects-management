@@ -60,6 +60,18 @@ public sealed class DialogService
     public bool EditCommand(CommandEditorViewModel editor) =>
         new CommandEditorWindow(editor) { Owner = Application.Current.MainWindow }.ShowDialog() == true;
 
+    /// <returns><c>true</c> when the user clicked Save with a valid form.</returns>
+    public bool EditWindowName(WindowNameEditorViewModel editor) =>
+        new WindowNameEditorWindow(editor) { Owner = ActiveWindow }.ShowDialog() == true;
+
+    /// <summary>Shows the list of window naming rules until the user closes it.</summary>
+    public void ShowWindowNameRules(WindowNameRulesViewModel rules) =>
+        new WindowNameRulesWindow(rules) { Owner = ActiveWindow }.ShowDialog();
+
+    // The rule editor opens on top of the rule list, so the owner is whichever window is active.
+    private static Window ActiveWindow =>
+        Application.Current.Windows.OfType<Window>().FirstOrDefault(window => window.IsActive) ?? Application.Current.MainWindow;
+
     /// <returns>The text entered, or <c>null</c> when the user cancelled.</returns>
     public string? PromptText(string title, string label, string confirmText, string initialText = "", bool isMultiline = true)
     {

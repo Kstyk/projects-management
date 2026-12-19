@@ -414,5 +414,29 @@ Dodawaj tylko serwery, które znasz: Windows nie sprawdza tożsamości serwerów
   <data name="Validation_WorkingFolderRelative" xml:space="preserve"><value>Folder roboczy musi być podany względem folderu projektu, np. „frontend”.</value></data>
   <data name="Windows_Rename" xml:space="preserve"><value>Nazwij to okno</value></data>
   <data name="Windows_RenameTitle" xml:space="preserve"><value>Nazwa okna</value></data>
-  <data name="Windows_RenameLabel" xml:space="preserve"><value>Nazwa dla „{0}”. Widoczna tylko w tej aplikacji, obowiązuje, dopóki okno jest otwarte. Zostaw puste, by ją usunąć.</value></data>
+  <data name="Windows_Rules" xml:space="preserve"><value>Reguły nazw ({0})</value></data>
+  <data name="Windows_RulesTip" xml:space="preserve"><value>Reguły nadające nazwy oknom po programie i tytule</value></data>
+  <data name="Windows_OwnNameTip" xml:space="preserve"><value>Nazwa tego okna</value></data>
+  <data name="Windows_RuleNameTip" xml:space="preserve"><value>Nazwa z reguły</value></data>
+  <data name="WindowName_NamePlaceholder" xml:space="preserve"><value>np. Praca</value></data>
+  <data name="WindowName_OneWindow" xml:space="preserve"><value>Tylko to okno</value></data>
+  <data name="WindowName_OneWindowHint" xml:space="preserve"><value>Obowiązuje, dopóki okno jest otwarte. Zostaw pustą nazwę, by ją usunąć.</value></data>
+  <data name="WindowName_Rule" xml:space="preserve"><value>Każde okno pasujące do reguły, także po ponownym uruchomieniu programu</value></data>
+  <data name="WindowName_TitleContains" xml:space="preserve"><value>Tytuł zawiera</value></data>
+  <data name="WindowName_TitleContainsHint" xml:space="preserve"><value>Wybierz część, która się nie zmienia, np. nazwę profilu lub folderu. Przeglądarki pokazują w tytule aktywną kartę.</value></data>
+  <data name="WindowName_OnlyProgram" xml:space="preserve"><value>Tylko w {0}</value></data>
+  <data name="WindowName_MatchesThis" xml:space="preserve"><value>✓ Pasuje do tego okna</value></data>
+  <data name="WindowName_DoesNotMatchThis" xml:space="preserve"><value>To okno nie pasuje do reguły</value></data>
+  <data name="WindowName_TitleRequired" xml:space="preserve"><value>Wpisz tekst, który ma zawierać tytuł.</value></data>
+  <data name="WindowName_ProgramRequired" xml:space="preserve"><value>Wpisz nazwę programu, np. chrome.</value></data>
+  <data name="WindowRules_Title" xml:space="preserve"><value>Reguły nazw okien</value></data>
+  <data name="WindowRules_Lede" xml:space="preserve"><value>Każda reguła nazywa wszystkie okna programu, których tytuł zawiera podany tekst. Nazwa nadana jednemu oknu ma pierwszeństwo przed regułą.</value></data>
+  <data name="WindowRules_Add" xml:space="preserve"><value>Dodaj regułę</value></data>
+  <data name="WindowRules_Close" xml:space="preserve"><value>Zamknij</value></data>
+  <data name="WindowRules_Empty" xml:space="preserve"><value>Brak reguł. Kliknij ołówek przy oknie albo Dodaj regułę.</value></data>
+  <data name="WindowRules_ColumnProgram" xml:space="preserve"><value>Program</value></data>
+  <data name="WindowRules_ColumnTitle" xml:space="preserve"><value>Tytuł zawiera</value></data>
+  <data name="WindowRules_AnyProgram" xml:space="preserve"><value>Dowolny program</value></data>
+  <data name="WindowRules_DeleteTitle" xml:space="preserve"><value>Usuń regułę</value></data>
+  <data name="WindowRules_DeleteMessage" xml:space="preserve"><value>Usunąć regułę „{0}”?</value></data>
 </root>

@@ -418,5 +418,29 @@ Add only servers you know: Windows does not verify the identity of servers on th
   <data name="Validation_WorkingFolderRelative" xml:space="preserve"><value>The working folder must be relative to the project folder, e.g. "frontend".</value></data>
   <data name="Windows_Rename" xml:space="preserve"><value>Name this window</value></data>
   <data name="Windows_RenameTitle" xml:space="preserve"><value>Window name</value></data>
-  <data name="Windows_RenameLabel" xml:space="preserve"><value>Name for “{0}”. Shown only in this app, kept while the window stays open. Leave empty to remove it.</value></data>
+  <data name="Windows_Rules" xml:space="preserve"><value>Naming rules ({0})</value></data>
+  <data name="Windows_RulesTip" xml:space="preserve"><value>Rules that name windows by program and title</value></data>
+  <data name="Windows_OwnNameTip" xml:space="preserve"><value>Name of this window</value></data>
+  <data name="Windows_RuleNameTip" xml:space="preserve"><value>Name from a naming rule</value></data>
+  <data name="WindowName_NamePlaceholder" xml:space="preserve"><value>e.g. Work</value></data>
+  <data name="WindowName_OneWindow" xml:space="preserve"><value>Only this window</value></data>
+  <data name="WindowName_OneWindowHint" xml:space="preserve"><value>Kept while the window stays open. Leave the name empty to remove it.</value></data>
+  <data name="WindowName_Rule" xml:space="preserve"><value>Every window matching a rule, also after the program restarts</value></data>
+  <data name="WindowName_TitleContains" xml:space="preserve"><value>Title contains</value></data>
+  <data name="WindowName_TitleContainsHint" xml:space="preserve"><value>Pick a part that stays the same, e.g. the profile or folder name. Browsers show the active tab in the title.</value></data>
+  <data name="WindowName_OnlyProgram" xml:space="preserve"><value>Only in {0}</value></data>
+  <data name="WindowName_MatchesThis" xml:space="preserve"><value>✓ Matches this window</value></data>
+  <data name="WindowName_DoesNotMatchThis" xml:space="preserve"><value>This window does not match the rule</value></data>
+  <data name="WindowName_TitleRequired" xml:space="preserve"><value>Enter the text the title must contain.</value></data>
+  <data name="WindowName_ProgramRequired" xml:space="preserve"><value>Enter the program name, e.g. chrome.</value></data>
+  <data name="WindowRules_Title" xml:space="preserve"><value>Window naming rules</value></data>
+  <data name="WindowRules_Lede" xml:space="preserve"><value>Each rule names every window of a program whose title contains the text. A name given to one window wins over a rule.</value></data>
+  <data name="WindowRules_Add" xml:space="preserve"><value>Add rule</value></data>
+  <data name="WindowRules_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="WindowRules_Empty" xml:space="preserve"><value>No rules yet. Use the pencil next to a window, or Add rule.</value></data>
+  <data name="WindowRules_ColumnProgram" xml:space="preserve"><value>Program</value></data>
+  <data name="WindowRules_ColumnTitle" xml:space="preserve"><value>Title contains</value></data>
+  <data name="WindowRules_AnyProgram" xml:space="preserve"><value>Any program</value></data>
+  <data name="WindowRules_DeleteTitle" xml:space="preserve"><value>Delete rule</value></data>
+  <data name="WindowRules_DeleteMessage" xml:space="preserve"><value>Delete the rule "{0}"?</value></data>
 </root>

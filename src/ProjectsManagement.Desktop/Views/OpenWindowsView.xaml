@@ -32,6 +32,13 @@
                 Command="{Binding RefreshCommand}"
                 Content="{x:Static loc:Strings.Common_Refresh}"
                 DockPanel.Dock="Right" />
+            <ui:Button
+                Margin="12,0,0,0"
+                Command="{Binding ManageRulesCommand}"
+                Content="{Binding RulesButtonText}"
+                DockPanel.Dock="Right"
+                Icon="{ui:SymbolIcon TagMultiple24}"
+                ToolTip="{x:Static loc:Strings.Windows_RulesTip}" />
             <ComboBox
                 Width="200"
                 Margin="12,0,0,0"
@@ -78,19 +85,22 @@
                             <DataTemplate DataType="{x:Type viewModels:OpenWindowRow}">
                                 <!--  The user's name for the window (if any) in front of the real title  -->
                                 <DockPanel VerticalAlignment="Center" ToolTip="{Binding Window.Title}">
-                                    <Border
+                                    <ContentControl
                                         Margin="0,0,10,0"
-                                        Padding="8,2"
-                                        VerticalAlignment="Center"
-                                        Background="{DynamicResource Theme.Go}"
-                                        CornerRadius="6"
+                                        Content="{Binding Name}"
+                                        ContentTemplate="{StaticResource WindowNameTag}"
                                         DockPanel.Dock="Left"
-                                        Visibility="{Binding HasName, Converter={StaticResource BoolToVisibility}}">
-                                        <TextBlock
-                                            FontWeight="SemiBold"
-                                            Foreground="{DynamicResource Theme.OnGo}"
-                                            Text="{Binding Name}" />
-                                    </Border>
+                                        Focusable="False"
+                                        ToolTip="{x:Static loc:Strings.Windows_OwnNameTip}"
+                                        Visibility="{Binding HasOwnName, Converter={StaticResource BoolToVisibility}}" />
+                                    <ContentControl
+                                        Margin="0,0,10,0"
+                                        Content="{Binding Name}"
+                                        ContentTemplate="{StaticResource WindowRuleTag}"
+                                        DockPanel.Dock="Left"
+                                        Focusable="False"
+                                        ToolTip="{x:Static loc:Strings.Windows_RuleNameTip}"
+                                        Visibility="{Binding HasRuleName, Converter={StaticResource BoolToVisibility}}" />
                                     <TextBlock Style="{StaticResource CellText}" Text="{Binding Window.Title}" />
                                 </DockPanel>
                             </DataTemplate>

@@ -328,6 +328,37 @@
 
     <!--  ============================================================ line bullet  -->
 
+    <!--  A name the user gave one window. DataContext is the name.  -->
+    <DataTemplate x:Key="WindowNameTag">
+        <Border
+            Padding="8,2"
+            VerticalAlignment="Center"
+            Background="{DynamicResource Theme.Go}"
+            BorderBrush="{DynamicResource Theme.Go}"
+            BorderThickness="1"
+            CornerRadius="6">
+            <TextBlock
+                FontWeight="SemiBold"
+                Foreground="{DynamicResource Theme.OnGo}"
+                Text="{Binding}" />
+        </Border>
+    </DataTemplate>
+
+    <!--  A name given by a naming rule: outlined, so it differs from a name given to one window  -->
+    <DataTemplate x:Key="WindowRuleTag">
+        <Border
+            Padding="8,2"
+            VerticalAlignment="Center"
+            BorderBrush="{DynamicResource Theme.Go}"
+            BorderThickness="1"
+            CornerRadius="6">
+            <TextBlock
+                FontWeight="SemiBold"
+                Foreground="{DynamicResource Theme.Go}"
+                Text="{Binding}" />
+        </Border>
+    </DataTemplate>
+
     <!--  A project's line: its code on its colour, like a metro line sign. DataContext is the Project.  -->
     <DataTemplate x:Key="LineBullet" DataType="{x:Type projects:Project}">
         <Border

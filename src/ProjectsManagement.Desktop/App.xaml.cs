@@ -129,6 +129,7 @@ public partial class App : Application
         services.AddSingleton<RemoteMachineStore>();
         services.AddSingleton<ServerStore>();
         services.AddSingleton<WindowNameStore>();
+        services.AddSingleton<WindowNameRuleStore>();
         services.AddSingleton<PairingCodes>();
         services.AddSingleton<IMainThread, WpfMainThread>();
         services.AddSingleton(provider => new AgentServer(
